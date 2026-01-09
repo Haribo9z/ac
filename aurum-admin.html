@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Aurum | Gestionnaire d'accès</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background: #f4f4f4; padding: 50px; }
+        .admin-box { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        h1 { color: #C5A059; border-bottom: 2px solid #C5A059; padding-bottom: 10px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;}
+        button { background: #1A1A1A; color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #C5A059; }
+        .client-list { margin-top: 30px; }
+        .client-item { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+        .delete-btn { color: #e74c3c; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="admin-box">
+    <h1>Générateur de Codes Aurum</h1>
+    
+    <label>Nom du Client</label>
+    <input type="text" id="newClientName" placeholder="Ex: M. et Mme Durant">
+    
+    <label>Code Privilège souhaité</label>
+    <input type="text" id="newClientCode" placeholder="Ex: DURANT2026">
+    
+    <button onclick="addCode()">Générer l'accès</button>
+
+    <div class="client-list">
+        <h3>Accès actifs</h3>
+        <div id="listContainer"></div>
+    </div>
+    
+    <p style="margin-top: 20px; font-size: 0.8rem; color: #999;">Note : Ces codes sont enregistrés sur votre navigateur actuel.</p>
+</div>
+
+<script>
+    function loadCodes() {
+        const codes = JSON.parse(localStorage.getItem('aurum_database')) || {};
+        const container = document.getElementById('listContainer');
+        container.innerHTML = '';
+        
+        for (const [code, data] of Object.entries(codes)) {
+            container.innerHTML += `
+                <div class="client-item">
+                    <span><strong>${code}</strong> - ${data.name}</span>
+                    <span class="delete-btn" onclick="deleteCode('${code}')">Supprimer</span>
+                </div>`;
+        }
+    }
+
+    function addCode() {
+        const name = document.getElementById('newClientName').value;
+        const code = document.getElementById('newClientCode').value.toUpperCase().trim();
+        
+        if(!name || !code) return alert("Remplissez tous les champs");
+
+        let codes = JSON.parse(localStorage.getItem('aurum_database')) || {};
+        codes[code] = { type: "client", name: name };
+        
+        localStorage.setItem('aurum_database', JSON.stringify(codes));
+        loadCodes();
+        
+        document.getElementById('newClientName').value = '';
+        document.getElementById('newClientCode').value = '';
+    }
+
+    function deleteCode(code) {
+        let codes = JSON.parse(localStorage.getItem('aurum_database')) || {};
+        delete codes[code];
+        localStorage.setItem('aurum_database', JSON.stringify(codes));
+        loadCodes();
+    }
+
+    window.onload = loadCodes;
+
+
+     (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ut57n7yi1r");
+    
+</script>
+</body>
+</html>

@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulateur Succession Expert 2026 | Aurum Conseil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --aurum-blue: #0B1B2B; 
+            --aurum-blue-light: #162a3d; /* Bleu plus lumineux pour le fond */
+            --aurum-gold: #C5A059; 
+            --aurum-gold-light: #E2C28D;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(197, 160, 89, 0.3);
+        }
+        
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background: var(--aurum-blue-light); 
+            color: var(--white); 
+            margin: 0; 
+            padding: 20px;
+            height: 100vh; /* Fixe la hauteur pour éviter le scroll */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden; /* Empêche tout défilement */
+        }
+
+        /* NOUVEAUTE DEBUT : POPUP DE SORTIE ET BANNIERE FLASHY */
+        #exit-popup {
+            position: fixed; bottom: 20px; right: 20px; width: 320px;
+            background: var(--aurum-blue); border: 2px solid var(--aurum-gold);
+            padding: 25px; z-index: 5000; display: none; box-shadow: 0 15px 50px rgba(0,0,0,0.7);
+            animation: slideUp 0.5s ease-out;
+        }
+        @keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .cta-aurum-premium {
+            background: linear-gradient(135deg, #C5A059 0%, #E2C28D 100%) !important;
+            color: var(--aurum-blue) !important;
+            padding: 25px !important;
+            border-radius: 4px;
+            font-weight: 800 !important;
+            box-shadow: 0 10px 30px rgba(197, 160, 89, 0.4);
+            margin: 20px 0 !important;
+            display: block;
+            text-decoration: none;
+            transition: 0.3s;
+            animation: pulse-gold 2s infinite;
+        }
+        @keyframes pulse-gold { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+        /* NOUVEAUTE FIN */
+
+        /* NOUVEAUTE DEBUT : Overlay Avertissement et Floutage */
+        #warning-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(11, 27, 43, 0.95); z-index: 2000;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .warning-card {
+            background: var(--aurum-blue); border: 1px solid var(--aurum-gold);
+            padding: 40px; max-width: 500px; text-align: center; border-radius: 4px;
+        }
+        .blurred-results { filter: blur(10px); pointer-events: none; user-select: none; }
+        .form-overlay {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            z-index: 100; background: rgba(11, 27, 43, 0.9); padding: 30px;
+            border: 1px solid var(--aurum-gold); width: 80%; text-align: center;
+        }
+        /* NOUVEAUTE FIN */
+
+        /* Bouton Retour à l'extérieur du conteneur */
+        .btn-back { 
+            position: fixed; 
+            top: 40px; 
+            left: 40px; 
+            color: var(--aurum-gold); 
+            text-decoration: none; 
+            font-size: 0.7rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            z-index: 100; 
+            padding: 12px 20px; 
+            background: rgba(11, 27, 43, 0.5); 
+            border: 1px solid var(--glass-border);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.4s; 
+        }
+        .btn-back:hover { background: var(--aurum-gold); color: var(--aurum-blue); }
+
+        /* Design Magazine de Luxe / Immersif */
+        .container { 
+            width: 100%;
+            max-width: 900px; 
+            background: var(--aurum-blue); 
+            border-radius: 4px; 
+            box-shadow: 0 30px 100px rgba(0,0,0,0.5); 
+            position: relative; 
+            border: 1px solid var(--glass-border);
+            height: 700px; /* Hauteur fixe pour le confort visuel */
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .header { 
+            padding: 40px 20px 20px; 
+            text-align: center; 
+        }
+        .header h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 2.5rem; 
+            margin: 0; 
+            color: var(--aurum-gold); 
+            font-weight: 700;
+        }
+        .header p { 
+            opacity: 0.6; 
+            letter-spacing: 4px; 
+            text-transform: uppercase; 
+            font-size: 0.7rem; 
+            margin-top: 10px; 
+            color: var(--aurum-gold-light);
+        }
+
+        .step-indicator { 
+            display: flex; 
+            justify-content: center; 
+            padding: 15px; 
+            gap: 20px; 
+        }
+        .step-dot { 
+            width: 8px; height: 8px; 
+            border-radius: 50%; 
+            background: rgba(197, 160, 89, 0.2); 
+            transition: 0.4s; 
+        }
+        .step-dot.active { 
+            background: var(--aurum-gold); 
+            box-shadow: 0 0 15px var(--aurum-gold);
+            transform: scale(1.5);
+        }
+
+        /* Conteneur de contenu avec effet de feuilles qui apparaissent */
+        .step-content { 
+            display: none; 
+            padding: 10px 60px; 
+            flex-grow: 1;
+            overflow-y: auto; /* Autorise le scroll interne uniquement si nécessaire */
+        }
+        .step-content.active { 
+            display: block; 
+            animation: sheetAppear 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes sheetAppear { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        h2 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.6rem; 
+            margin-bottom: 25px; 
+            font-weight: 400;
+            color: var(--aurum-gold-light);
+            text-align: center;
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .field { margin-bottom: 20px; }
+        label { 
+            display: block; 
+            font-size: 0.65rem; 
+            font-weight: 600; 
+            margin-bottom: 10px; 
+            text-transform: uppercase; 
+            color: var(--aurum-gold); 
+            letter-spacing: 1.5px;
+        }
+        
+        input, select { 
+            width: 100%; 
+            padding: 12px 0; 
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 0;
+            font-family: 'Montserrat'; 
+            font-size: 1rem; 
+            color: white;
+            transition: 0.3s; 
+        }
+        input:focus, select:focus { 
+            outline: none; 
+            border-bottom-color: var(--aurum-gold); 
+        }
+        select option { background: var(--aurum-blue); color: white; }
+
+        .conditional { 
+            display: none; 
+            background: rgba(255,255,255,0.02); 
+            padding: 20px; 
+            margin-top: 10px; 
+            border-left: 1px solid var(--aurum-gold); 
+        }
+
+        /* Options Conjoint - Magazine Style */
+        .conjoint-choice-container { 
+            display: grid; 
+            grid-template-columns: 1fr; 
+            gap: 10px; 
+            margin-top: 10px; 
+        }
+        .conjoint-option { 
+            border: 1px solid rgba(197, 160, 89, 0.2); 
+            padding: 15px; 
+            cursor: pointer; 
+            transition: 0.4s; 
+            background: rgba(255,255,255,0.01);
+            position: relative;
+        }
+        .conjoint-option.active { 
+            background: rgba(197, 160, 89, 0.08); 
+            border-color: var(--aurum-gold); 
+        }
+        .conjoint-option b { 
+            font-family: 'Playfair Display';
+            font-size: 1rem; 
+            display: block;
+            margin-bottom: 3px;
+            color: var(--aurum-gold);
+        }
+        .conjoint-option span { font-size: 0.7rem; opacity: 0.7; line-height: 1.3; display: block; }
+        .conjoint-option.disabled { opacity: 0.3; cursor: not-allowed; }
+
+        .navigation-btns { 
+            display: flex; 
+            justify-content: space-between; 
+            padding: 30px 60px; 
+            background: rgba(0,0,0,0.1);
+        }
+        .btn { 
+            padding: 15px 35px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            border: none; 
+            transition: 0.4s; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            font-size: 0.7rem;
+        }
+        .btn-next { background: var(--aurum-gold); color: var(--aurum-blue); }
+        .btn-next:hover { background: var(--white); }
+        .btn-prev { background: transparent; color: var(--aurum-gold); border: 1px solid var(--aurum-gold); }
+
+        /* Résultats Luxe */
+        .res-summary { 
+            padding: 20px; 
+            text-align: center; 
+            border: 1px solid var(--aurum-gold);
+            margin-bottom: 20px;
+        }
+        .res-summary h3 { 
+            font-family: 'Playfair Display'; 
+            font-size: 2.5rem; 
+            color: var(--aurum-gold); 
+            margin: 10px 0; 
+        }
+        .val-row { 
+            display: flex; 
+            justify-content: space-between; 
+            padding: 10px 0; 
+            border-bottom: 1px solid rgba(197, 160, 89, 0.1); 
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        .cta-box { 
+            padding: 20px; 
+            text-align: center; 
+            border-top: 1px solid var(--aurum-gold);
+            margin-top: 20px;
+        }
+        .btn-contact { 
+            display: inline-block; 
+            background: var(--aurum-gold); 
+            color: var(--aurum-blue); 
+            padding: 15px 30px; 
+            text-decoration: none; 
+            margin-top: 15px; 
+            font-weight: bold; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+
+        /* Masquage barre de scroll pour esthétique */
+        .step-content::-webkit-scrollbar { display: none; }
+        .step-content { -ms-overflow-style: none; scrollbar-width: none; }
+
+     
+
+
+
+        .feedback-container {
+    position: fixed;
+    bottom: -200px; /* Caché au début */
+    right: 30px;
+    width: 300px;
+    background: white;
+    border: 2px solid #C5A059;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    z-index: 9999;
+    transition: bottom 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    color: #0A192F;
+}
+
+.feedback-container.active { bottom: 30px; } /* Apparition */
+
+.close-feedback {
+    position: absolute; top: 5px; right: 10px;
+    background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #aaa;
+}
+
+.feedback-content { text-align: center; }
+.gold-icon { color: #C5A059; font-size: 1.5rem; margin-bottom: 10px; }
+.feedback-content h4 { margin: 5px 0; font-family: 'Playfair Display'; }
+.feedback-content p { font-size: 0.85rem; margin-bottom: 15px; }
+
+.feedback-btns { display: flex; gap: 10px; justify-content: center; }
+.btn-vote {
+    padding: 8px 15px; border-radius: 4px; border: 1px solid #C5A059;
+    background: transparent; color: #C5A059; cursor: pointer; transition: 0.3s;
+}
+.btn-vote:hover { background: #C5A059; color: white; }
+
+
+
+/* ============================================================
+   RESPONSIVE – SIMULATEUR SUCCESSION AURUM
+   ============================================================ */
+
+/* ================= TABLETTE ================= */
+@media (max-width: 1024px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        max-width: 95%;
+        height: auto;
+    }
+
+    .step-content {
+        padding: 20px 40px;
+    }
+
+    .navigation-btns {
+        padding: 20px 40px;
+    }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+    /* --- BODY / SCROLL --- */
+    body {
+        height: auto;
+        overflow: auto;
+        padding: 10px;
+        align-items: flex-start;
+    }
+
+    /* --- BOUTON RETOUR --- */
+    .btn-back {
+        top: 15px;
+        left: 15px;
+        padding: 10px 14px;
+        font-size: 0.6rem;
+        letter-spacing: 1px;
+    }
+
+    /* --- CONTAINER PRINCIPAL --- */
+    .container {
+        height: auto;
+        border-radius: 0;
+    }
+
+    /* --- HEADER --- */
+    .header {
+        padding: 25px 15px 15px;
+    }
+
+    .header h1 {
+        font-size: 1.7rem;
+    }
+
+    .header p {
+        font-size: 0.6rem;
+        letter-spacing: 2px;
+    }
+
+    /* --- STEP CONTENT --- */
+    .step-content {
+        padding: 20px 15px;
+        overflow: visible;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+    }
+
+    /* --- GRILLES --- */
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* --- INPUTS --- */
+    label {
+        font-size: 0.6rem;
+    }
+
+    input, select {
+        font-size: 1rem;
+        padding: 10px 0;
+    }
+
+    /* --- OPTIONS CONJOINT --- */
+    .conjoint-option b {
+        font-size: 0.95rem;
+    }
+
+    .conjoint-option span {
+        font-size: 0.7rem;
+    }
+
+    /* --- NAVIGATION --- */
+    .navigation-btns {
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px 15px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 16px;
+        font-size: 0.7rem;
+    }
+
+    /* --- RESULTATS --- */
+    .res-summary h3 {
+        font-size: 2rem;
+    }
+
+    .val-row {
+        font-size: 0.75rem;
+    }
+
+    /* --- OVERLAYS --- */
+    #exit-popup,
+    .feedback-container {
+        width: calc(100% - 30px);
+        right: 15px;
+    }
+
+    .feedback-container {
+        bottom: -260px;
+    }
+
+    .feedback-container.active {
+        bottom: 15px;
+    }
+
+    #warning-overlay .warning-card {
+        width: calc(100% - 30px);
+        padding: 25px;
+    }
+
+    .form-overlay {
+        width: calc(100% - 30px);
+        padding: 20px;
+    }
+}
+
+/* ================= PETITS MOBILES ================= */
+@media (max-width: 380px) {
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.15rem;
+    }
+
+    .btn-back span {
+        display: none;
+    }
+}
+
+
+    </style>
+</head>
+<body onmouseleave="triggerExitPopup()">
+
+<div id="exit-popup">
+    <h3 style="font-family: 'Playfair Display'; color: var(--aurum-gold); margin-top: 0;">Besoin d'aide ?</h3>
+    <p style="font-size: 0.8rem; color: #fff; line-height: 1.5;">Avez-vous trouvé ce simulateur utile ? Nos experts Aurum sont à votre disposition pour une étude personnalisée.</p>
+    <button class="btn btn-next" style="width: 100%; margin-bottom: 10px;" onclick="closeExitPopup()">Oui, tout à fait</button>
+    <a href="https://www.aurum-conseil.fr/contact" class="btn btn-prev" style="width: 100%; display: block; text-align: center; text-decoration: none; box-sizing: border-box;">Contacter un expert</a>
+</div>
+<div id="warning-overlay">
+    <div class="warning-card">
+        <h2 style="color: var(--aurum-gold);">Note d'Information</h2>
+        <p style="font-size: 0.9rem; line-height: 1.6; color: #fff;">Ce simulateur est un outil d'estimation à titre informatif. <br>L'accompagnement d'un conseil expert est indispensable pour une analyse fiscale et civile définitive.</p>
+        <button class="btn btn-next" onclick="closeWarning()">Commencer l'estimation</button>
+    </div>
+</div>
+<a href="simulateurs.html" class="btn-back"><i class="fas fa-chevron-left"></i> Retour au simulateur</a>
+
+<div class="container">
+    <div class="header">
+        <h1>Expertise Successorale</h1>
+        <p>Analyse Patrimoniale & Fiscale Aurum Conseil</p>
+        <div class="step-indicator">
+            <div class="step-dot active" id="dot1"></div>
+            <div class="step-dot" id="dot2"></div>
+            <div class="step-dot" id="dot3"></div>
+            <div class="step-dot" id="dot4"></div>
+        </div>
+    </div>
+
+    <div class="step-content active" id="step1">
+        <h2>Profil de la Succession</h2>
+        <div class="grid">
+            <div class="field">
+                <label>Lien de parenté de l'héritier</label>
+                <select id="parental_link" onchange="focusNext('marital_status')">
+                    <option value="direct">Enfant / Parent (Ligne directe)</option>
+                    <option value="conjoint">Conjoint / Partenaire PACS</option>
+                    <option value="frere">Frère / Sœur</option>
+                    <option value="neveu">Neveu / Nièce</option>
+                    <option value="petit_enfant">Petit-enfant</option>
+                    <option value="tiers">Tiers / Aucun lien</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Statut Marital</label>
+                <select id="marital_status" onchange="toggleMaritalOptions(); updateConjointChoiceUI(); focusNext('age_defunt');">
+                    <option value="single">Célibataire / Divorcé(e)</option>
+                    <option value="married">Marié(e)</option>
+                    <option value="pacs">Pacsé(e)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Âge du défunt (pour calcul usufruit)</label>
+            <input type="number" id="age_defunt" value="70" min="0" max="120" onchange="focusNext('nb_enfants')">
+        </div>
+        <div id="marital_options" class="conditional">
+            <div class="grid">
+                <div class="field">
+                    <label>Régime Matrimonial</label>
+                    <select id="regime">
+                        <option value="communaute">Communauté réduite aux acquêts</option>
+                        <option value="separation">Séparation de biens</option>
+                        <option value="universelle">Communauté universelle</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Dispositions spécifiques</label>
+                    <select id="dispositions" onchange="updateConjointChoiceUI()">
+                        <option value="aucune">Aucune</option>
+                        <option value="ddv">Donation entre époux (DDV)</option>
+                        <option value="preciput">Clause de Préciput</option>
+                        <option value="testament">Testament enregistré</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="field" style="margin-top:20px;">
+            <label>Nombre d'enfants</label>
+            <input type="number" id="nb_enfants" value="0" min="0" onchange="toggleEnfantsOptions(); updateConjointChoiceUI();">
+        </div>
+
+        <div id="enfants_options" class="conditional">
+            <div class="grid">
+                <div class="field">
+                    <label>Origine de la fratrie</label>
+                    <select id="recompo" onchange="updateConjointChoiceUI()">
+                        <option value="non">Uniquement enfants communs</option>
+                        <option value="oui">Enfants issus d'une précédente union</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Situation de handicap</label>
+                    <select id="handicap">
+                        <option value="non">Non</option>
+                        <option value="oui">Oui (Abattement majoré)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div id="conjoint_choice_area" class="conditional" style="margin-top:20px;">
+            <label>Option successorale du conjoint :</label>
+            <div class="conjoint-choice-container" id="conjoint_options_list">
+            </div>
+        </div>
+    </div>
+
+    <div class="step-content" id="step2">
+        <h2>Inventaire du Patrimoine</h2>
+        <div class="grid">
+            <div class="field">
+                <label>Valeur de l'Immobilier Net (€)</label>
+                <input type="number" id="immo_val" placeholder="0" onchange="focusNext('cash_val')">
+            </div>
+            <div class="field">
+                <label>Actifs Financiers (€)</label>
+                <input type="number" id="cash_val" placeholder="0" onchange="focusNext('pro_val')">
+            </div>
+            <div class="field">
+                <label>Patrimoine Professionnel (€)</label>
+                <input type="number" id="pro_val" placeholder="0" onchange="focusNext('dettes_val')">
+            </div>
+            <div class="field">
+                <label>Passif / Dettes (€)</label>
+                <input type="number" id="dettes_val" placeholder="0">
+            </div>
+        </div>
+    </div>
+
+    <div class="step-content" id="step3">
+        <h2>Optimisations Antérieures</h2>
+        <div class="grid">
+            <div class="field">
+                <label>Cumul des donations antérieures (€)</label>
+                <input type="number" id="donations_ant" value="0">
+            </div>
+            <div class="field">
+                <label>Délai fiscal du rappel</label>
+                <select id="donations_date">
+                    <option value="plus15">Effectuées il y a plus de 15 ans</option>
+                    <option value="moins15">Effectuées il y a moins de 15 ans</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="step-content" id="step4">
+        <div id="loading_area" class="loading-overlay" style="text-align: center; padding: 60px 0;">
+            <div class="spinner"></div>
+            <p style="letter-spacing: 3px; font-size: 0.7rem;">ANALYSE EXPERTE EN COURS...</p>
+        </div>
+
+        <div id="lead-capture-form" class="form-overlay">
+            <h3 style="font-family: 'Playfair Display'; color: var(--aurum-gold);">Visualiser mes résultats</h3>
+            <p style="font-size: 0.8rem; opacity: 0.8; margin-bottom: 20px;">Renseignez vos coordonnées pour débloquer l'analyse détaillée.</p>
+            <input type="text" id="lead_name" placeholder="Nom Complet" style="margin-bottom: 10px; border-bottom: 1px solid var(--aurum-gold);">
+            <input type="email" id="lead_email" placeholder="Email" style="margin-bottom: 10px; border-bottom: 1px solid var(--aurum-gold);">
+            <button class="btn btn-next" style="width: 100%; margin-top: 20px;" onclick="unlockResults()">Accéder aux résultats</button>
+        </div>
+
+        <div id="results_area" class="blurred-results" style="display:none;">
+            <div class="res-summary">
+                <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.7rem; color: var(--aurum-gold);">Estimation des droits de mutation</p>
+                <h3 id="res_droits">0 €</h3>
+                <div id="res_mass_display" style="font-size: 0.8rem; opacity: 0.6;">Masse successorale nette : 0 €</div>
+            </div>
+            
+            <div class="grid">
+                <div>
+                    <h4 style="font-family: 'Playfair Display'; color: var(--aurum-gold);">Dévolution Civile</h4>
+                    <div id="ordre_heritiers_label" style="font-size: 0.65rem; color: var(--aurum-gold-light); margin-bottom: 5px; text-transform: uppercase;"></div>
+                    <div class="val-row"><span>Part du Conjoint</span><span id="res_conjoint">0 €</span></div>
+                    <div class="val-row"><span>Part par Enfant</span><span id="res_enfant">0 €</span></div>
+                    <div class="val-row"><span>Quotité Disponible</span><span id="res_qd">0 €</span></div>
+                </div>
+                <div>
+                    <h4 style="font-family: 'Playfair Display'; color: var(--aurum-gold);">Fiscalité</h4>
+                    <div class="val-row"><span>Abattements Appliqués</span><span id="res_abat">0 €</span></div>
+                    <div id="warning_recompo_res" style="color: var(--aurum-gold-light); font-size: 0.75rem; padding-top:15px; font-style: italic;"></div>
+                    <div id="optimisation_msg" style="display:none; margin-top: 15px; padding: 10px; border: 1px dashed var(--aurum-gold); font-size: 0.75rem;">
+                        Il existe des solutions pour réduire, voire annuler, ces droits de succession.
+                    </div>
+                    </div>
+            </div>
+
+            <div class="cta-box">
+                <a href="https://www.aurum-conseil.fr/contact" class="cta-aurum-premium">
+                    OBTENIR MON ÉTUDE SUR-MESURE PAR UN CONSEILLER AURUM
+                </a>
+                <h4 style="font-family: 'Playfair Display'; font-size: 1.5rem; color: var(--aurum-gold);">Audit Patrimonial Aurum</h4>
+                <p id="diagnostic_txt" style="font-size: 0.85rem; line-height: 1.5; opacity: 0.8;"></p>
+                <a href="https://www.aurum-conseil.fr/contact" id="cta_rdv_link" class="btn-contact">Solliciter un audit privé</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation-btns">
+        <button class="btn btn-prev" id="prevBtn" onclick="changeStep(-1)" disabled>Précédent</button>
+        <button class="btn btn-next" id="nextBtn" onclick="changeStep(1)">Suivant</button>
+    </div>
+</div>
+
+<div id="feedback-popup" class="feedback-container">
+    <button class="close-feedback">&times;</button>
+    <div class="feedback-content">
+        <i class="fa-solid fa-star gold-icon"></i>
+        <h4>Votre avis nous intéresse</h4>
+        <p>Avez-vous trouvé ce simulateur utile ?</p>
+        <div class="feedback-btns">
+            <button class="btn-vote" data-val="oui">Oui</button>
+            <button class="btn-vote" data-val="non">Pas vraiment</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentStep = 1;
+    let selectedConjointOption = 'pp';
+
+    // NOUVEAUTE DEBUT : GESTION WARNING UNE SEULE FOIS
+    function closeWarning() {
+        localStorage.setItem('aurum_warning_seen', 'true');
+        document.getElementById('warning-overlay').style.display = 'none';
+    }
+
+    window.onload = () => {
+        if(localStorage.getItem('aurum_warning_seen')) {
+            document.getElementById('warning-overlay').style.display = 'none';
+        }
+    }
+    // NOUVEAUTE FIN
+
+    // NOUVEAUTE DEBUT : NAVIGATION FLUIDE
+    function focusNext(id) {
+        const nextEl = document.getElementById(id);
+        if(nextEl) {
+            nextEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            nextEl.focus();
+        }
+    }
+
+    function triggerExitPopup() {
+        if(!localStorage.getItem('exit_popup_closed')) {
+            document.getElementById('exit-popup').style.display = 'block';
+        }
+    }
+
+    function closeExitPopup() {
+        document.getElementById('exit-popup').style.display = 'none';
+        localStorage.setItem('exit_popup_closed', 'true');
+    }
+    // NOUVEAUTE FIN
+
+    function unlockResults() {
+        const name = document.getElementById('lead_name').value;
+        const email = document.getElementById('lead_email').value;
+        if(name && email) {
+            document.getElementById('lead-capture-form').style.display = 'none';
+            document.getElementById('results_area').classList.remove('blurred-results');
+        } else {
+            alert("Merci de compléter vos coordonnées.");
+        }
+    }
+
+    function toggleMaritalOptions() {
+        const status = document.getElementById('marital_status').value;
+        document.getElementById('marital_options').style.display = (status === 'married' || status === 'pacs') ? 'block' : 'none';
+    }
+
+    function toggleEnfantsOptions() {
+        const nb = parseInt(document.getElementById('nb_enfants').value);
+        document.getElementById('enfants_options').style.display = (nb > 0) ? 'block' : 'none';
+    }
+
+    function updateConjointChoiceUI() {
+        const status = document.getElementById('marital_status').value;
+        const nbEnfants = parseInt(document.getElementById('nb_enfants').value) || 0;
+        const recompo = document.getElementById('recompo').value === 'oui';
+        const dispositions = document.getElementById('dispositions').value;
+        const area = document.getElementById('conjoint_choice_area');
+        const container = document.getElementById('conjoint_options_list');
+        
+        area.style.display = (status === 'married') ? 'block' : 'none';
+        container.innerHTML = '';
+
+        addOption('pp', '1/4 Pleine Propriété', 'Le conjoint devient propriétaire d\'un quart des biens.');
+
+        let usuLabel = "100% Usufruit";
+        let usuDesc = "Le conjoint conserve l'usage et les revenus de tous les biens.";
+        let usuDisabled = false;
+
+        if (recompo && (dispositions !== 'ddv' && dispositions !== 'testament')) {
+            usuDesc = "Indisponible légalement sans DDV ou Testament (Enfants d'un autre lit).";
+            usuDisabled = true;
+        }
+        addOption('usu', usuLabel, usuDesc, usuDisabled);
+
+        if (dispositions === 'ddv' || dispositions === 'testament') {
+            addOption('qd_pp', "Quotité Disponible en Pleine Propriété", "Part maximale autorisée par la loi.");
+            addOption('mixte', "1/4 PP + 3/4 Usufruit", "Option optimale permise par la DDV.");
+        }
+        
+        if (selectedConjointOption === 'usu' && usuDisabled) selectedConjointOption = 'pp';
+        highlightOption(selectedConjointOption);
+    }
+
+    function addOption(id, title, desc, disabled = false) {
+        const container = document.getElementById('conjoint_options_list');
+        const div = document.createElement('div');
+        div.className = `conjoint-option ${disabled ? 'disabled' : ''}`;
+        div.id = `opt_${id}`;
+        div.onclick = () => { if(!disabled) setConjointOption(id); };
+        div.innerHTML = `<b>${title}</b><span>${desc}</span>`;
+        container.appendChild(div);
+    }
+
+    function setConjointOption(opt) {
+        selectedConjointOption = opt;
+        highlightOption(opt);
+        focusNext('nextBtn'); // NOUVEAUTE : GUIDE VERS LE BOUTON SUIVANT
+    }
+
+    function highlightOption(opt) {
+        document.querySelectorAll('.conjoint-option').forEach(el => el.classList.remove('active'));
+        const activeEl = document.getElementById(`opt_${opt}`);
+        if(activeEl) activeEl.classList.add('active');
+    }
+
+    function changeStep(n) {
+        if (n === 1 && currentStep < 4) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`dot${currentStep}`).classList.remove('active');
+            currentStep++;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            document.getElementById(`dot${currentStep}`).classList.add('active');
+        } else if (n === -1 && currentStep > 1) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`dot${currentStep}`).classList.remove('active');
+            currentStep--;
+            document.getElementById(`step${currentStep}`).classList.add('active');
+            document.getElementById(`dot${currentStep}`).classList.add('active');
+        }
+
+        document.getElementById('prevBtn').disabled = (currentStep === 1);
+        document.getElementById('nextBtn').innerText = (currentStep === 3) ? "Calculer" : (currentStep === 4 ? "Recommencer" : "Suivant");
+        
+        if (currentStep === 4) {
+            document.getElementById('nextBtn').onclick = () => location.reload();
+            runCalculations();
+        }
+        // NOUVEAUTE : REMONTER EN HAUT A CHAQUE ETAPE
+        document.querySelector('.step-content.active').scrollTo(0,0);
+    }
+
+    function getAbattement(link, handicap) {
+        let base = 0;
+        if (link === 'direct') base = 100000;
+        else if (link === 'conjoint') base = 0; 
+        else if (link === 'frere') base = 15932;
+        else if (link === 'neveu') base = 7967;
+        else if (link === 'petit_enfant') base = 31865;
+        else base = 1594;
+
+        if (handicap === 'oui') base += 159325;
+        return base;
+    }
+
+    function runCalculations() {
+        const immo = parseFloat(document.getElementById('immo_val').value || 0);
+        const cash = parseFloat(document.getElementById('cash_val').value || 0);
+        const pro = parseFloat(document.getElementById('pro_val').value || 0);
+        const dettes = parseFloat(document.getElementById('dettes_val').value || 0);
+        const nbEnfants = parseInt(document.getElementById('nb_enfants').value || 0);
+        const ageDefunt = parseInt(document.getElementById('age_defunt').value || 70);
+        const link = document.getElementById('parental_link').value;
+        const handicap = document.getElementById('handicap').value;
+        const status = document.getElementById('marital_status').value;
+        const recompo = document.getElementById('recompo').value === 'oui';
+        
+        const actifNet = (immo + cash + pro) - dettes;
+        const abattementTotal = getAbattement(link, handicap);
+        
+        let pctUsu = 0.3; 
+        if (ageDefunt < 21) pctUsu = 0.9;
+        else if (ageDefunt < 31) pctUsu = 0.8;
+        else if (ageDefunt < 41) pctUsu = 0.7;
+        else if (ageDefunt < 51) pctUsu = 0.6;
+        else if (ageDefunt < 61) pctUsu = 0.5;
+        else if (ageDefunt < 71) pctUsu = 0.4;
+        else if (ageDefunt < 81) pctUsu = 0.3;
+        else if (ageDefunt < 91) pctUsu = 0.2;
+        else pctUsu = 0.1;
+
+        let partConjoint = 0;
+        let partEnfant = 0;
+
+        if (nbEnfants > 0) {
+            if (selectedConjointOption === 'pp') partConjoint = actifNet * 0.25;
+            else if (selectedConjointOption === 'usu') partConjoint = actifNet * pctUsu; 
+            else if (selectedConjointOption === 'qd_pp') partConjoint = nbEnfants === 1 ? actifNet/2 : (nbEnfants === 2 ? actifNet/3 : actifNet/4);
+            else if (selectedConjointOption === 'mixte') partConjoint = (actifNet * 0.25) + (actifNet * 0.75 * pctUsu);
+            
+            partEnfant = (actifNet - partConjoint) / nbEnfants;
+        } else {
+            partConjoint = (status === 'married' || status === 'pacs') ? actifNet : 0;
+            document.getElementById('ordre_heritiers_label').innerText = "Ordre : Conjoint > Parents > Collatéraux";
+        }
+
+        let droitsTotaux = 0;
+        if (link !== 'conjoint') {
+            const baseTaxable = Math.max(0, (nbEnfants > 0 ? partEnfant : actifNet) - abattementTotal);
+            droitsTotaux = baseTaxable * 0.20 * (nbEnfants || 1);
+        }
+
+        setTimeout(() => {
+            document.getElementById('loading_area').style.display = 'none';
+            document.getElementById('results_area').style.display = 'block';
+            
+            document.getElementById('res_droits').innerText = Math.round(droitsTotaux).toLocaleString() + " €";
+            document.getElementById('res_mass_display').innerText = `Masse successorale nette : ${actifNet.toLocaleString()} €`;
+            document.getElementById('res_conjoint').innerText = Math.round(partConjoint).toLocaleString() + " €";
+            document.getElementById('res_enfant').innerText = nbEnfants > 0 ? Math.round(partEnfant).toLocaleString() + " €" : "N/A";
+            document.getElementById('res_abat').innerText = abattementTotal.toLocaleString() + " €";
+            
+            const qd = nbEnfants === 1 ? actifNet/2 : (nbEnfants === 2 ? actifNet/3 : actifNet/4);
+            document.getElementById('res_qd').innerText = Math.round(qd).toLocaleString() + " €";
+
+            if (droitsTotaux > 0) {
+                document.getElementById('optimisation_msg').style.display = 'block';
+                document.getElementById('cta_rdv_link').innerText = "Prendre un RDV avec un expert";
+            }
+
+            let diag = "Votre stratégie de transmission semble cohérente.";
+            if (recompo && selectedConjointOption === 'pp') {
+                diag = "En présence d'enfants d'un autre lit, le conjoint est limité au 1/4 en propriété. La mise en place d'une DDV est cruciale pour étendre ses droits.";
+            } else if (droitsTotaux > 50000) {
+                diag = "La pression fiscale identifiée nécessite une restructuration (Démembrement, Assurance-vie ou SCI).";
+            }
+            document.getElementById('diagnostic_txt').innerText = diag;
+
+        }, 1500);
+    }
+
+     /* À METTRE DANS TES PAGES SIMULATEURS (Aurum est présent mais silencieux) */
+function initGlobalSidebar() {
+    const style = document.createElement('style');
+    style.textContent = `
+        :root { --aurum-gold: #C5A059; --aurum-navy: #0B243E; }
+        #side-nav-bar {
+            position: fixed; right: 0; top: 50%; transform: translateY(-50%);
+            z-index: 10002; height: 220px; width: 10px; background: var(--aurum-gold);
+            border-radius: 20px 0 0 20px; border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: -2px 0 10px rgba(197, 160, 89, 0.3);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer;
+        }
+        #side-nav-bar:hover { width: 190px; background: rgba(255, 255, 255, 0.98); }
+        
+        #aurum-greeting {
+            position: absolute; right: 110%; top: 20px; background: var(--aurum-navy);
+            color: white; padding: 15px; border-radius: 15px 15px 0 15px; width: 220px;
+            font-size: 13px; opacity: 0; visibility: hidden; transition: all 0.4s ease;
+        }
+        #aurum-greeting.show { opacity: 1; visibility: visible; }
+
+        .side-nav-content { width: 180px; opacity: 0; transition: 0.4s; padding: 10px 0; display:flex; flex-direction:column; pointer-events: none; }
+        #side-nav-bar:hover .side-nav-content { opacity: 1; pointer-events: auto; }
+        .side-nav-item { display: flex; align-items: center; padding: 18px 20px; color: var(--aurum-navy); text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    `;
+    document.head.appendChild(style);
+
+    const nav = document.createElement('div');
+    nav.id = 'side-nav-bar';
+    nav.innerHTML = `
+        <div id="aurum-greeting">Bonjour, je suis <strong>Aurum</strong>...</div>
+        <div class="side-nav-content">
+            <div class="side-nav-item"><span>🤖</span> AURUM</div>
+            <a href="simulateurs.html" class="side-nav-item"><span>🏠</span> Simulateurs</a>
+            <a href="contact.html" class="side-nav-item"><span>✉️</span> Contact</a>
+        </div>`;
+    document.body.appendChild(nav);
+    
+    // On ne définit PAS de déclencheur automatique ici.
+}
+initGlobalSidebar();
+// --- INITIALISATION SIDEBAR ---
+initGlobalSidebar();
+
+// --- LOGIQUE FEEDBACK SUCCESSION ---
+let resultatsConsultes = false;
+let destinationApresFeedback = "";
+
+(function() {
+    // 1. Détecter le passage à l'étape finale (Résultats)
+    // On surcharge la fonction changeStep existante ou on écoute le bouton
+    const originalChangeStep = window.changeStep;
+    window.changeStep = function(n) {
+        if (currentStep === 3 && n === 1) {
+            resultatsConsultes = true; // L'utilisateur a cliqué sur "Calculer"
+        }
+        originalChangeStep(n);
+    };
+
+    // 2. Fonction d'affichage de la popup
+    window.showFeedback = function(destination) {
+        const popup = document.getElementById('feedback-popup');
+        const aDejaRepondu = localStorage.getItem('aurum_feedback_done');
+        
+        if (resultatsConsultes && !aDejaRepondu && popup) {
+            destinationApresFeedback = destination;
+            popup.classList.add('active');
+            return true;
+        }
+        return false;
+    };
+
+    // 3. Détection de sortie par le haut
+    document.addEventListener('mouseleave', (e) => {
+        if (e.clientY < 0) showFeedback("");
+    });
+
+    // 4. Gestion des boutons de vote
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.btn-vote').forEach(btn => {
+            btn.onclick = function() {
+                localStorage.setItem('aurum_feedback_done', 'true');
+                const content = document.querySelector('.feedback-content');
+                if(content) content.innerHTML = "<h4>Merci !</h4><p>Votre avis aide Aurum Conseil à s'améliorer.</p>";
+                
+                setTimeout(() => {
+                    document.getElementById('feedback-popup').classList.remove('active');
+                    if (destinationApresFeedback) window.location.href = destinationApresFeedback;
+                }, 1500);
+            };
+        });
+
+        // Bouton fermer
+        const closeBtn = document.querySelector('.close-feedback');
+        if(closeBtn) {
+            closeBtn.onclick = () => {
+                localStorage.setItem('aurum_feedback_done', 'true');
+                document.getElementById('feedback-popup').classList.remove('active');
+                if (destinationApresFeedback) window.location.href = destinationApresFeedback;
+            };
+        }
+    });
+})();
+
+// 5. Intercepter le bouton "Précédent" s'il sert de retour à l'accueil sur la page de résultats
+// Ou si tu as un bouton "Quitter" spécifique, utilise cette fonction :
+window.verifierSortieSuccession = function(dest) {
+    if (!showFeedback(dest)) {
+        window.location.href = dest;
+    }
+};
+
+
+ (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ut57n7yi1r");
+
+    
+</script>
+
+</body>
+</html>

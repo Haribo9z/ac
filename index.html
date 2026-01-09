@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurum Conseil | Gestion de Patrimoine</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://www.google.com/recaptcha/api.js?render=6LfCfjwsAAAAAAnsQ2tnlFJI0rrw305aX56sRJE2"></script>
+    
+</head>
+
+<body>
+        <header class="main-header">
+    <nav class="nav-container">
+        <ul class="nav-group left-nav">
+            <li class="has-dropdown">
+                <a href="#" class="dropdown-toggle">Le Cabinet <i class="fa-solid fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="histoire.html">Notre histoire</a></li>
+                    <li><a href="adn.html">Notre ADN</a></li>
+                    <li><a href="engagements.html">Nos engagements</a></li>
+                </ul>
+            </li>
+            <li class="has-dropdown">
+                <a href="#">Nos Services <i class="fa-solid fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="assistance.html">Assistance Administrative</a></li>
+                    <li><a href="coaching.html">Coaching Budgétaire</a></li>
+                    <li><a href="prévoyance.html">Bilan de Prévoyance</a></li>
+                    <li><a href="accompagnement.html">Accompagnement Frontaliers</a></li>
+                    <li><a href="audit.html">Audit Patrimonial</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="header-center">
+            <div class="logo">
+                <a href="index.html"><img src="img/logo-svg.svg" alt="Aurum Conseil"></a>
+            </div>
+            <p class="header-slogan">Maîtrisez votre présent, bâtissez votre avenir.</p>
+        </div>
+        <br>
+
+        <ul class="nav-group right-nav">
+            <li><a href="ressources.html">Ressources</a></li>
+            <li><a href="blog.php">Blog</a></li>
+            <a href="contact.html" class="cta-contact">Contact</a>
+          
+        </ul>
+
+        <div id="mobile-menu-btn" class="burger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+</header>
+    
+
+  <main>
+    <section class="slider-container">
+        <div class="slider">
+            <div class="slide active" style="background-image: linear-gradient(rgba(13, 27, 42, 0.7), rgba(13, 27, 42, 0.7)), url('img/expertise.png');">
+                <div class="slide-content">
+                    <h2>Assistance Administrative</h2><br>
+                    <p>Un accompagnement sur mesure pour vos projets de vie.</p> <br>
+                    <div class="btn-group">
+                        <a href="index.html#services" class="slide-btn btn-primary">Découvrir nos services</a>
+                        <a href="contact.html" class="slide-btn">Nous contacter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: linear-gradient(rgba(13, 27, 42, 0.7), rgba(13, 27, 42, 0.7)), url('img/transfro.png');">
+                <div class="slide-content">
+                    <h2>Solutions Frontaliers</h2><br>
+                    <p>Optimisez votre situation entre la France et la Suisse.</p><br>
+                    <div class="btn-group">
+                        <a href="index.html#services" class="slide-btn btn-primary">Découvrir nos services</a>
+                        <a href="contact.html" class="slide-btn">Nous contacter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: linear-gradient(rgba(13, 27, 42, 0.7), rgba(13, 27, 42, 0.7)), url('img/budgetaire.png');">
+                <div class="slide-content">
+                    <h2>Coaching Budgétaire</h2><br>
+                    <p>Reprenez le contrôle de vos finances sereinement.</p><br>
+                    <div class="btn-group">
+                        <a href="index.html#services" class="slide-btn btn-primary">Découvrir nos services</a>
+                        <a href="contact.html" class="slide-btn">Nous contacter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: linear-gradient(rgba(13, 27, 42, 0.7), rgba(13, 27, 42, 0.7)), url('img/Prevoyance.png');">
+                <div class="slide-content">
+                    <h2>Bilan Prévoyance</h2><br>
+                    <p>Protégez votre famille et sécurisez votre avenir.</p><br>
+                    <div class="btn-group">
+                        <a href="index.html#services" class="slide-btn btn-primary">Découvrir nos services</a>
+                        <a href="contact.html" class="slide-btn">Nous contacter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="slide" style="background-image: linear-gradient(rgba(13, 27, 42, 0.7), rgba(13, 27, 42, 0.7)), url('img/Audit\ patrimonial.png');">
+                <div class="slide-content">
+                    <h2>Audit Patrimonial</h2><br>
+                    <p>Une analyse 360° pour une stratégie efficace.</p><br>
+                    <div class="btn-group">
+                        <a href="index.html#services" class="slide-btn btn-primary">Découvrir nos services</a>
+                        <a href="contact.html" class="slide-btn">Nous contacter</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+      <div class="dots">
+        <span class="dot active" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+        <span class="dot" onclick="currentSlide(4)"></span>
+        <span class="dot" onclick="currentSlide(5)"></span>
+    </div>
+
+    <a href="#bienvenue" class="scroll-indicator">
+        <i class="fa-solid fa-chevron-down"></i>
+    </a>
+    </section>
+
+    <section id="bienvenue" class="intro-section">
+    <div class="container-narrow">
+        <div class="intro-content reveal">
+            <span class="gold-subtitle">Bienvenue chez Aurum Conseil</span>
+            <h1>Cabinet de gestion de patrimoine et de coaching budgétaire</h1>
+            
+            <div class="intro-divider"></div>
+            
+            <p class="intro-text">
+                <strong>Aurum Conseil</strong> est un cabinet hybride qui combine le conseil en gestion de patrimoine et le coaching budgétaire. 
+                Nous plaçons l’humain et l’éducation financière au cœur de notre stratégie, convaincus que la maîtrise du budget est le premier pas vers la liberté.
+            </p>
+            
+            <p class="intro-text">
+                Que vous soyez au début de votre constitution patrimoniale ou en phase de transmission, nous accompagnons les particuliers, les professions libérales et les frontaliers à chaque étape de leur vie. 
+                Notre mission : vous transmettre les clés pour comprendre vos finances, bâtir des fondations solides et investir avec clarté, grâce à un conseil indépendant et accessible à tous.
+            </p>
+        </div>
+    </div>
+</section>
+
+    <section id="services" class="services-section section-separator">
+        <div class="container">
+            <div class="services-header">
+                <span class="gold-subtitle">NOS SERVICES</span>
+                <h2><strong>Une expertise complète à votre service</strong></h2>
+                <p>Du coaching budgétaire à l'audit patrimonial, nous vous accompagnons à chaque étape de votre vie financière.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="far fa-file-alt"></i></div>
+                    <h3>Assistance Administrative</h3>
+                    <p>Gestion et organisation de vos documents administratifs et financiers. Nous simplifions votre quotidien pour vous faire gagner du temps.</p>
+                    <ul class="service-list">
+                        <li>Déclaration d'impôts</li>
+                        <li>Suivi des échéances</li>
+                        <li>Gestion des contrats</li>
+                    </ul>
+                    <a href="assistance.html" class="service-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-wallet"></i></div>
+                    <h3>Coaching Budgétaire</h3>
+                    <p>Reprenez le contrôle de vos finances personnelles grâce à un accompagnement personnalisé et des outils pratiques.</p>
+                    <ul class="service-list">
+                        <li>Analyse des dépenses</li>
+                        <li>Plan d'épargne</li>
+                        <li>Objectifs financiers</li>
+                    </ul>
+                    <a href="coaching.html" class="service-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Bilan de Prévoyance</h3>
+                    <p>Protégez votre famille et votre patrimoine avec une analyse complète de vos besoins en couverture sociale et assurance.</p>
+                    <ul class="service-list">
+                        <li>Audit des garanties</li>
+                        <li>Optimisation des contrats</li>
+                        <li>Protection familiale</li>
+                    </ul>
+                    <a href="prévoyance.html" class="service-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <h3>Accompagnement Frontaliers</h3>
+                    <p>Solutions adaptées aux spécificités fiscales et sociales des travailleurs frontaliers. Expertise transfrontalière.</p>
+                    <ul class="service-list">
+                        <li>Fiscalité Suisse/France</li>
+                        <li>Prévoyance 2e/3e pilier</li>
+                        <li>Optimisation sociale</li>
+                    </ul>
+                    <a href="accompagnement.html" class="service-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Audit Patrimonial</h3>
+                    <p>Analyse globale de votre situation patrimoniale pour définir une stratégie d'optimisation et de développement. </p>
+                    <ul class="service-list">
+                        <li>Bilan complet</li>
+                        <li>Stratégie sur-mesure</li>
+                        <li>Suivi régulier</li>
+                    </ul>
+                    <a href="audit.html" class="service-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="clients" class="clients-section section-separator">
+        <div class="container">
+            <div class="services-header">
+                <span class="gold-subtitle">NOS CLIENTS</span>
+                <h2>Un accompagnement adapté à chaque profil</h2>
+                <p>Chaque situation est unique. Nous développons des stratégies sur-mesure selon votre profil et vos objectifs.</p>
+            </div>
+
+            <div class="clients-grid">
+                <div class="client-card">
+                    <div class="client-image" style="background-image: url('img/particulier.png');"></div>
+                    <div class="client-content">
+                        <div class="client-icon"><i class="fas fa-user-friends"></i></div>
+                        <h3>Particuliers</h3>
+                        <p>Que vous souhaitiez mieux gérer votre budget, préparer votre retraite ou transmettre votre patrimoine, nous vous accompagnons avec des solutions adaptées à vos objectifs de vie.</p>
+                        <ul class="service-list">
+                            <li>Gestion budgétaire personnalisée</li>
+                            <li>Préparation de la retraite</li>
+                            <li>Protection familiale</li>
+                            <li>Transmission de patrimoine</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="client-card">
+                    <div class="client-image" style="background-image: url('img/profession\ libere.png');"></div>
+                    <div class="client-content">
+                        <div class="client-icon"><i class="fas fa-briefcase"></i></div>
+                        <h3>Professions Libérales</h3>
+                        <p>Médecins, avocats, architectes... Votre statut particulier nécessite une expertise spécifique. Nous optimisons votre rémunération et protégeons votre activité.</p>
+                        <ul class="service-list">
+                            <li>Optimisation fiscale</li>
+                            <li>Prévoyance professionnelle</li>
+                            <li>Constitution de patrimoine</li>
+                            <li>Préparation de la cession</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="client-card">
+                    <div class="client-image" style="background-image: url('img/frontaliers.png');"></div>
+                    <div class="client-content">
+                        <div class="client-icon"><i class="fas fa-globe-europe"></i></div>
+                        <h3>Frontaliers</h3>
+                        <p>Travailler en Suisse tout en résidant en France implique des choix fiscaux et sociaux stratégiques. Notre expertise transfrontalière vous guide.</p>
+                        <ul class="service-list">
+                            <li>Choix du régime fiscal</li>
+                            <li>Prévoyance suisse (LPP, 3e pilier)</li>
+                            <li>Rapatriement de capitaux</li>
+                            <li>Couverture maladie optimale</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-section section-separator">
+        <div class="container">
+            <div class="services-header">
+                <span class="gold-subtitle">VOTRE RÉUSSITE</span>
+                <h2>Pourquoi choisir Aurum Conseil ?</h2>
+                <p>Plus qu’un simple conseil, nous construisons une relation de confiance durable pour sécuriser votre avenir.</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-balance-scale"></i></div>
+                    <div class="benefit-text">
+                        <h3>Indépendance Totale</h3>
+                        <p>En tant que cabinet indépendant, notre seul intérêt est le vôtre. Nous sélectionnons les meilleures stratégies sans aucun lien de dépendance bancaire.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="benefit-text">
+                        <h3>Éducation Financière</h3>
+                        <p>Nous ne nous contentons pas de gérer ; nous vous expliquons. Vous reprenez le pouvoir sur votre argent grâce à une compréhension claire de chaque décision.</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-handshake"></i></div>
+                    <div class="benefit-text">
+                        <h3>Accompagnement Humain</h3>
+                        <p>Un conseiller unique qui connaît votre histoire. Nous sommes à vos côtés pour ajuster votre stratégie à chaque changement de vie.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-box">
+                <h3>Prêt à donner une nouvelle dimension à votre patrimoine ?</h3>
+                <p>Le premier échange est offert et sans engagement. Discutons de vos projets dès aujourd'hui.</p>
+                <a href="contact.html#rendez-vous" class="slide-btn btn-primary">Prendre un rendez-vous offert</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-news-section section-separator">
+        <div class="container">
+            <div class="services-header">
+                <span class="gold-subtitle">BLOG & CONSEILS</span>
+                <h2>Nos dernières actualités</h2>
+                <p>Retrouvez nos derniers articles pour décrypter l'actualité financière.</p>
+            </div>
+
+            <div id="latest-articles-grid" class="blog-grid">
+                <p style="text-align: center; width: 100%;">Chargement des actualités...</p>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="blog.html" class="slide-btn">Voir tous les articles</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="partners-section section-separator">
+        <div class="container">
+            <div class="services-header">
+                <span class="gold-subtitle">PARTENAIRES</span>
+                <h2>Ils nous font confiance</h2>
+            </div>
+        </div>
+
+      <div class="logos-slider">
+    <div class="logos-slide-track" id="partners-track">
+        <div class="logo-item">
+            <a href="https://www.lien-partenaire1.com" target="_blank" rel="noopener"></a>
+                <img src="img/iroko.png" alt="Iroko">
+            </a>
+        </div>
+        
+        <div class="logo-item">
+            <a href="https://www.lien-partenaire2.com" target="_blank" rel="noopener">
+                <img src="img/remake as.avif" alt="Remake AM">
+            </a>
+        </div>
+        
+        <div class="logo-item">
+              <a href="https://www.lien-partenaire4.com" target="_blank" rel="noopener"></a>
+                <img src="img/ClubFunding.png" alt="ClubFunding">
+            </a>
+        </div>
+        
+        <div class="logo-item">
+            <a href="https://www.lien-partenaire4.com" target="_blank" rel="noopener">
+                <img src="img/Logo Nortia.jpg" alt="Nortia">
+            </a>
+        </div>
+        
+        <div class="logo-item">
+            <a href="https://www.lien-partenaire5.com" target="_blank" rel="noopener">
+                <img src="img/intencial patrimoine.png" alt="intencial Patrimoine">
+            </a>
+        </div>
+    </div>
+</div>
+
+</div>
+    </section>
+</main>
+
+ <div class="footer-separator"></div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main-content">
+                <div class="footer-column footer-brand-contact">
+                    <img src="img/logo-svg.svg" alt="Aurum Conseil" class="footer-logo relief-logo">
+                    <div class="contact-info">
+                        <p><i class="fa-solid fa-envelope gold"></i> <a href="mailto:contact@aurum-conseil.fr">contact@aurum-conseil.fr</a></p>
+                        <p><i class="fa-solid fa-phone gold"></i> <a href="tel:0607022420">06.07.02.24.20</a></p>
+                        <p><i class="fa-solid fa-map-marker-alt gold"></i> <span>3 Rue de Vescemont<br>90200 Rougegoutte</span></p>
+                    </div>
+
+                   <div class="working-hours">
+                        <h4 class="gold-title">Horaires d'ouverture</h4>
+                    <p><strong>Lundi - Vendredi :</strong> 9h00-12h00 et 14h00-18h00</p>
+                    <p><strong>Samedi :</strong> 9h00 - 13h00 (Uniquement sur rendez-vous)</p>
+                    <p><strong>Dimanche :</strong> Fermé</p>
+                </div>
+            </div> <div class="footer-column footer-nav-links">
+                <h4 class="gold-title">Liens utiles</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="histoire.html">Notre histoire</a></li>
+                        <li><a href="adn.html">Notre ADN</a></li>
+                        <li><a href="engagements.html">Nos engagements</a></li>
+                        <li><a href="assistance.html">Assistance Administrative</a></li>
+                        <li><a href="coaching.html">Coaching Budgétaire</a></li>
+                        <li><a href="prévoyance.html">Bilan de Prévoyance</a></li>
+                        <li><a href="accompagnement.html">Accompagnement Frontaliers</a></li>
+                        <li><a href="audit.html">Audit Patrimonial</a></li>
+                        <li><a href="blog.php">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column footer-nav-links">
+                    <h4 class="gold-title">Ressources</h4>
+                    <ul>
+                        <li><a href="bibliotheque.php">Bibliothèque</a></li>
+                        <li><a href="laboratoire.php">Comparateur</a></li>
+                        <li><a href="simulateurs.html">simulateurs </a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column footer-form">
+                    <h4 class="gold-title">Nous contacter</h4>
+                    <form id="footerContactForm" action="https://formsubmit.co/ajax/contact@aurum-conseil.fr" method="POST">
+                        <div class="footer-form-grid">
+                            <input type="text" name="nom_prenom" placeholder="Prénom et Nom" required>
+                            <input type="tel" name="tel" placeholder="Téléphone" required>
+                            <input type="email" name="email" placeholder="E-mail" required>
+                            <input type="hidden" name="g-recaptcha-response" id="recaptchaResponseFooter">
+                            <button type="submit" id="footerSubmitBtn" class="footer-btn-gold">Être recontacté</button>
+                        </div>
+                        <p id="footerStatus" style="display:none; color: #C5A059; font-size: 12px; margin-top: 10px;"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-legal-row-left">
+                <a href="confidentialite.html">Politique de confidentialité</a>
+                <span class="sep">|</span>
+                <a href="legales.html">Mentions Légales</a>
+                <span class="sep">|</span>
+                <a href="cookies.html">Gestion des cookies</a>
+            </div>
+            <br>
+            <div class="footer-accreditations-center">
+                <p>Aurum Conseil est enregistré et régulé par les autorités compétentes : <br><br> <img src="img/Logo CNCGP.png" alt="CNGP" class="logo-partner"> <img src="img/Logo Orias (1).png" alt="ORIAS" class="logo-partner"> <img src="img/Certification AMF.jpg" alt="AMF" class="logo-partner"></p>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <div class="copyright">@2026 Aurum Conseil. Tous droits réservés.</div>
+                <div class="social-side">
+                    <span class="gold-text-bold">Suivez-nous</span>
+                    <div class="social-links">
+                        <a href="https://x.com/AurumConseil" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+<script>
+    // GESTION AJAX DU FORMULAIRE FOOTER AVEC RECAPTCHA DYNAMIQUE
+    const footerForm = document.getElementById('footerContactForm');
+    const footerBtn = document.getElementById('footerSubmitBtn');
+    const footerStatus = document.getElementById('footerStatus');
+
+    if (footerForm) {
+        footerForm.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            footerBtn.disabled = true;
+            footerBtn.innerText = "Vérification...";
+            footerStatus.style.display = "block";
+            footerStatus.innerText = "Sécurisation de l'envoi...";
+
+            // 1. On demande un jeton tout neuf à Google au moment du clic
+            grecaptcha.ready(function() {
+                grecaptcha.execute('6LfCfjwsAAAAAAnsQ2tnlFJI0rrw305aX56sRJE2', {action: 'footer_coaching'}).then(function(token) {
+                    
+                    // 2. On insère le jeton dans le champ caché
+                    document.getElementById('recaptchaResponseFooter').value = token;
+
+                    const formData = new FormData(footerForm);
+
+                    // 3. On procède à l'envoi AJAX
+                    fetch(footerForm.action, {
+                        method: "POST",
+                        body: formData,
+                        headers: { 'Accept': 'application/json' }
+                    })
+                    .then(response => {
+                        if (response.ok) {
+                            // REDIRECTION VERS LA PAGE MERCI
+                            window.location.href = "merci.html";
+                        } else {
+                            footerStatus.innerText = "Erreur. Réessayez.";
+                            footerBtn.disabled = false;
+                            footerBtn.innerText = "Être recontacté";
+                        }
+                    })
+                    .catch(error => {
+                        footerStatus.innerText = "Erreur réseau.";
+                        footerBtn.disabled = false;
+                        footerBtn.innerText = "Être recontacté";
+                    });
+                });
+            });
+        });
+    }
+</script>
+
+
+<script>
+    async function loadHomeArticles() {
+        const grid = document.getElementById('latest-articles-grid');
+        if (!grid) return; // Sécurité si l'élément n'existe pas
+
+        try {
+            // On force la lecture du fichier JSON sans cache
+            const response = await fetch('articles.json?v=' + Date.now());
+            if (!response.ok) throw new Error("Fichier JSON introuvable");
+            
+            const articles = await response.json();
+            
+            // On récupère les 3 derniers articles
+            const latest = articles.slice(-3).reverse();
+
+            // On vide le message "Chargement..."
+            grid.innerHTML = '';
+
+            latest.forEach(article => {
+                grid.innerHTML += `
+                    <article class="blog-card">
+                        <a href="article-details.html?id=${article.id}" class="card-link" style="text-decoration:none;">
+                            <div class="card-image" style="height:200px; overflow:hidden;">
+                                <img src="${article.image}" alt="${article.title}" style="width:100%; height:100%; object-fit:cover;">
+                            </div>
+                            <div class="card-body" style="padding:25px;">
+                                <span class="card-tag" style="color:var(--aurum-gold); font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:1px;">${article.category}</span>
+                                <h3 class="card-title" style="font-family:'Playfair Display', serif; color:var(--aurum-blue); margin:12px 0; font-size:1.3rem; line-height:1.4;">${article.title}</h3>
+                                <p class="card-excerpt" style="color:#666; font-size:0.95rem; line-height:1.6; margin-bottom:0;">${article.excerpt}</p>
+                            </div>
+                        </a>
+                    </article>
+                `;
+            });
+        } catch (error) {
+            console.error("Erreur:", error);
+            grid.innerHTML = `<p style="text-align:center; width:100%; color:#999; padding:40px;">Nos actualités seront bientôt disponibles.</p>`;
+        }
+    }
+
+    // On lance la fonction
+    document.addEventListener('DOMContentLoaded', loadHomeArticles);
+
+
+     (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ut57n7yi1r");
+    
+</script>
+
+
+
+
+<script src="main.js"></script>
+
+</body>
+</html>

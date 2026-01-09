@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Audit de Trésorerie Immersif | Aurum Conseil</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="simulateurs-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold-aurum: #C5A059;
+            --deep-blue: #0B1B2B;
+        }
+        body { background-color: #f8f9fa; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; color: var(--deep-blue); }
+        
+        .sim-nav {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .btn-back {
+            text-decoration: none;
+            color: #C5A059;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+        .btn-back:hover { color: var(--gold-aurum); }
+
+        .sim-wrapper {
+            max-width: 1400px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 1fr 480px;
+            gap: 0;
+            background: #fff;
+            box-shadow: 0 30px 60px rgba(11, 27, 43, 0.1);
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .sim-input-section { 
+            padding: 40px 60px; 
+            height: 80vh; 
+            overflow-y: auto; 
+            position: relative;
+            border-right: 1px solid #f0f0f0; 
+        }
+        
+        .sim-input-section h1 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 40px; text-align: center; }
+        
+        .category-block { margin-bottom: 30px; border-bottom: 1px solid #f0f0f0; padding-bottom: 15px; }
+        .category-header { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+        .category-header h2 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin: 0; }
+        
+        .info-tip { color: var(--gold-aurum); cursor: help; font-size: 0.8rem; position: relative; }
+        .info-tip:hover::after {
+            content: attr(data-tip);
+            position: absolute; 
+            bottom: 150%; 
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--deep-blue); color: #fff;
+            padding: 12px; width: 220px; border-radius: 4px;
+            font-size: 0.7rem; font-family: 'Montserrat'; font-weight: 400; z-index: 1000; line-height: 1.4;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            pointer-events: none;
+        }
+
+        .input-single { margin-bottom: 20px; }
+        .input-single label { display: block; font-size: 0.65rem; font-weight: 700; color: #888; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; }
+        
+        input {
+            width: 100%;
+            padding: 10px 0;
+            border: none;
+            border-bottom: 1px solid #ddd;
+            font-family: 'Montserrat';
+            font-size: 1.1rem;
+            transition: 0.3s;
+            background: transparent;
+        }
+        input:focus { outline: none; border-bottom-color: var(--gold-aurum); }
+
+        .sim-result-section { 
+            background: var(--deep-blue); 
+            padding: 40px; 
+            color: #fff; 
+            position: sticky; 
+            top: 0; 
+            display: flex;
+            flex-direction: column;
+            min-height: 80vh;
+        }
+        
+        .summary-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--gold-aurum); margin-bottom: 30px; text-align: center; }
+        
+        .res-table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+        .res-table th { font-size: 0.6rem; text-transform: uppercase; color: rgba(255,255,255,0.4); padding-bottom: 10px; text-align: right; letter-spacing: 1px; }
+        .res-table th:first-child { text-align: left; }
+        .res-table td { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.8rem; text-align: right; }
+        .res-table td:first-child { text-align: left; color: rgba(255,255,255,0.8); }
+        .res-table .val-m { color: #fff; font-weight: 400; }
+        .res-table .val-a { color: var(--gold-aurum); font-weight: 600; width: 100px; }
+        
+        .highlight-row td { border-bottom: 2px solid var(--gold-aurum); padding-top: 15px; font-weight: 700 !important; color: var(--gold-aurum) !important; }
+
+        .ratio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .ratio-card { background: rgba(255,255,255,0.03); padding: 15px; border-left: 2px solid var(--gold-aurum); }
+        .ratio-label { font-size: 0.55rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.4); margin-bottom: 3px; display: block; }
+        .ratio-value { font-family: 'Playfair Display', serif; font-size: 1.2rem; }
+
+        .promo-coaching {
+            margin-top: auto;
+            padding: 25px 20px;
+            background: rgba(197, 160, 89, 0.08);
+            border: 1px dashed var(--gold-aurum);
+            border-radius: 4px;
+            text-align: center;
+        }
+        .promo-coaching h4 { font-family: 'Playfair Display', serif; color: var(--gold-aurum); margin: 0 0 10px 0; font-size: 1.1rem; }
+        .promo-coaching p { font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-bottom: 15px; line-height: 1.4; }
+        .btn-promo { 
+            display: inline-block;
+            background: var(--gold-aurum); 
+            color: var(--deep-blue); 
+            padding: 10px 20px; 
+            text-decoration: none; 
+            font-size: 0.65rem; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .btn-promo:hover { background: #fff; }
+
+        @media (max-width: 1100px) {
+            .sim-wrapper { grid-template-columns: 1fr; max-width: 95%; }
+            .sim-input-section { height: auto; border-right: none; border-bottom: 1px solid #f0f0f0; }
+        }
+
+        .feedback-container {
+    position: fixed;
+    bottom: -200px; /* Caché au début */
+    right: 30px;
+    width: 300px;
+    background: white;
+    border: 2px solid #C5A059;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    z-index: 9999;
+    transition: bottom 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    color: #0A192F;
+}
+
+.feedback-container.active { bottom: 30px; } /* Apparition */
+
+.close-feedback {
+    position: absolute; top: 5px; right: 10px;
+    background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #aaa;
+}
+
+.feedback-content { text-align: center; }
+.gold-icon { color: #C5A059; font-size: 1.5rem; margin-bottom: 10px; }
+.feedback-content h4 { margin: 5px 0; font-family: 'Playfair Display'; }
+.feedback-content p { font-size: 0.85rem; margin-bottom: 15px; }
+
+.feedback-btns { display: flex; gap: 10px; justify-content: center; }
+.btn-vote {
+    padding: 8px 15px; border-radius: 4px; border: 1px solid #C5A059;
+    background: transparent; color: #C5A059; cursor: pointer; transition: 0.3s;
+}
+.btn-vote:hover { background: #C5A059; color: white; }
+
+        /* ============================================================
+   RESPONSIVE DÉDIÉ AUX SIMULATEURS (MOBILE & TABLETTE)
+   ============================================================ */
+
+@media (max-width: 768px) {
+    /* 1. Ajustement de l'arrière-plan et du conteneur */
+    body { 
+        overflow-y: auto; /* Permet de scroller si le formulaire est long */
+    }
+    
+    #viewport {
+        padding: 20px;
+        align-items: flex-start; /* Aligne la fenêtre en haut */
+        padding-top: 100px; /* Espace pour le header fixe */
+        height: auto;
+        min-height: 100vh;
+    }
+
+    /* 2. Fenêtre du simulateur (Window) */
+    .window {
+        width: 95%;
+        padding: 25px 20px;
+        position: relative; /* Pour permettre le scroll naturel */
+        margin-bottom: 100px; /* Espace pour la barre de pub en bas */
+    }
+
+    h2 { font-size: 1.5rem; }
+
+    /* 3. Grilles de saisie (Passage sur 1 seule colonne) */
+    .input-grid {
+        grid-template-columns: 1fr !important; /* Force une seule colonne */
+        gap: 15px;
+    }
+
+    .field label { font-size: 0.65rem; }
+
+    /* 4. Boutons */
+    .btn-group {
+        flex-direction: column; /* Boutons l'un au-dessus de l'autre */
+        gap: 10px;
+    }
+    .btn {
+        width: 100%;
+        padding: 14px;
+        font-size: 0.75rem;
+    }
+
+    /* 5. Résultats et Chiffres */
+    .big-result {
+        font-size: 2rem !important;
+    }
+
+    .final-balance {
+        padding: 15px;
+    }
+
+    .final-balance > div {
+        grid-template-columns: 1fr !important; /* Synthèse sur une colonne */
+        text-align: center !important;
+    }
+
+    /* 6. Header du simulateur */
+    header {
+        padding: 15px 20px;
+    }
+    header div {
+        font-size: 1.1rem !important; /* Réduit le texte "AURUM" */
+        letter-spacing: 2px !important;
+    }
+    .back-link span {
+        display: none; /* Cache le texte "Retour" pour garder juste l'icône si besoin */
+    }
+
+    /* 7. Barre de publicité / Action en bas */
+    .aurum-ad-bar {
+        padding: 10px 20px;
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    .ad-text { font-size: 0.7rem; }
+}
+
+/* Ajustement spécifique pour les petits écrans (iPhone SE, etc.) */
+@media (max-height: 700px) {
+    .window { margin-top: 10px; }
+    h2 { margin-bottom: 15px; }
+    .finance-scroll { max-height: 250px; }
+}
+    </style>
+</head>
+<body>
+
+    <nav class="sim-nav">
+        <img src="img/logo-svg.svg" alt="Aurum" style="height: 25px;">
+        <a href="simulateurs.html" class="btn-back"><i class="fa-solid fa-chevron-left"></i> Retour aux profils</a>
+    </nav>
+
+    <main class="sim-wrapper">
+        <section class="sim-input-section">
+            <h1>Audit Budgétaire</h1>
+
+            <div class="category-block">
+                <div class="category-header">
+                    <h2>Ressources</h2>
+                    <i class="fa-regular fa-circle-question info-tip" data-tip="Indiquez ici le total de vos revenus mensuels nets."></i>
+                </div>
+                <div class="input-single">
+                    <label>Montant mensuel des ressources (€)</label>
+                    <input type="number" id="in-res" value="3500" oninput="runAudit()">
+                </div>
+            </div>
+
+            <div class="category-block">
+                <div class="category-header">
+                    <h2>Dépenses Fixes</h2>
+                    <i class="fa-regular fa-circle-question info-tip" data-tip="Loyer, crédits, abonnements, assurances, impôts."></i>
+                </div>
+                <div class="input-single">
+                    <label>Montant des charges fixes (€)</label>
+                    <input type="number" id="in-fix" value="1200" oninput="runAudit()">
+                </div>
+            </div>
+
+            <div class="category-block">
+                <div class="category-header">
+                    <h2>Dépenses Variables</h2>
+                    <i class="fa-regular fa-circle-question info-tip" data-tip="Alimentation, carburant, loisirs, santé."></i>
+                </div>
+                <div class="input-single">
+                    <label>Montant estimé des charges variables (€)</label>
+                    <input type="number" id="in-var" value="800" oninput="runAudit()">
+                </div>
+            </div>
+
+            <div class="category-block">
+                <div class="category-header">
+                    <h2>Épargne</h2>
+                    <i class="fa-regular fa-circle-question info-tip" data-tip="Montant placé sur vos livrets de précaution (Livret A, LDDS...)."></i>
+                </div>
+                <div class="input-single">
+                    <label>Épargne mensuelle (€)</label>
+                    <input type="number" id="in-save" value="200" oninput="runAudit()">
+                </div>
+            </div>
+
+            <div class="category-block" style="border-bottom: none;">
+                <div class="category-header">
+                    <h2>Investissement</h2>
+                    <i class="fa-regular fa-circle-question info-tip" data-tip="Montant investi sur des supports long terme (PEA, Assurance-vie, Bourse)."></i>
+                </div>
+                <div class="input-single">
+                    <label>Investissement mensuel (€)</label>
+                    <input type="number" id="in-inv" value="300" oninput="runAudit()">
+                </div>
+            </div>
+        </section>
+
+        <section class="sim-result-section">
+            <h3 class="summary-title">Synthèse</h3>
+            
+            <table class="res-table">
+                <thead>
+                    <tr>
+                        <th>Poste</th>
+                        <th>Mensuel</th>
+                        <th>Annuel</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ressources Totales</td>
+                        <td class="val-m" id="out-res-m">0 €</td>
+                        <td class="val-a" id="out-res-a">0 €</td>
+                    </tr>
+                    <tr>
+                        <td>Charges Fixes (-)</td>
+                        <td class="val-m" id="out-fix-m">0 €</td>
+                        <td class="val-a" id="out-fix-a">0 €</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td>RESTE À VIVRE</td>
+                        <td id="out-reste-m">0 €</td>
+                        <td id="out-reste-a">0 €</td>
+                    </tr>
+                    <tr>
+                        <td>Charges Variables (-)</td>
+                        <td class="val-m" id="out-var-m">0 €</td>
+                        <td class="val-a" id="out-var-a">0 €</td>
+                    </tr>
+                    <tr>
+                        <td>Total des Charges</td>
+                        <td class="val-m" id="out-total-c-m">0 €</td>
+                        <td class="val-a" id="out-total-c-a">0 €</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td>CAPACITÉ D'ÉPARGNE</td>
+                        <td id="out-cap-m">0 €</td>
+                        <td id="out-cap-a">0 €</td>
+                    </tr>
+                    <tr>
+                        <td>Épargne (-)</td>
+                        <td class="val-m" id="out-save-m">0 €</td>
+                        <td class="val-a" id="out-save-a">0 €</td>
+                    </tr>
+                    <tr>
+                        <td>Investissement (-)</td>
+                        <td class="val-m" id="out-inv-m">0 €</td>
+                        <td class="val-a" id="out-inv-a">0 €</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td>SOLDE NET FINAL</td>
+                        <td id="out-solde-m">0 €</td>
+                        <td id="out-solde-a">0 €</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="ratio-grid">
+                <div class="ratio-card">
+                    <span class="ratio-label">Taux d'Épargne</span>
+                    <div class="ratio-value" id="val-tx-save">0%</div>
+                </div>
+                <div class="ratio-card">
+                    <span class="ratio-label">Taux d'Invest.</span>
+                    <div class="ratio-value" id="val-tx-inv">0%</div>
+                </div>
+            </div>
+
+            <div class="ratio-grid">
+                <div class="ratio-card" style="grid-column: span 2;">
+                    <span class="ratio-label">Épargne de Précaution Cible (6 mois)</span>
+                    <div class="ratio-value" id="val-prec" style="color:var(--gold-aurum);">0 €</div>
+                </div>
+            </div>
+
+            <div class="promo-coaching">
+                <h4>Coaching Budgétaire</h4>
+                <p>Optimisez votre structure de revenus et accélérez votre liberté financière avec nos experts.</p>
+                <a href="coaching.html" class="btn-promo">En savoir plus</a>
+            </div>
+
+            <div style="margin-top:20px; font-size:0.55rem; color:rgba(255,255,255,0.3); text-align: center;">
+                * Données calculées sur une base de 12 mois.
+            </div>
+        </section>
+    </main>
+
+    <div id="feedback-popup" class="feedback-container">
+    <button class="close-feedback">&times;</button>
+    <div class="feedback-content">
+        <i class="fa-solid fa-star gold-icon"></i>
+        <h4>Votre avis nous intéresse</h4>
+        <p>Avez-vous trouvé ce simulateur utile ?</p>
+        <div class="feedback-btns">
+            <button class="btn-vote" data-val="oui">Oui</button>
+            <button class="btn-vote" data-val="non">Pas vraiment</button>
+        </div>
+    </div>
+</div>
+
+    <script>
+        function runAudit() {
+            const resM = parseFloat(document.getElementById('in-res').value) || 0;
+            const fixM = parseFloat(document.getElementById('in-fix').value) || 0;
+            const varM = parseFloat(document.getElementById('in-var').value) || 0;
+            const saveM = parseFloat(document.getElementById('in-save').value) || 0;
+            const invM = parseFloat(document.getElementById('in-inv').value) || 0;
+
+            const resteVM = resM - fixM;
+            const totalChargesM = fixM + varM;
+            const capaciteM = resM - totalChargesM;
+            const soldeM = capaciteM - saveM - invM;
+            
+            const txSave = resM > 0 ? (saveM / resM) * 100 : 0;
+            const txInv = resM > 0 ? (invM / resM) * 100 : 0;
+            const precCible = totalChargesM * 6;
+
+            const dataTable = {
+                'out-res': resM,
+                'out-fix': fixM,
+                'out-reste': resteVM,
+                'out-var': varM,
+                'out-total-c': totalChargesM,
+                'out-cap': capaciteM,
+                'out-save': saveM,
+                'out-inv': invM,
+                'out-solde': soldeM
+            };
+
+            for (const [id, val] of Object.entries(dataTable)) {
+                const elementM = document.getElementById(`${id}-m`);
+                const elementA = document.getElementById(`${id}-a`);
+                if(elementM) elementM.innerText = Math.round(val).toLocaleString() + " €";
+                if(elementA) elementA.innerText = Math.round(val * 12).toLocaleString() + " €";
+            }
+
+            document.getElementById('val-tx-save').innerText = txSave.toFixed(1) + "%";
+            document.getElementById('val-tx-inv').innerText = txInv.toFixed(1) + "%";
+            document.getElementById('val-prec').innerText = Math.round(precCible).toLocaleString() + " €";
+        }
+
+        window.onload = runAudit;
+
+       
+        // 1. Détection des résultats
+let resultatsConsultes = false;
+
+// Dans ce simulateur, les résultats s'affichent dès qu'on change un chiffre
+// On considère les résultats consultés dès qu'une saisie est faite
+const inputs = document.querySelectorAll('input');
+inputs.forEach(input => {
+    input.addEventListener('input', () => {
+        resultatsConsultes = true;
+    });
+});
+
+// 2. Fonction pour afficher la popup
+function showFeedback() {
+    const aDejaRepondu = localStorage.getItem('aurum_feedback_done');
+    
+    // On affiche si : l'utilisateur a interagi ET n'a pas encore répondu au sondage
+    if (resultatsConsultes && !aDejaRepondu) {
+        document.getElementById('feedback-popup').classList.add('active');
+        return true; // La popup est affichée
+    }
+    return false; // Rien ne s'affiche
+}
+
+// 3. Détection de la sortie par le haut (fermeture onglet)
+document.addEventListener('mouseleave', (e) => {
+    if (e.clientY < 0) showFeedback();
+});
+
+// 4. Détecter le clic sur votre bouton "Retour aux profils"
+// Attention : votre classe est .btn-back dans ce fichier
+const btnRetour = document.querySelector('.btn-back');
+if(btnRetour) {
+    btnRetour.addEventListener('click', (e) => {
+        const aDejaRepondu = localStorage.getItem('aurum_feedback_done');
+        
+        // Si les résultats sont vus et qu'il n'a jamais répondu
+        if (resultatsConsultes && !aDejaRepondu) {
+            e.preventDefault(); // On bloque la navigation
+            showFeedback();
+            
+            // On laisse 3 secondes pour voter, puis on redirige
+            setTimeout(() => { 
+                window.location.href = btnRetour.getAttribute('href'); 
+            }, 3500);
+        }
+    });
+}
+
+// 5. Enregistrer la réponse (localStorage) pour ne plus l'afficher
+document.querySelectorAll('.btn-vote').forEach(btn => {
+    btn.addEventListener('click', function() {
+        localStorage.setItem('aurum_feedback_done', 'true');
+        const content = document.querySelector('.feedback-content');
+        content.innerHTML = '<i class="fa-solid fa-check gold-icon"></i><h4>Merci !</h4><p>Votre retour a bien été pris en compte.</p>';
+        
+        setTimeout(() => {
+            document.getElementById('feedback-popup').classList.remove('active');
+            // Si on venait de cliquer sur retour, on finit la redirection
+            if(window.location.hash === "#redirect") window.location.href = "simulateurs.html";
+        }, 2000);
+    });
+});
+
+// Fermeture par la croix
+document.querySelector('.close-feedback').addEventListener('click', () => {
+    localStorage.setItem('aurum_feedback_done', 'true'); // On enregistre pour ne plus harceler
+    document.getElementById('feedback-popup').classList.remove('active');
+});
+
+ (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ut57n7yi1r");
+    
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stratégie Fiscale | Aurum Conseil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --white-pure: #FFFFFF;
+            --gold-aurum: #C5A059;
+            --blue-aurum: #0B1B2B;
+            --text-dark: #1A1A1A;
+            --red-error: #e74c3c;
+            --green-success: #27ae60;
+        }
+
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; font-family: 'Montserrat', sans-serif; background: #f4f7f9; overflow: hidden; }
+        
+        header { 
+            padding: 15px 50px; 
+            display: grid; 
+            grid-template-columns: 1fr auto 1fr; 
+            align-items: center; 
+            background: var(--white-pure); 
+            border-bottom: 2px solid var(--gold-aurum); 
+            z-index: 10; 
+            position: relative; 
+            height: 85px;
+            box-sizing: border-box;
+        }
+
+        .header-back { justify-self: start; }
+        .header-center { text-align: center; }
+        
+        /* Suppression du style bleu et souligné par défaut */
+.sim-nav {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: flex-start; /* Aligne le bouton à gauche */
+    background: transparent; /* Pas de fond blanc si tu ne veux pas */
+    position: relative;
+    z-index: 1000;
+}
+
+#fixed-back-button {
+    text-decoration: none !important; /* Force la suppression du soulignement */
+    color: #C5A059 !important; /* Force ta couleur Gold Aurum */
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s ease;
+}
+
+#fixed-back-button i {
+    font-size: 0.8rem;
+    color: #C5A059;
+}
+
+/* Effet au survol */
+#fixed-back-button:hover {
+    color: #FFFFFF !important; /* Devient blanc au survol pour le contraste */
+    transform: translateX(-5px); /* Petit glissement à gauche */
+}
+
+#fixed-back-button:hover i {
+    color: #FFFFFF;
+}
+        .main-container { 
+            display: grid; 
+            grid-template-columns: 280px 1fr 380px; 
+            height: calc(100vh - 85px); 
+        }
+
+        .nav-sidebar { 
+            background: var(--blue-aurum); 
+            padding: 30px 20px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
+        }
+        .nav-item { padding: 14px 20px; margin-bottom: 12px; border-radius: 8px; color: rgba(255,255,255,0.4); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 12px; transition: 0.3s; }
+        .nav-item.active { background: rgba(197, 160, 89, 0.2); color: var(--gold-aurum); border: 1px solid var(--gold-aurum); }
+
+        .content-area { 
+            padding: 60px; 
+            overflow-y: auto; 
+            background: #fff; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center;
+        }
+
+        .tax-panel { 
+            display: none; 
+            width: 95%; 
+            max-width: 1400px; 
+            animation: fadeIn 0.5s ease forwards; 
+        }
+
+        .tax-panel.active { display: flex; flex-direction: column; gap: 30px; }
+        
+        .tax-panel h2 { font-family: 'Playfair Display'; font-size: 2.8rem; margin: 0; color: var(--blue-aurum); }
+        .tax-panel h2 span { color: var(--gold-aurum); }
+
+        .input-card { background: #fff; border-radius: 12px; padding: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #eee; }
+        
+        .dual-grid { display: grid; grid-template-columns: 1fr; gap: 30px; width: 100%; }
+        .dual-grid.active-couple { grid-template-columns: 1fr 1fr; max-width: 100%; }
+        
+        label { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--blue-aurum); margin-bottom: 12px; font-weight: 700; }
+        input, select { width: 100%; background: #fcfcfc; border: 1px solid #ddd; padding: 14px; border-radius: 8px; font-size: 1rem; outline: none; box-sizing: border-box; transition: 0.3s; }
+        input:focus { border-color: var(--gold-aurum); background: #fff; }
+
+        .rcm-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr 40px; gap: 10px; align-items: end; margin-bottom: 15px; background: #fdfdfd; padding: 15px; border-radius: 8px; border: 1px solid #f0f0f0; }
+        .remove-btn { color: #e74c3c; cursor: pointer; font-size: 1.2rem; text-align: center; line-height: 40px; }
+
+        .filter-question { background: #f8f9fa; border: 1px solid var(--gold-aurum); padding: 30px; border-radius: 12px; }
+        .filter-content { display: none; margin-top: 20px; }
+
+        .btn-container { display: flex; justify-content: space-between; width: 100%; margin-top: 40px; }
+        
+        #global-next-btn { 
+            background: var(--gold-aurum); color: #fff; border: none; padding: 18px 50px; 
+            border-radius: 50px; font-weight: 700; cursor: pointer; transition: 0.3s; 
+            box-shadow: 0 5px 15px rgba(197,160,89,0.3); font-size: 1rem;
+        }
+        #global-prev-btn {
+            background: transparent; color: #999; border: 1px solid #ddd; padding: 18px 30px; 
+            border-radius: 50px; font-weight: 700; cursor: pointer; transition: 0.3s;
+            display: none; align-items: center;
+        }
+        #global-prev-btn:hover { background: #f0f0f0; color: var(--blue-aurum); }
+        #global-next-btn:hover { background: var(--blue-aurum); transform: translateY(-3px); }
+
+        .summary-sidebar { 
+            background: #f8f9fa; 
+            padding: 15px 20px; 
+            border-left: 1px solid #eee; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; 
+            height: 100%;
+            box-sizing: border-box;
+            overflow-y: hidden;
+        }
+        
+        .stat-card { background: var(--blue-aurum); padding: 12px; border-radius: 10px; color: #fff; text-align: center; border-bottom: 3px solid var(--gold-aurum); margin-bottom: 10px; cursor: pointer;}
+        .stat-value { font-size: 1.8rem; font-weight: 700; color: var(--gold-aurum); margin: 5px 0; }
+        
+        .payment-card { background: #fff; padding: 12px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+        .payment-card h4 { margin: 0 0 10px 0; font-size: 0.65rem; text-transform: uppercase; color: var(--blue-aurum); letter-spacing: 1px; }
+
+        .solde-box { padding: 8px; border-radius: 6px; text-align: center; margin-top: 8px; font-weight: 700; transition: 0.3s; }
+
+        .solde-regler { background: #fff2f2; color: var(--red-error); border: 1px solid #ffcfcf; }
+        .solde-remboursement { background: #f2fff6; color: var(--green-success); border: 1px solid #cfffdb; }
+
+        .blurred { filter: blur(6px); user-select: none; pointer-events: none; }
+
+        .add-btn { background: var(--blue-aurum); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 600; margin-top: 10px; transition: 0.3s; }
+        .add-btn:hover { background: var(--gold-aurum); }
+
+        .summary-section h3 { font-size: 0.7rem; color: var(--gold-aurum); text-transform: uppercase; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-bottom: 8px; }
+
+        .defis-box-sidebar {
+            background: #fff;
+            border: 2px dashed var(--gold-aurum);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .defis-box-sidebar h5 { font-family: 'Playfair Display'; font-size: 0.95rem; margin: 0 0 5px 0; color: var(--blue-aurum); }
+        .defis-box-sidebar p { font-size: 0.65rem; color: #666; margin-bottom: 10px; }
+
+        .promo-card {
+            padding: 15px;
+            background: linear-gradient(135deg, #0b1b2b 0%, #162d44 100%);
+            border-radius: 10px;
+            color: white;
+            border-left: 4px solid var(--gold-aurum);
+            margin-top: 5px;
+        }
+        .promo-card h4 { font-family: 'Playfair Display'; font-size: 1rem; margin: 0 0 5px 0; color: var(--gold-aurum); }
+        .promo-card p { font-size: 0.7rem; line-height: 1.3; opacity: 0.8; margin-bottom: 10px; }
+        
+        .btn-defis {
+            display: block;
+            text-align: center;
+            background: var(--gold-aurum);
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.65rem; font-weight: 700; text-transform: uppercase; transition: 0.3s;
+        }
+
+        .modal-overlay { 
+            position: fixed; top:0; left:0; width:100%; height:100%; 
+            background: rgba(11, 27, 43, 0.9); z-index: 1000; 
+            display: none; justify-content: center; align-items: center; 
+        }
+        .modal-content { background: white; padding: 40px; border-radius: 20px; width: 450px; position: relative; }
+        .close-modal { position: absolute; top: 20px; right: 20px; cursor: pointer; font-size: 1.5rem; }
+
+        .recap-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #eee; font-size: 0.75rem; }
+        .recap-item span:first-child { font-weight: 600; color: var(--blue-aurum); }
+        .recap-group { margin-bottom: 15px; }
+
+        .disclaimer-text { font-size: 0.55rem; color: #999; text-align: center; margin-bottom: 5px; line-height: 1.1; }
+
+        .dynamic-section-title { font-size: 0.8rem; color: var(--blue-aurum); font-weight: 700; margin: 20px 0 10px 0; border-bottom: 1px solid #ddd; padding-bottom: 5px; text-transform: uppercase; }
+        .dynamic-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 40px; gap: 10px; align-items: center; margin-bottom: 10px; }
+
+        .final-disclaimer { 
+            margin-top: 50px; 
+            padding: 20px; 
+            border-top: 1px solid #eee; 
+            text-align: center; 
+            font-size: 0.75rem; 
+            color: #777; 
+            font-style: italic; 
+            width: 100%;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+
+
+        .feedback-container {
+    position: fixed;
+    bottom: -200px; /* Caché au début */
+    right: 30px;
+    width: 300px;
+    background: white;
+    border: 2px solid #C5A059;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    z-index: 9999;
+    transition: bottom 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    color: #0A192F;
+}
+
+.feedback-container.active { bottom: 30px; } /* Apparition */
+
+.close-feedback {
+    position: absolute; top: 5px; right: 10px;
+    background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #aaa;
+}
+
+.feedback-content { text-align: center; }
+.gold-icon { color: #C5A059; font-size: 1.5rem; margin-bottom: 10px; }
+.feedback-content h4 { margin: 5px 0; font-family: 'Playfair Display'; }
+.feedback-content p { font-size: 0.85rem; margin-bottom: 15px; }
+
+.feedback-btns { display: flex; gap: 10px; justify-content: center; }
+.btn-vote {
+    padding: 8px 15px; border-radius: 4px; border: 1px solid #C5A059;
+    background: transparent; color: #C5A059; cursor: pointer; transition: 0.3s;
+}
+.btn-vote:hover { background: #C5A059; color: white; }
+
+
+/* ============================================================
+   MESSAGE D'AVERTISSEMENT MOBILE
+   ============================================================ */
+#mobile-warning {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(11, 27, 43, 0.98);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#mobile-warning.show {
+    display: flex;
+}
+
+.mobile-warning-content {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.mobile-warning-icon {
+    font-size: 3.5rem;
+    color: var(--gold-aurum);
+    margin-bottom: 20px;
+}
+
+.mobile-warning-content h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--blue-aurum);
+    font-size: 1.8rem;
+    margin: 0 0 15px 0;
+}
+
+.mobile-warning-content h2 span {
+    color: var(--gold-aurum);
+}
+
+.mobile-warning-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.mobile-warning-content .warning-note {
+    font-size: 0.85rem;
+    color: #999;
+    font-style: italic;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.btn-understand {
+    background: var(--gold-aurum);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-understand:hover {
+    background: var(--blue-aurum);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(197, 160, 89, 0.4);
+}
+
+/* ============================================================
+   RESPONSIVE MOBILE & TABLETTE – STRATÉGIE FISCALE
+   ============================================================ */
+
+@media (max-width: 1024px) {
+
+    /* --- STRUCTURE GLOBALE --- */
+    .main-container {
+        grid-template-columns: 220px 1fr;
+    }
+
+    .summary-sidebar {
+        display: none;
+    }
+
+    .content-area {
+        padding: 40px 30px;
+    }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+    body, html {
+        overflow: auto;
+    }
+
+    /* --- HEADER --- */
+    header {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding: 15px;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .header-back {
+        justify-self: start;
+    }
+
+    /* --- LAYOUT PRINCIPAL --- */
+    .main-container {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    /* --- SIDEBAR GAUCHE --- */
+    .nav-sidebar {
+        display: none;
+    }
+
+    /* --- CONTENU --- */
+    .content-area {
+        padding: 30px 15px;
+        justify-content: flex-start;
+    }
+
+    .tax-panel {
+        width: 100%;
+    }
+
+    .tax-panel h2 {
+        font-size: 1.9rem;
+        text-align: center;
+    }
+
+    /* --- CARTES INPUT --- */
+    .input-card {
+        padding: 20px;
+    }
+
+    /* --- GRILLES --- */
+    .dual-grid,
+    .dual-grid.active-couple {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .rcm-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .dynamic-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    /* --- LABELS & INPUTS --- */
+    label {
+        font-size: 0.65rem;
+        margin-bottom: 6px;
+    }
+
+    input, select {
+        font-size: 1rem;
+        padding: 12px;
+    }
+
+    /* --- BOUTONS NAV --- */
+    .btn-container {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    #global-prev-btn,
+    #global-next-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* --- MODAL --- */
+    .modal-content {
+        width: calc(100% - 30px);
+        padding: 25px;
+    }
+
+    /* --- FEEDBACK --- */
+    .feedback-container {
+        width: calc(100% - 30px);
+        right: 15px;
+        bottom: -260px;
+    }
+
+    .feedback-container.active {
+        bottom: 15px;
+    }
+
+    /* --- MESSAGE MOBILE WARNING --- */
+    .mobile-warning-content {
+        padding: 30px 20px;
+        max-width: 90%;
+    }
+
+    .mobile-warning-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .mobile-warning-content p {
+        font-size: 0.95rem;
+    }
+}
+
+/* ===== PETITS MOBILES ===== */
+@media (max-width: 380px) {
+
+    .tax-panel h2 {
+        font-size: 1.6rem;
+    }
+
+    header div {
+        font-size: 0.6rem;
+    }
+
+    .mobile-warning-icon {
+        font-size: 2.5rem;
+    }
+
+    .mobile-warning-content h2 {
+        font-size: 1.3rem;
+    }
+}
+
+
+      
+    </style>
+</head>
+<body>
+
+    <!-- MESSAGE D'AVERTISSEMENT MOBILE -->
+    <div id="mobile-warning">
+        <div class="mobile-warning-content">
+            <div class="mobile-warning-icon">
+                <i class="fas fa-desktop"></i>
+            </div>
+            <h2>Expérience <span>Optimale</span></h2>
+            <p>Ce simulateur est conçu pour offrir une expérience optimale sur <strong>PC et tablette</strong>.</p>
+            <div class="warning-note">
+                <i class="fas fa-info-circle"></i> Pour une utilisation sur mobile, certaines fonctionnalités peuvent être limitées. Nous vous recommandons d'utiliser un écran plus large pour profiter pleinement de toutes les fonctionnalités.
+            </div>
+            <button class="btn-understand" onclick="closeMobileWarning()">
+                J'ai compris
+            </button>
+        </div>
+    </div>
+
+    <div id="contactModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeContactModal()">&times;</span>
+            <h2>Accéder à mes <span style="color:var(--gold-aurum)">résultats</span></h2>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 25px;">Complétez vos informations pour déverrouiller votre analyse fiscale personnalisée.</p>
+            <form id="leadForm" onsubmit="unlockResults(event)">
+                <div style="margin-bottom:15px;">
+                    <label>Nom complet</label>
+                    <input type="text" required placeholder="Ex: Jean Dupont">
+                </div>
+                <div style="margin-bottom:15px;">
+                    <label>Email professionnel</label>
+                    <input type="email" required placeholder="jean@exemple.com">
+                </div>
+                <div style="margin-bottom:20px;">
+                    <label>Téléphone</label>
+                    <input type="tel" required placeholder="06 .. .. .. ..">
+                </div>
+                <button type="submit" class="add-btn" style="width:100%; padding:15px; background:var(--gold-aurum); font-size:1rem;">VOIR MON ÉTUDE GRATUITE</button>
+            </form>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-back">
+        <nav class="sim-nav">
+    <a href="simulateurs.html#fiscalité" id="fixed-back-button">
+        <i class="fas fa-chevron-left"></i> Retour aux simulateurs
+    </a>
+</nav>
+        </div>
+        <div class="header-center">
+            <div style="font-family: 'Playfair Display'; font-size: 1.6rem; color: var(--blue-aurum);">AURUM <span style="color: var(--gold-aurum);">CONSEIL</span></div>
+            <div style="font-size: 0.7rem; font-weight:700; letter-spacing: 1px;">STRATÉGIE FISCALE GLOBALE</div>
+        </div>
+        <div class="header-right"></div> 
+    </header>
+
+   <div class="main-container">
+    <div class="nav-sidebar">
+        <div class="nav-group">
+            <div id="nav-step1" class="nav-item active"><i class="fa-solid fa-users"></i> Foyer Fiscal</div>
+            <div id="nav-step2" class="nav-item"><i class="fa-solid fa-stamp"></i> Traitements et Salaires</div>
+            <div id="nav-step3" class="nav-item"><i class="fa-solid fa-briefcase"></i> Revenus Pros</div>
+            <div id="nav-step4" class="nav-item"><i class="fa-solid fa-house"></i> Fonciers</div>
+            <div id="nav-step5" class="nav-item"><i class="fa-solid fa-coins"></i> RCM & Placements</div>
+            <div id="nav-stepextra" class="nav-item"><i class="fa-solid fa-star"></i> Revenus Exceptionnels</div>
+            <div id="nav-step6" class="nav-item"><i class="fa-solid fa-gift"></i> Défiscalisation</div>
+            <div id="nav-step7" class="nav-item"><i class="fa-solid fa-gem"></i> IFI</div>
+        </div>
+        <div id="nav-step8" class="nav-item"><i class="fa-solid fa-clipboard-check"></i> Synthèse</div>
+    </div>
+
+    <div class="content-area" id="sim-content">
+        
+        <div id="step1" class="tax-panel active">
+            <h2>Configuration du <span>Foyer</span></h2>
+            <div class="input-card">
+                <label>Situation Familiale</label>
+                <select id="foyer_statut" onchange="updateTax(); toggleD2();">
+                    <option value="Célibataire / Divorcé(e)">Célibataire / Divorcé(e)</option>
+                    <option value="Marié(e) / Pacsé(e)">Marié(e) / Pacsé(e)</option>
+                </select>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+                    <div><label>Nombre d'enfants</label><input type="number" id="foyer_enfants" value="0" oninput="updateTax()"></div>
+                    <div><label>Demi-part sup.</label><select id="foyer_demi" onchange="updateTax()"><option value="Non">Non</option><option value="Oui">Oui</option></select></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="step2" class="tax-panel">
+            <h2>Traitements et <span>Salaires</span></h2>
+            <div id="salaires_grid" class="dual-grid">
+                <div class="input-card">
+                    <label style="color:var(--gold-aurum)">Déclarant 1</label>
+                    <div style="margin-bottom: 15px;">
+                        <label>Type de revenu</label>
+                        <select id="sal_type_d1" onchange="updateTax()">
+                            <option>Salaire Brut Annuel</option>
+                            <option>Pensions, Retraites</option>
+                            <option>Rentes Viagères</option>
+                            <option>Chômage</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label>Option Fiscale</label>
+                        <select id="sal_opt_d1" onchange="toggleRealFields(); updateTax();">
+                            <option value="10">Abattement forfaitaire 10%</option>
+                            <option value="0">Frais Réels</option>
+                        </select>
+                    </div>
+                    <label>Montant annuel (€)</label>
+                    <input type="number" id="sal_val_d1" placeholder="0" oninput="updateTax()">
+                    
+                    <div id="frais_reel_box_d1" style="display:none; margin-top:15px; border-top:1px solid #eee; padding-top:10px;">
+                        <label>Montant des frais réels (€)</label>
+                        <input type="number" id="sal_frais_d1" placeholder="Ex: 4500" oninput="updateTax()">
+                    </div>
+                </div>
+
+                <div class="input-card d2-only" style="display:none;">
+                    <label style="color:var(--gold-aurum)">Déclarant 2</label>
+                    <div style="margin-bottom: 15px;">
+                        <label>Type de revenu</label>
+                        <select id="sal_type_d2" onchange="updateTax()">
+                            <option>Salaire Brut Annuel</option>
+                            <option>Pensions, Retraites</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label>Option Fiscale</label>
+                        <select id="sal_opt_d2" onchange="toggleRealFields(); updateTax();">
+                            <option value="10">Abattement forfaitaire 10%</option>
+                            <option value="0">Frais Réels</option>
+                        </select>
+                    </div>
+                    <label>Montant annuel (€)</label>
+                    <input type="number" id="sal_val_d2" placeholder="0" oninput="updateTax()">
+
+                    <div id="frais_reel_box_d2" style="display:none; margin-top:15px; border-top:1px solid #eee; padding-top:10px;">
+                        <label>Montant des frais réels (€)</label>
+                        <input type="number" id="sal_frais_d2" placeholder="Ex: 4500" oninput="updateTax()">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="step3" class="tax-panel">
+            <h2>Bénéfices <span>Professionnels</span></h2>
+            <div class="filter-question">
+                <label>Avez-vous perçu des bénéfices professionnels ?</label>
+                <select id="has_pro" onchange="toggleFilter('pro')">
+                    <option value="non">Non</option>
+                    <option value="oui">Oui</option>
+                </select>
+            </div>
+            <div id="filter_pro" class="filter-content">
+                <div id="pro_grid" class="dual-grid">
+                    <div class="input-card">
+                        <label style="color:var(--gold-aurum)">Déclarant 1</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <select id="pro_type_d1" onchange="updateTax()">
+                                <option value="BNC">BNC</option>
+                                <option value="BIC">BIC</option>
+                                <option value="BA">BA (Agricole)</option>
+                            </select>
+                            <select id="pro_regime_d1" onchange="toggleRealFields(); updateTax();"><option value="Micro">Micro</option><option value="Réel">Réel</option></select>
+                        </div>
+                        <input type="number" id="pro_val_d1" placeholder="Montant" oninput="updateTax()">
+                        <div id="pro_frais_box_d1" style="display:none; margin-top:10px;">
+                            <label>Charges réelles (€)</label>
+                            <input type="number" id="pro_frais_d1" placeholder="0" oninput="updateTax()">
+                        </div>
+                    </div>
+                    <div class="input-card d2-only" style="display:none;">
+                        <label style="color:var(--gold-aurum)">Déclarant 2</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <select id="pro_type_d2" onchange="updateTax()">
+                                <option value="BNC">BNC</option>
+                                <option value="BIC">BIC</option>
+                                <option value="BA">BA (Agricole)</option>
+                            </select>
+                            <select id="pro_regime_d2" onchange="toggleRealFields(); updateTax();"><option value="Micro">Micro</option><option value="Réel">Réel</option></select>
+                        </div>
+                        <input type="number" id="pro_val_d2" placeholder="Montant" oninput="updateTax()">
+                        <div id="pro_frais_box_d2" style="display:none; margin-top:10px;">
+                            <label>Charges réelles (€)</label>
+                            <input type="number" id="pro_frais_d2" placeholder="0" oninput="updateTax()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="step4" class="tax-panel">
+            <h2>Revenus <span>Fonciers</span></h2>
+            <div class="filter-question">
+                <label>Percevez-vous des revenus locatifs ?</label>
+                <select id="has_foncier" onchange="toggleFilter('foncier')">
+                    <option value="non">Non</option>
+                    <option value="oui">Oui</option>
+                </select>
+            </div>
+            <div id="filter_foncier" class="filter-content">
+                <div class="input-card">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div><label>Type</label><select id="foncier_type" onchange="updateTax()"><option value="Vide">Vide</option><option value="Meublé">Meublé</option></select></div>
+                        <div><label>Régime</label><select id="foncier_regime" onchange="toggleRealFields(); updateTax();"><option value="Micro">Micro</option><option value="Réel">Réel</option></select></div>
+                    </div>
+                    <input type="number" id="foncier_val" placeholder="Loyers bruts" style="margin-top:15px;" oninput="updateTax()">
+                    <div id="foncier_frais_box" style="display:none; margin-top:15px;">
+                        <label>Charges et travaux (€)</label>
+                        <input type="number" id="foncier_frais" placeholder="0" oninput="updateTax()">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="step5" class="tax-panel">
+            <h2>RCM & <span>Placements</span></h2>
+            <div class="filter-question">
+                <label>Avez-vous des placements financiers ?</label>
+                <select id="has_rcm" onchange="toggleFilter('rcm')">
+                    <option value="non">Non</option>
+                    <option value="oui">Oui</option>
+                </select>
+            </div>
+            <div id="filter_rcm" class="filter-content">
+                <div class="input-card" id="rcm-container">
+                    <div class="rcm-row">
+                        <div><select class="rcm-nature" oninput="updateTax()"><option>Dividendes</option><option>Intérêts</option><option>Plus-values</option><option>Crypto</option></select></div>
+                        <div><input type="number" class="rcm-val" placeholder="Montant" oninput="updateTax()"></div>
+                        <div><select class="rcm-tax" oninput="updateTax()"><option value="pfu">PFU 30%</option><option value="ir">Barème IR</option></select></div>
+                        <div class="remove-btn" onclick="this.parentElement.remove(); updateTax();"><i class="fa-solid fa-trash-can"></i></div>
+                    </div>
+                </div>
+                <button class="add-btn" onclick="addRcmRow()">+ Ajouter</button>
+            </div>
+        </div>
+
+        <div id="stepextra" class="tax-panel">
+            <h2>Revenus <span>Exceptionnels</span></h2>
+            <div class="input-card">
+                <p style="font-size: 0.8rem; color: #666; margin-bottom: 20px;">Indiquez ici les revenus qui ne sont pas perçus chaque année (ex: indemnités de rupture, primes exceptionnelles). Le système du quotient sera appliqué.</p>
+                <div id="exceptionnels-container"></div>
+                <button class="add-btn" onclick="addExceptionnelRow()">+ Ajouter un revenu exceptionnel</button>
+            </div>
+        </div>
+
+        <div id="step6" class="tax-panel">
+            <h2><span>Défiscalisation</span> & Charges</h2>
+            <div class="input-card">
+                <div class="dynamic-section-title">1. Charges déductibles du revenu global (Diminuent le RNI)</div>
+                <div id="charges-deductibles-container">
+                    </div>
+                <button class="add-btn" onclick="addDeductibleRow()">+ Ajouter une charge (PER, Pension, etc.)</button>
+
+                <div class="dynamic-section-title" style="margin-top:40px;">2. Réductions & Crédits d'impôt (Diminuent l'impôt)</div>
+                <div id="tax-credits-container">
+                    </div>
+                <button class="add-btn" onclick="addCreditRow()">+ Ajouter une réduction ou crédit</button>
+
+                <div style="display:none;">
+                    <label>Réductions d'impôts directes (Pinel, Dons...)</label>
+                    <input type="number" id="charge_defis" value="0" oninput="updateTax()">
+                </div>
+                <div id="charges-extra-container" style="display:none;"></div>
+            </div>
+        </div>
+
+        <div id="step7" class="tax-panel">
+            <h2>Patrimoine <span>IFI</span></h2>
+            <div class="input-card">
+                <label>Patrimoine immobilier > 1.3M€ ?</label>
+                <select id="ifi_check" onchange="toggleIFIField()">
+                    <option value="non">Non</option>
+                    <option value="oui">Oui</option>
+                </select>
+                <div id="ifi_amount_box" style="display:none; margin-top:15px;">
+                    <label>Valeur nette taxable globale</label>
+                    <input type="number" id="ifi_val" placeholder="Saisie manuelle ou calcul auto ci-dessous" oninput="updateTax()">
+                    
+                    <div class="dynamic-section-title" style="margin-top:25px;">Détails Patrimoniaux (Optionnel)</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <label>Résidence Principale (Valeur 100%)</label>
+                            <input type="number" id="ifi_rp" placeholder="0" oninput="calculateIFIAuto()">
+                            <small style="font-size: 0.6rem; color: #999;">Abattement de 30% calculé automatiquement</small>
+                        </div>
+                        <div>
+                            <label>Immobilier Locatif / Secondaire</label>
+                            <input type="number" id="ifi_loc" placeholder="0" oninput="calculateIFIAuto()">
+                        </div>
+                        <div>
+                            <label>Parts de SCPI / OPCI / SCI</label>
+                            <input type="number" id="ifi_pierre_papier" placeholder="0" oninput="calculateIFIAuto()">
+                        </div>
+                        <div>
+                            <label>Dettes déductibles (Emprunts, Taxes)</label>
+                            <input type="number" id="ifi_dettes" placeholder="0" oninput="calculateIFIAuto()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="step8" class="tax-panel">
+            <h2>Récapitulatif de <span>vos saisies</span></h2>
+            <div class="input-card" id="recap-content" style="max-height: 500px; overflow-y: auto;"></div>
+            <div style="margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <button class="add-btn" style="background:#eee; color:#333;" onclick="window.location.reload()">Recommencer</button>
+                <button class="add-btn" style="background:var(--gold-aurum);" onclick="openContactModal()">Optimiser mon patrimoine</button>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button id="global-prev-btn" onclick="handlePrev()"><i class="fa-solid fa-arrow-left"></i> Précédent</button>
+            <button id="global-next-btn" onclick="handleNext()">Continuer <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <div class="final-disclaimer">
+            « Ce simulateur est à titre indicatif. Les résultats ne correspondent pas nécessairement à l'impôt final que vous aurez à payer. Simulation réalisée en janvier 2026 avec les données fiscales de cette période. »
+        </div>
+    </div>
+
+    <div class="summary-sidebar">
+        <div class="disclaimer-text">Estimation au 04/01/2026.</div>
+        
+        <div class="stat-card" onclick="openContactModal()">
+            <div style="font-size:0.7rem; opacity:0.8;">Estimation Impôt Net</div>
+            <div class="stat-value blurred" id="total_tax">0 €</div>
+            <div id="unlock-msg" style="font-size: 0.6rem; color: var(--gold-aurum); font-weight: 700;">DÉVERROUILLER <i class="fa-solid fa-lock"></i></div>
+        </div>
+
+        <div id="sidebar_ifi_card" class="stat-card" style="display:none; background: #162d44; margin-top: -5px;" onclick="openContactModal()">
+            <div style="font-size:0.7rem; opacity:0.8;">Estimation IFI</div>
+            <div class="stat-value blurred" id="res_ifi_sidebar">0 €</div>
+        </div>
+
+        <div class="payment-card">
+            <h4>Déjà payé en 2025</h4>
+            <input type="text" id="deja_paye" placeholder="0 €" oninput="updateTax()" style="width:100%; padding:8px; margin-bottom:10px;">
+            <div id="solde-container" class="solde-box blurred">
+                <div id="solde-label" style="font-size:0.6rem;">SOLDE À RÉGLER</div>
+                <div id="solde-value" style="font-size:1.2rem; font-weight:bold;">0 €</div>
+            </div>
+        </div>
+
+        <div class="summary-section">
+            <div class="recap-item"><span>RNI</span><span id="res_rni" class="blurred">0 €</span></div>
+            <div class="recap-item"><span>Nb Parts</span><span id="res_parts" class="blurred">1</span></div>
+            <div class="recap-item"><span>TMI</span><span id="res_tmi" class="blurred">0%</span></div>
+        </div>
+
+        <div class="defis-box-sidebar">
+            <h5>Besoin d'optimiser ?</h5>
+            <p>Réduisez votre pression fiscale avec nos solutions de défiscalisation.</p>
+            <a href="#" class="btn-defis" onclick="openContactModal()">Simuler ma défiscalisation</a>
+        </div>
+
+        <div class="promo-card">
+            <h4>Aurum Conseil</h4>
+            <p>Expertise en stratégie fiscale globale et gestion de patrimoine.</p>
+            <a href="#" class="btn-defis" style="background:transparent; border:1px solid white;">Prendre RDV</a>
+        </div>
+    </div>
+</div>
+
+<div id="feedback-popup" class="feedback-container">
+    <button class="close-feedback">&times;</button>
+    <div class="feedback-content">
+        <i class="fa-solid fa-star gold-icon"></i>
+        <h4>Votre avis nous intéresse</h4>
+        <p>Avez-vous trouvé ce simulateur utile ?</p>
+        <div class="feedback-btns">
+            <button class="btn-vote" data-val="oui">Oui</button>
+            <button class="btn-vote" data-val="non">Pas vraiment</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// =========================
+// DÉTECTION MOBILE & AFFICHAGE WARNING
+// =========================
+function detectMobile() {
+    const isMobile = window.innerWidth <= 768;
+    const hasSeenWarning = sessionStorage.getItem('mobile_warning_seen');
+    
+    if (isMobile && !hasSeenWarning) {
+        document.getElementById('mobile-warning').classList.add('show');
+    }
+}
+
+function closeMobileWarning() {
+    document.getElementById('mobile-warning').classList.remove('show');
+    sessionStorage.setItem('mobile_warning_seen', 'true');
+}
+
+// Détecter au chargement et lors du redimensionnement
+window.addEventListener('load', detectMobile);
+window.addEventListener('resize', detectMobile);
+
+// =========================
+// AJOUTS CONSTANTES FISCALES
+// =========================
+const PLAFOND_QF_DEMI_PART = 1759;
+const PLAFOND_DEFICIT_FONCIER = 10700;
+
+// =========================
+// Variables & Modal
+// =========================
+let currentStep = 1;
+let isUnlocked = false;
+
+// Correction Navigation (Objectif 1)
+const stepsOrder = ["1", "2", "3", "4", "5", "-extra", "6", "7", "8"];
+
+// Logic de formatage (Objectif 2)
+function formatNumberWithSpaces(value) {
+    if (value === "") return "";
+    let cleanValue = value.toString().replace(/\s/g, '').replace(/[^0-9]/g, '');
+    return new Intl.NumberFormat('fr-FR').format(cleanValue);
+}
+
+function getVal(id) {
+    const el = (typeof id === 'string') ? document.getElementById(id) : id;
+    if(!el) return 0;
+    return parseFloat(el.value.replace(/\s/g, '')) || 0;
+}
+
+function formatMonnaie(val){return Math.round(val).toLocaleString('fr-FR')+" €";}
+function openContactModal(){document.getElementById('contactModal').style.display="flex";}
+function closeContactModal(){document.getElementById('contactModal').style.display="none";}
+
+function unlockResults(e){ 
+    e.preventDefault(); 
+    isUnlocked=true; 
+    document.querySelectorAll('.blurred').forEach(el => el.classList.remove('blurred'));
+    document.getElementById('unlock-msg').style.display = 'none';
+    updateTax(); 
+    closeContactModal(); 
+}
+
+// Initialisation du formatage sur tous les champs (Objectif 2)
+function initFormatters() {
+    document.querySelectorAll('input').forEach(input => {
+        if (input.type === 'number') input.type = 'text'; // On passe en texte pour permettre les espaces
+        
+        // Liste d'exclusion pour les champs descriptifs
+        if (!input.classList.contains('exc-desc') && !input.classList.contains('deduct-desc') && !input.classList.contains('credit-desc') && input.type === 'text') {
+            input.addEventListener('input', function(e) {
+                let cursorPosition = e.target.selectionStart;
+                let oldLength = e.target.value.length;
+                e.target.value = formatNumberWithSpaces(e.target.value);
+                let newLength = e.target.value.length;
+                e.target.setSelectionRange(cursorPosition + (newLength - oldLength), cursorPosition + (newLength - oldLength));
+            });
+        }
+    });
+}
+
+// =========================
+// Navigation Corrigée (Objectif 1)
+// =========================
+function updateNavigation() {
+    const rawStepId = stepsOrder[currentStep - 1];
+    const stepId = rawStepId.replace('-', '');
+    
+    document.querySelectorAll('.tax-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('step' + stepId).classList.add('active');
+    
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    document.getElementById('nav-step' + stepId).classList.add('active');
+    
+    document.getElementById('global-prev-btn').style.display = (currentStep === 1) ? 'none' : 'flex';
+    const nextBtn = document.getElementById('global-next-btn');
+    
+    if(currentStep === stepsOrder.length - 1) {
+        nextBtn.innerHTML = "Voir mon bilan <i class='fa-solid fa-check'></i>";
+        nextBtn.style.display = "flex";
+    } else if(currentStep === stepsOrder.length) {
+        nextBtn.style.display = "none";
+        fillSummary();
+    } else {
+        nextBtn.innerHTML = "Continuer <i class='fa-solid fa-chevron-right'></i>";
+        nextBtn.style.display = "flex";
+    }
+}
+function handleNext() { if (currentStep < stepsOrder.length) { currentStep++; updateNavigation(); } }
+function handlePrev() { if (currentStep > 1) { currentStep--; updateNavigation(); } }
+
+// =========================
+// UI Helpers
+// =========================
+
+function toggleRealFields() {
+    if(document.getElementById('frais_reel_box_d1')) {
+        document.getElementById('frais_reel_box_d1').style.display = 
+            (document.getElementById('sal_opt_d1').value === "0") ? "block" : "none";
+    }
+    if(document.getElementById('frais_reel_box_d2')) {
+        document.getElementById('frais_reel_box_d2').style.display = 
+            (document.getElementById('sal_opt_d2').value === "0") ? "block" : "none";
+    }
+    if(document.getElementById('pro_frais_box_d1')) {
+        document.getElementById('pro_frais_box_d1').style.display = 
+            (document.getElementById('pro_regime_d1').value === "Réel") ? "block" : "none";
+    }
+    if(document.getElementById('pro_frais_box_d2')) {
+        document.getElementById('pro_frais_box_d2').style.display = 
+            (document.getElementById('pro_regime_d2').value === "Réel") ? "block" : "none";
+    }
+    if(document.getElementById('foncier_frais_box')) {
+        document.getElementById('foncier_frais_box').style.display = 
+            (document.getElementById('foncier_regime').value === "Réel") ? "block" : "none";
+    }
+}
+
+function toggleFilter(type) {
+    document.getElementById('filter_' + type).style.display = (document.getElementById('has_' + type).value === 'oui') ? 'block' : 'none';
+    toggleRealFields(); 
+    updateTax();
+}
+
+// Logic IFI Sidebar (Objectif 3)
+function toggleIFIField() {
+    const isOui = document.getElementById('ifi_check').value === 'oui';
+    document.getElementById('ifi_amount_box').style.display = isOui ? 'block' : 'none';
+    document.getElementById('sidebar_ifi_card').style.display = isOui ? 'block' : 'none';
+    updateTax();
+}
+
+function toggleD2() {
+    const isCouple = document.getElementById('foyer_statut').value.includes("Marié");
+    document.querySelectorAll('.d2-only').forEach(el => el.style.display = isCouple ? 'block' : 'none');
+    
+    const grids = ['salaires_grid', 'pro_grid'];
+    grids.forEach(id => {
+        const grid = document.getElementById(id);
+        if(grid) {
+            if(isCouple) grid.classList.add('active-couple');
+            else grid.classList.remove('active-couple');
+        }
+    });
+    updateTax();
+}
+
+function addRcmRow() {
+    const container = document.getElementById('rcm-container');
+    const div = document.createElement('div');
+    div.className = 'rcm-row';
+    div.innerHTML = `<div><select class="rcm-nature" oninput="updateTax()"><option>Dividendes</option><option>Intérêts</option><option>Plus-values</option><option>Crypto</option></select></div>
+        <div><input type="text" class="rcm-val" placeholder="0" oninput="this.value = formatNumberWithSpaces(this.value); updateTax()"></div>
+        <div><select class="rcm-tax" oninput="updateTax()"><option value="pfu">PFU 30%</option><option value="ir">Barème IR</option></select></div>
+        <div class="remove-btn" onclick="this.parentElement.remove(); updateTax();"><i class="fa-solid fa-trash-can"></i></div>`;
+    container.appendChild(div);
+}
+
+function addExceptionnelRow() {
+    const container = document.getElementById('exceptionnels-container');
+    const div = document.createElement('div');
+    div.className = 'dynamic-row';
+    div.style.gridTemplateColumns = "2fr 1fr 1fr 40px";
+    div.innerHTML = `
+        <input type="text" placeholder="Type (ex: Prime de départ)" class="exc-desc">
+        <input type="text" placeholder="Montant (€)" class="exc-val" oninput="this.value = formatNumberWithSpaces(this.value); updateTax()">
+        <span style="font-size:0.7rem; color:#777; align-self:center">Système du quotient</span>
+        <div class="remove-btn" onclick="this.parentElement.remove(); updateTax();"><i class="fa-solid fa-trash-can"></i></div>
+    `;
+    container.appendChild(div);
+}
+
+function addDeductibleRow() {
+    const container = document.getElementById('charges-deductibles-container');
+    const div = document.createElement('div');
+    div.className = 'dynamic-row';
+    div.style.gridTemplateColumns = "2fr 1fr 40px";
+    div.innerHTML = `
+        <input type="text" placeholder="Libellé (ex: PER, Pension)" class="deduct-desc">
+        <input type="text" placeholder="Montant (€)" class="deduct-val" oninput="this.value = formatNumberWithSpaces(this.value); updateTax()">
+        <div class="remove-btn" onclick="this.parentElement.remove(); updateTax();"><i class="fa-solid fa-trash-can"></i></div>
+    `;
+    container.appendChild(div);
+}
+
+function addCreditRow() {
+    const container = document.getElementById('tax-credits-container');
+    const div = document.createElement('div');
+    div.className = 'dynamic-row';
+    div.innerHTML = `
+        <input type="text" placeholder="Libellé (ex: SOFICA, Dons)" class="credit-desc">
+        <input type="text" placeholder="Montant (€)" class="credit-base" oninput="this.value = formatNumberWithSpaces(this.value); updateTax()">
+        <input type="text" placeholder="% (ex: 55)" class="credit-rate" oninput="this.value = formatNumberWithSpaces(this.value); updateTax()">
+        <select class="credit-type" onchange="updateTax()">
+            <option value="reduction">Réduction</option>
+            <option value="credit">Crédit</option>
+        </select>
+        <div class="remove-btn" onclick="this.parentElement.remove(); updateTax();"><i class="fa-solid fa-trash-can"></i></div>
+    `;
+    container.appendChild(div);
+}
+
+function calculateIFIAuto() {
+    const rp = getVal('ifi_rp') * 0.7; 
+    const loc = getVal('ifi_loc');
+    const pierre = getVal('ifi_pierre_papier');
+    const dettes = getVal('ifi_dettes');
+    
+    const total = Math.max(0, rp + loc + pierre - dettes);
+    if (total > 0) {
+        const inputEl = document.getElementById('ifi_val');
+        inputEl.value = formatNumberWithSpaces(Math.round(total).toString());
+    }
+    updateTax();
+}
+
+function calculerTranches(base) {
+    if(base > 177106) return (base - 177106) * 0.45 + 46524;
+    if(base > 82341) return (base - 82341) * 0.41 + 17668;
+    if(base > 28797) return (base - 28797) * 0.3 + 1622;
+    if(base > 11294) return (base - 11294) * 0.11;
+    return 0;
+}
+
+// =========================
+// Fonction Principale de Calcul
+// =========================
+function updateTax() {
+    let parts = (document.getElementById('foyer_statut')?.value?.includes("Marié")) ? 2 : 1;
+    let enfants = parseFloat(document.getElementById('foyer_enfants')?.value) || 0;
+    if (enfants <= 2) parts += enfants*0.5; else parts += 1 + (enfants-2);
+    if(document.getElementById('foyer_demi')?.value==="Oui") parts +=0.5;
+    parts = Math.max(1, parts);
+    if(document.getElementById('res_parts')) document.getElementById('res_parts').innerText = parts;
+
+    let rev1 = getVal('sal_val_d1');
+    if (document.getElementById('sal_opt_d1')?.value === "10") { rev1 = rev1 * 0.9; } 
+    else { rev1 = rev1 - getVal('sal_frais_d1'); }
+    let totalSalaires = rev1;
+
+    if(document.getElementById('foyer_statut')?.value?.includes("Marié")) {
+        let rev2 = getVal('sal_val_d2');
+        if (document.getElementById('sal_opt_d2')?.value === "10") { rev2 = rev2 * 0.9; } 
+        else { rev2 = rev2 - getVal('sal_frais_d2'); }
+        totalSalaires += rev2;
+    }
+
+    let benefices=0;
+    if(document.getElementById('has_pro')?.value==='oui'){
+        const calcPro = (id) => {
+            let v = getVal('pro_val_'+id);
+            let type = document.getElementById('pro_type_'+id)?.value;
+            if(document.getElementById('pro_regime_'+id)?.value==="Micro"){
+                let ab=0.34; 
+                if(type==="BIC") ab=0.5;
+                if(type==="BA") ab=0.87; 
+                v *= (1-ab);
+            } else { v -= getVal('pro_frais_'+id); }
+            return v;
+        };
+        benefices += calcPro('d1');
+        if(document.getElementById('foyer_statut')?.value?.includes("Marié")) benefices += calcPro('d2');
+    }
+
+    let foncier=0;
+    if(document.getElementById('has_foncier')?.value==='oui'){
+        let f = getVal('foncier_val');
+        if(document.getElementById('foncier_regime')?.value==="Micro") {
+            f *= (document.getElementById('foncier_type').value === "Meublé") ? 0.5 : 0.7;
+        } else { f -= getVal('foncier_frais'); }
+        foncier = f;
+    }
+
+    let totalDeductionsGlobales = 0;
+    document.querySelectorAll('.deduct-val').forEach(input => {
+        totalDeductionsGlobales += getVal(input);
+    });
+
+    let totalExceptionnels = 0;
+    document.querySelectorAll('.exc-val').forEach(input => {
+        totalExceptionnels += getVal(input);
+    });
+
+    let rni = Math.max(0, totalSalaires + benefices + foncier - totalDeductionsGlobales); 
+    let qf = rni / parts;
+
+    let tmi = 0;
+    if(qf > 177106) tmi = 45;
+    else if(qf > 82341) tmi = 41;
+    else if(qf > 28797) tmi = 30;
+    else if(qf > 11294) tmi = 11;
+
+    let impotsBase = calculerTranches(qf) * parts;
+
+    let impotsExceptionnels = 0;
+    if (totalExceptionnels > 0) {
+        let baseAvecQuotient = qf + (totalExceptionnels / 4);
+        let impotAvecQuotient = calculerTranches(baseAvecQuotient) * parts;
+        impotsExceptionnels = (impotAvecQuotient - impotsBase) * 4;
+    }
+    
+    let totalBrut = impotsBase + impotsExceptionnels;
+
+    let impots1Part = calculerTranches(rni) * 1;
+    let avantageReel = impots1Part - totalBrut;
+    let avantageMax = (parts - 1) * 2 * PLAFOND_QF_DEMI_PART;
+    if(avantageReel > avantageMax && avantageMax > 0) totalBrut = impots1Part - avantageMax;
+
+    let rcmTotal=0;
+    document.querySelectorAll('.rcm-row').forEach(row=>{
+        let val=getVal(row.querySelector('.rcm-val'));
+        if(row.querySelector('.rcm-tax')?.value==="pfu") rcmTotal += val*0.128; else rcmTotal += val * (tmi/100);
+    });
+    totalBrut += rcmTotal;
+
+    let totalReductions = 0;
+    let totalCredits = 0;
+    document.querySelectorAll('#tax-credits-container .dynamic-row').forEach(row => {
+        let base = getVal(row.querySelector('.credit-base'));
+        let rate = getVal(row.querySelector('.credit-rate'));
+        let gain = base * (rate / 100);
+        if (row.querySelector('.credit-type').value === "reduction") totalReductions += gain;
+        else totalCredits += gain;
+    });
+
+    let impotsApresReductions = Math.max(0, totalBrut - totalReductions);
+    let totalNetIR = impotsApresReductions - totalCredits;
+
+    let totalIFI = 0;
+    if(document.getElementById('ifi_check')?.value==='oui'){
+        let ifiBase=getVal('ifi_val');
+        if(ifiBase>1300000) {
+            let ifi = 0;
+            if(ifiBase > 10000000) ifi = (ifiBase - 10000000) * 0.015 + 81690;
+            else if(ifiBase > 5000000) ifi = (ifiBase - 5000000) * 0.0125 + 19190;
+            else if(ifiBase > 2570000) ifi = (ifiBase - 2570000) * 0.01 + 6990;
+            else if(ifiBase > 1300000) ifi = (ifiBase - 1300000) * 0.007 + 3500;
+            else if(ifiBase > 800000) ifi = (ifiBase - 800000) * 0.005;
+            if(ifiBase <= 1400000) ifi -= (17500 - (ifiBase * 0.0125));
+            totalIFI = Math.max(0, ifi);
+        }
+        document.getElementById('res_ifi_sidebar').innerText = formatMonnaie(totalIFI);
+    }
+
+    let totalGlobalFinal = totalNetIR + totalIFI;
+    if(document.getElementById('res_rni')) document.getElementById('res_rni').innerText=formatMonnaie(rni);
+    if(document.getElementById('total_tax')) document.getElementById('total_tax').innerText=formatMonnaie(totalGlobalFinal);
+    if(document.getElementById('res_tmi')) document.getElementById('res_tmi').innerText=tmi+"%";
+
+    const dejaPaye=getVal('deja_paye');
+    const diff = totalGlobalFinal - dejaPaye;
+    const soldeBox=document.getElementById('solde-container');
+    if(soldeBox){
+        soldeBox.className=isUnlocked? (diff > 0 ? "solde-box solde-regler" : "solde-box solde-remboursement") : "solde-box blurred";
+        document.getElementById('solde-value').innerText=formatMonnaie(Math.abs(diff));
+        document.getElementById('solde-label').innerText = diff > 0 ? "Solde à régler" : "Remboursement";
+    }
+
+    return { rni, qf, tmi, totalBrut, totalReductions, totalCredits, parts, totalExceptionnels };
+}
+
+// =========================
+// Synthèse Finale (Objectif 4)
+// =========================
+function fillSummary() {
+    const data = updateTax();
+    const container = document.getElementById('recap-content');
+    if(!container) return;
+    
+    let html = `
+        <div class="recap-group">
+            <h3><i class="fa-solid fa-users"></i> Foyer Fiscal</h3>
+            <div class="recap-item"><span>Statut</span><span>${document.getElementById('foyer_statut').value}</span></div>
+            <div class="recap-item"><span>Nb Parts</span><span>${data.parts}</span></div>
+        </div>
+
+        <div class="recap-group">
+            <h3><i class="fa-solid fa-calculator"></i> Détail du Calcul d'Impôt</h3>
+            <div class="recap-item"><span>Revenu Net Imposable (RNI)</span><span>${formatMonnaie(data.rni)}</span></div>
+            <div class="recap-item"><span>Revenu par part (QF)</span><span>${formatMonnaie(data.qf)}</span></div>
+            <div class="recap-item"><span>Taux Marginal d'Imposition (TMI)</span><span>${data.tmi}%</span></div>
+            <div class="recap-item"><span>Impôt Brut (Barème)</span><span>${formatMonnaie(data.totalBrut)}</span></div>
+            <div class="recap-item"><span>Total Réductions & Crédits</span><span>- ${formatMonnaie(data.totalReductions + data.totalCredits)}</span></div>
+        </div>
+    `;
+
+    // Revenus Exceptionnels Recap
+    let eRows = document.querySelectorAll('.exc-val');
+    if(eRows.length > 0 && data.totalExceptionnels > 0) {
+        html += `<div class="recap-group"><h3><i class="fa-solid fa-star"></i> Revenus Exceptionnels</h3>`;
+        eRows.forEach((row, i) => {
+            let desc = document.querySelectorAll('.exc-desc')[i].value || "Revenu exceptionnel";
+            let val = getVal(row);
+            if (val > 0) {
+                html += `<div class="recap-item"><span>${desc}</span><span>${formatMonnaie(val)}</span></div>`;
+            }
+        });
+        html += `</div>`;
+    }
+
+    if(document.getElementById('ifi_check').value === 'oui') {
+        html += `<div class="recap-group"><h3><i class="fa-solid fa-gem"></i> IFI</h3>
+            <div class="recap-item"><span>Valeur nette taxable</span><span>${formatMonnaie(getVal('ifi_val'))}</span></div>
+        </div>`;
+    }
+
+    container.innerHTML = html;
+}
+
+// Lancement au chargement
+window.onload = function() {
+    initFormatters();
+    updateNavigation();
+};
+
+
+ /* À METTRE DANS TES PAGES SIMULATEURS (Aurum est présent mais silencieux) */
+function initGlobalSidebar() {
+    const style = document.createElement('style');
+    style.textContent = `
+        :root { --aurum-gold: #C5A059; --aurum-navy: #0B243E; }
+        #side-nav-bar {
+            position: fixed; right: 0; top: 50%; transform: translateY(-50%);
+            z-index: 10002; height: 220px; width: 10px; background: var(--aurum-gold);
+            border-radius: 20px 0 0 20px; border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: -2px 0 10px rgba(197, 160, 89, 0.3);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer;
+        }
+        #side-nav-bar:hover { width: 190px; background: rgba(255, 255, 255, 0.98); }
+        
+        #aurum-greeting {
+            position: absolute; right: 110%; top: 20px; background: var(--aurum-navy);
+            color: white; padding: 15px; border-radius: 15px 15px 0 15px; width: 220px;
+            font-size: 13px; opacity: 0; visibility: hidden; transition: all 0.4s ease;
+        }
+        #aurum-greeting.show { opacity: 1; visibility: visible; }
+
+        .side-nav-content { width: 180px; opacity: 0; transition: 0.4s; padding: 10px 0; display:flex; flex-direction:column; pointer-events: none; }
+        #side-nav-bar:hover .side-nav-content { opacity: 1; pointer-events: auto; }
+        .side-nav-item { display: flex; align-items: center; padding: 18px 20px; color: var(--aurum-navy); text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    `;
+    document.head.appendChild(style);
+
+    const nav = document.createElement('div');
+    nav.id = 'side-nav-bar';
+    nav.innerHTML = `
+        <div id="aurum-greeting">Bonjour, je suis <strong>Aurum</strong>...</div>
+        <div class="side-nav-content">
+            <div class="side-nav-item"><span>🤖</span> AURUM</div>
+            <a href="simulateurs.html" class="side-nav-item"><span>🏠</span> Simulateurs</a>
+            <a href="contact.html" class="side-nav-item"><span>✉️</span> Contact</a>
+        </div>`;
+    document.body.appendChild(nav);
+    
+    // On ne définit PAS de déclencheur automatique ici.
+}
+initGlobalSidebar();
+
+// 1. On détecte si l'utilisateur a cliqué sur "Calculer / Voir les résultats"
+let resultatsConsultes = false;
+const btnCalculer = document.querySelector('.btn-gold'); // Vérifiez que c'est bien votre bouton de calcul
+
+if(btnCalculer) {
+    btnCalculer.addEventListener('click', () => {
+        resultatsConsultes = true;
+    });
+}
+
+// 2. Fonction pour afficher la popup
+function showFeedback() {
+    const aDejaRepondu = localStorage.getItem('aurum_feedback_done');
+    
+    // On affiche si : Résultats vus ET n'a pas encore répondu
+    if (resultatsConsultes && !aDejaRepondu) {
+        document.getElementById('feedback-popup').classList.add('active');
+    }
+}
+
+// 3. Détection de la sortie (clic sur retour, fermeture ou clic droit)
+window.addEventListener('beforeunload', (event) => {
+    // Note: beforeunload est limité pour les popups, on utilise donc aussi le mouseleave
+});
+
+// PLUS EFFICACE : Détecter quand la souris quitte la page vers le haut (pour fermer/changer d'onglet)
+document.addEventListener('mouseleave', (e) => {
+    if (e.clientY < 0) showFeedback();
+});
+
+// Détecter le clic sur votre bouton "Retour aux simulateurs"
+document.getElementById('fixed-back-button').addEventListener('click', (e) => {
+    if (resultatsConsultes && !localStorage.getItem('aurum_feedback_done')) {
+        e.preventDefault(); // On stoppe le départ
+        showFeedback();
+        
+        // On redirige après 3 secondes ou si l'utilisateur clique sur un bouton de la popup
+        setTimeout(() => { window.location.href = "simulateurs.html"; }, 4000);
+    }
+});
+
+// 4. Enregistrer la réponse pour ne plus l'afficher
+document.querySelectorAll('.btn-vote').forEach(btn => {
+    btn.addEventListener('click', () => {
+        localStorage.setItem('aurum_feedback_done', 'true'); // Bloque les prochaines apparitions
+        document.getElementById('feedback-popup').innerHTML = "<h4>Merci pour votre retour !</h4>";
+        setTimeout(() => {
+            document.getElementById('feedback-popup').classList.remove('active');
+        }, 2000);
+    });
+});
+
+document.querySelector('.close-feedback').addEventListener('click', () => {
+    localStorage.setItem('aurum_feedback_done', 'true'); // On ne l'embête plus même s'il ferme
+    document.getElementById('feedback-popup').classList.remove('active');
+});
+
+
+ (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ut57n7yi1r");
+
+    
+    
+</script>
+</body>
+</html>

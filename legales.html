@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mentions Légales | Aurum Conseil</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://www.google.com/recaptcha/api.js?render=6LfCfjwsAAAAAAnsQ2tnlFJI0rrw305aX56sRJE2"></script>
+
+    <style>
+        /* --- STYLE PRESTIGE DÉDIÉ --- */
+        .legal-section {
+            padding: 100px 0;
+            background: linear-gradient(180deg, #fdfdfd 0%, #f4f7f9 100%);
+            min-height: 80vh;
+        }
+
+        .legal-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px;
+            background: #ffffff;
+            border-radius: 4px;
+            box-shadow: 0 30px 70px rgba(11, 36, 62, 0.06);
+            border-top: 5px solid #C5A059;
+        }
+
+        .legal-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .date-badge {
+            display: inline-block;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: #0B243E;
+            padding: 10px 25px;
+            font-size: 10px;
+            color: #C5A059;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .legal-container h1 {
+            font-family: 'Playfair Display', serif;
+            color: #0B243E;
+            font-size: 48px;
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        /* MODIFICATION : CENTRAGE DE L'INTRO */
+        .intro-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #555;
+            max-width: 750px;
+            margin: 0 auto;
+            text-align: center !important; 
+        }
+
+        .legal-container h2 {
+            font-family: 'Playfair Display', serif;
+            color: #0B243E;
+            font-size: 26px;
+            font-weight: 700;
+            margin-top: 60px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .legal-container h2::after {
+            content: "";
+            width: 80px;
+            height: 3px;
+            background: #C5A059;
+            margin-top: 10px;
+        }
+
+        .legal-container p, .legal-container li {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            line-height: 1.9;
+            color: #444;
+            text-align: justify;
+            margin-bottom: 15px;
+            hyphens: none;
+            -webkit-hyphens: none;
+        }
+
+        .legal-container ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .legal-container ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .legal-container ul li::before {
+            content: "•";
+            color: #C5A059;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .legal-container strong {
+            color: #0B243E;
+        }
+
+        /* MODIFICATION : JUSTIFICATION SANS COUPURE POUR LE WARNING-BOX */
+        .warning-box {
+            background: #f9f9f9;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 30px;
+            margin-top: 60px;
+            font-style: italic;
+            font-size: 15px;
+            text-align: justify; 
+            color: #666;
+            line-height: 1.8;
+            hyphens: none;
+            -webkit-hyphens: none;
+            word-break: normal;
+        }
+
+        @media (max-width: 768px) {
+            .legal-container { padding: 40px 20px; }
+            .legal-container h1 { font-size: 34px; }
+            .legal-container p, .warning-box { text-align: left; }
+        }
+    </style>
+</head>
+
+<body>
+      <header class="main-header">
+    <nav class="nav-container">
+        <ul class="nav-group left-nav">
+            <li class="has-dropdown">
+                <a href="#" class="dropdown-toggle">Le Cabinet <i class="fa-solid fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="histoire.html">Notre histoire</a></li>
+                    <li><a href="adn.html">Notre ADN</a></li>
+                    <li><a href="engagements.html">Nos engagements</a></li>
+                </ul>
+            </li>
+            <li class="has-dropdown">
+                <a href="#">Nos Services <i class="fa-solid fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="assistance.html">Assistance Administrative</a></li>
+                    <li><a href="coaching.html">Coaching Budgétaire</a></li>
+                    <li><a href="prévoyance.html">Bilan de Prévoyance</a></li>
+                    <li><a href="accompagnement.html">Accompagnement Frontaliers</a></li>
+                    <li><a href="audit.html">Audit Patrimonial</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="header-center">
+            <div class="logo">
+                <a href="index.html"><img src="img/logo-svg.svg" alt="Aurum Conseil"></a>
+            </div>
+            <p class="header-slogan">Maîtrisez votre présent, bâtissez votre avenir.</p>
+        </div>
+        <br>
+
+        <ul class="nav-group right-nav">
+            <li><a href="ressources.html">Ressources</a></li>
+            <li><a href="blog.php">Blog</a></li>
+            <a href="contact.html" class="cta-contact">Contact</a>
+          
+        </ul>
+
+        <div id="mobile-menu-btn" class="burger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+</header>
+
+
+    <main class="legal-section">
+        <div class="legal-container">
+            <div class="legal-header">
+                <div class="date-badge">Mise à jour : 31 Décembre 2025</div>
+                <h1>Mentions Légales</h1>
+                <p class="intro-text">Retrouvez ci-dessous nos mentions légales.</p>
+            </div>
+
+            <h2>Édition du site</h2>
+            <p>Le présent site, accessible à l’URL <strong>https://www.aurum-conseil.fr/</strong> (le « Site »), est édité par :</p>
+            <p><strong>SASU AURUM CONSEIL</strong> au capital de <strong>1 000 EUR</strong>, inscrite au R.C.S de Belfort sous le numéro <strong>993 368 737</strong>, dont le siège social est situé au 3 rue de Vescemont 90200 Rougegoutte, représentée par Emmanuel SCHWALM dûment habilité.</p>
+
+            <h2>Activités exercées</h2>
+            <p>Société inscrite au registre unique des intermédiaires en assurance, banque et finance de l’Orias (N° en cours d'enregistrement) :</p>
+            <ul>
+                <li>Conseiller en investissements financiers (CIF)</li>
+                <li>Courtier d’assurance (COA)</li>
+            </ul>
+            <p>Aurum Conseil est membre de la <strong>Chambre Nationale des Conseils en Gestion de Patrimoine (CNCGP)</strong>.</p>
+
+            <h2>Assurance professionnelle</h2>
+            <p>Assurance en Responsabilité Civile Professionnelle (RCP) souscrite auprès de la société d’assurance mutuelle <strong>« MMA IARD Assurances Mutuelles »</strong> dont le siège social est situé au 160 rue Henri Champion, 72030 Le Mans Cedex 9, par la CNCGP par l’intermédiaire de Bdj SAS sous le numéro de police <strong>118 263 166</strong>. Aurum Conseil sous le numéro d’adhérent n° <strong>034 891</strong>.</p>
+
+            <h2>Mode de rémunérations</h2>
+            <ul>
+                <li>Certaines prestations font l’objet d’une facturation d’honoraires ; une lettre de mission précise les modalités de réalisation ainsi que le montant perçu.</li>
+                <li>Aurum Conseil perçoit également des commissions et/ou des rétrocessions de commissions versées par les établissements promoteurs de produits (frais uniques, frais récurrents, coûts relatifs aux transactions, coûts marginaux et frais associés aux services auxiliaires). Aurum Conseil peut fournir toute précision complémentaire sur la nature et le montant de ses rémunérations sur simple demande.</li>
+                <li>Dans le cadre de la mutualisation des services fournis à l’ensemble de nos clients, Aurum Conseil facture des honoraires forfaitaires.</li>
+            </ul>
+            <p>Aurum Conseil est régi, en matière de tarification, par l’Article 325-6 du règlement général de l’AMF. Aurum Conseil fournit des conseils non-indépendants au sens de la directive MIF 2. Vous trouverez de plus amples informations sur notre Document d’Entrée en Relation.</p>
+
+            <h2>Hébergement</h2>
+            <p>Le Site est hébergé par la société <strong>OVH SAS</strong>, située au 2 rue Kellermann - BP 80157 - 59053 Roubaix Cedex 1. Site réalisé par le président d’Aurum Conseil.</p>
+
+            <h2>Propriété intellectuelle</h2>
+            <p>Le site <strong>www.aurum-conseil.fr</strong> est protégé par les lois françaises et internationales en vigueur sur la propriété intellectuelle et le droit d’auteur. Les informations disponibles sur le site sont protégées et sont la propriété d’Aurum Conseil, sous réserve de droits appartenant à des tiers. Toute reproduction, représentation, diffusion ou rediffusion, totale ou partielle, du contenu de ce site par quelque procédé que ce soit sans l’autorisation expresse et préalable d’Aurum Conseil est interdite.</p>
+
+            <h2>En cas de litige</h2>
+            <p>En cas de litige ou de réclamation, les parties contractantes s’engagent à rechercher en premier lieu un arrangement amiable.</p>
+            <p>Le client pourra présenter sa réclamation par courriel sur la boîte <strong>contact@aurum-conseil.fr</strong> ou par courrier à l’adresse du cabinet (Aurum Conseil, 3 Rue de Vescemont, 90200 Rougegoutte), qui disposera alors d’un délai de 10 jours pour en accuser réception, puis de 2 mois à compter de la date d’envoi de la réclamation pour y répondre.</p>
+            <p>À défaut de réponse ou d’arrangement amiable, les parties pourront en second lieu saisir le médiateur de la consommation :</p>
+            <ul>
+                <li><strong>Pour le conseil en investissements financiers (CIF) :</strong> Le médiateur de l’AMF – L’Autorité des Marchés Financiers, 17 place de la Bourse, 75082 Paris cedex 02 ou https://www.amf-france.org/fr/le-mediateur.</li>
+                <li><strong>Pour les autres activités :</strong> Centre de Médiation et d’Arbitrage de Paris (CMAP), service médiation de la consommation, 39 avenue Franklin D. Roosevelt 75008 Paris ou https://www.cmap.fr/mediation/.</li>
+            </ul>
+            <p>Ce n’est qu’en cas d’échec d’un arrangement amiable que le litige pourrait être porté devant les tribunaux compétents.</p>
+
+            <h2>Autorités de tutelle</h2>
+            <p><strong>Au titre de l’activité de conseil en investissement financier :</strong> L’AMF – L’Autorité des Marchés Financiers – 17 place de la Bourse 75082 Paris Cedex 02.</p>
+            <p><strong>Au titre de l’activité d’intermédiaire en assurance et d’intermédiaire en opérations de banque et service de paiement :</strong> ACPR – Autorité de Contrôle Prudentiel et de Résolution – 4 place de Budapest CS 92459 75436 Paris Cedex 09.</p>
+
+            <div class="warning-box">
+                Les informations figurant sur le site, notamment financières et/ou fiscales, sont données à titre indicatif. Ces informations, qui ne prétendent pas à l’exhaustivité, ne sauraient avoir valeur de conseil de quelque nature que ce soit, et ne sauraient valoir dispense de l’avis d’un conseil personnalisé. En toute hypothèse, ces informations ne sauraient engager la responsabilité d’Aurum Conseil.
+            </div>
+        </div>
+    </main>
+
+    <div class="footer-separator"></div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main-content">
+                <div class="footer-column footer-brand-contact">
+                    <img src="img/logo-svg.svg" alt="Aurum Conseil" class="footer-logo relief-logo">
+                    <div class="contact-info">
+                        <p><i class="fa-solid fa-envelope gold"></i> <a href="mailto:contact@aurum-conseil.fr">contact@aurum-conseil.fr</a></p>
+                        <p><i class="fa-solid fa-phone gold"></i> <a href="tel:0607022420">06.07.02.24.20</a></p>
+                        <p><i class="fa-solid fa-map-marker-alt gold"></i> <span>3 Rue de Vescemont<br>90200 Rougegoutte</span></p>
+                    </div>
+
+                   <div class="working-hours">
+                        <h4 class="gold-title">Horaires d'ouverture</h4>
+                    <p><strong>Lundi - Vendredi :</strong> 9h00-12h00 et 14h00-18h00</p>
+                    <p><strong>Samedi :</strong> 9h00 - 13h00 (Uniquement sur rendez-vous)</p>
+                    <p><strong>Dimanche :</strong> Fermé</p>
+                </div>
+            </div> <div class="footer-column footer-nav-links">
+                <h4 class="gold-title">Liens utiles</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="histoire.html">Notre histoire</a></li>
+                        <li><a href="adn.html">Notre ADN</a></li>
+                        <li><a href="engagements.html">Nos engagements</a></li>
+                        <li><a href="assistance.html">Assistance Administrative</a></li>
+                        <li><a href="coaching.html">Coaching Budgétaire</a></li>
+                        <li><a href="prévoyance.html">Bilan de Prévoyance</a></li>
+                        <li><a href="accompagnement.html">Accompagnement Frontaliers</a></li>
+                        <li><a href="audit.html">Audit Patrimonial</a></li>
+                        <li><a href="blog.php">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column footer-nav-links">
+                    <h4 class="gold-title">Ressources</h4>
+                    <ul>
+                        <li><a href="bibliotheque.php">Bibliothèque</a></li>
+                        <li><a href="laboratoire.php">Comparateur</a></li>
+                        <li><a href="simulateurs.html">simulateurs </a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column footer-form">
+                    <h4 class="gold-title">Nous contacter</h4>
+                    <form id="footerContactForm" action="https://formsubmit.co/ajax/contact@aurum-conseil.fr" method="POST">
+                        <div class="footer-form-grid">
+                            <input type="text" name="nom_prenom" placeholder="Prénom et Nom" required>
+                            <input type="tel" name="tel" placeholder="Téléphone" required>
+                            <input type="email" name="email" placeholder="E-mail" required>
+                            <input type="hidden" name="g-recaptcha-response" id="recaptchaResponseFooter">
+                            <button type="submit" id="footerSubmitBtn" class="footer-btn-gold">Être recontacté</button>
+                        </div>
+                        <p id="footerStatus" style="display:none; color: #C5A059; font-size: 12px; margin-top: 10px;"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-legal-row-left">
+                <a href="confidentialite.html">Politique de confidentialité</a>
+                <span class="sep">|</span>
+                <a href="legales.html">Mentions Légales</a>
+                <span class="sep">|</span>
+                <a href="cookies.html">Gestion des cookies</a>
+            </div>
+            <br>
+            <div class="footer-accreditations-center">
+                <p>Aurum Conseil est enregistré et régulé par les autorités compétentes : <br><br> <img src="img/Logo CNCGP.png" alt="CNGP" class="logo-partner"> <img src="img/Logo Orias (1).png" alt="ORIAS" class="logo-partner"> <img src="img/Certification AMF.jpg" alt="AMF" class="logo-partner"></p>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <div class="copyright">@2026 Aurum Conseil. Tous droits réservés.</div>
+                <div class="social-side">
+                    <span class="gold-text-bold">Suivez-nous</span>
+                    <div class="social-links">
+                        <a href="https://x.com/AurumConseil" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        const footerForm = document.getElementById('footerContactForm');
+        if (footerForm) {
+            footerForm.addEventListener('submit', function(e) {
+                e.preventDefault(); 
+                const footerBtn = document.getElementById('footerSubmitBtn');
+                const footerStatus = document.getElementById('footerStatus');
+                footerBtn.disabled = true;
+                footerBtn.innerText = "Vérification...";
+                grecaptcha.ready(function() {
+                    grecaptcha.execute('6LfCfjwsAAAAAAnsQ2tnlFJI0rrw305aX56sRJE2', {action: 'footer_legal'}).then(function(token) {
+                        document.getElementById('recaptchaResponseFooter').value = token;
+                        const formData = new FormData(footerForm);
+                        fetch(footerForm.action, { method: "POST", body: formData, headers: { 'Accept': 'application/json' }})
+                        .then(response => { if (response.ok) { window.location.href = "merci.html"; } else { footerStatus.innerText = "Erreur."; footerBtn.disabled = false; }})
+                        .catch(error => { footerStatus.innerText = "Erreur."; footerBtn.disabled = false; });
+                    });
+                });
+            });
+        }
+
+
+         (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ut57n7yi1r");
+    
+    </script>
+</body>
+</html>

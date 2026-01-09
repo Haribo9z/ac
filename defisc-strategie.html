@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Expertise Fiscale & Patrimoniale | Aurum Conseil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+:root { 
+    --aurum-blue: #0B1B2B; 
+    --aurum-blue-deep: #050d16;
+    --aurum-gold: #C5A059; 
+    --aurum-gold-soft: #D4B67D; 
+    --aurum-light: #f8f9fa; 
+    --aurum-green: #27ae60;
+    --glass-white: rgba(255, 255, 255, 0.98);
+    --shadow-luxury: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { 
+    font-family: 'Montserrat', sans-serif; 
+    background: radial-gradient(ellipse at top right, #0d253f 0%, #050d16 100%); 
+    background-attachment: fixed;
+    color: var(--aurum-blue); 
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url("https://www.transparenttextures.com/patterns/subtle-dots.png");
+    opacity: 0.02;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Animation de particules dorées */
+.particles {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--aurum-gold);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 20s infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+}
+
+/* Navigation supérieure */
+.sim-nav {
+    padding: 25px 40px;
+    display: flex;
+    justify-content: flex-start;
+    background: transparent;
+    position: relative;
+    z-index: 1000;
+}
+
+#fixed-back-button {
+    text-decoration: none;
+    color: var(--aurum-gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: rgba(11, 27, 43, 0.6);
+    border: 1.5px solid var(--aurum-gold);
+    border-radius: 50px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 25px rgba(197, 160, 89, 0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#fixed-back-button:hover {
+    background: rgba(197, 160, 89, 0.15);
+    color: #FFFFFF;
+    transform: translateX(-5px);
+    box-shadow: 0 12px 35px rgba(197, 160, 89, 0.35);
+}
+
+#fixed-back-button i {
+    transition: transform 0.3s ease;
+}
+
+#fixed-back-button:hover i {
+    transform: translateX(-3px);
+}
+
+/* Header */
+.sim-header { 
+    padding: 40px 20px; 
+    text-align: center; 
+    background: linear-gradient(to bottom, rgba(11, 27, 43, 0.6) 0%, transparent 100%); 
+    border-bottom: none;
+    position: relative;
+    z-index: 1;
+}
+
+.sim-header::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--aurum-gold), transparent);
+}
+
+.sim-header img { 
+    height: 55px; 
+    filter: drop-shadow(0 0 20px rgba(197, 160, 89, 0.4));
+    transition: transform 0.5s ease;
+}
+
+.sim-header img:hover {
+    transform: scale(1.05);
+}
+
+/* Container principal */
+.container-sim { 
+    max-width: 900px; 
+    margin: 50px auto; 
+    padding: 20px; 
+    position: relative;
+    z-index: 1;
+}
+
+/* Card principale */
+.quiz-card { 
+    background: var(--glass-white);
+    padding: 50px; 
+    border-radius: 20px; 
+    box-shadow: var(--shadow-luxury);
+    position: relative; 
+    border-top: 4px solid var(--aurum-gold);
+    backdrop-filter: blur(10px);
+}
+
+.quiz-card::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: -1px; right: -1px; bottom: -1px;
+    background: linear-gradient(135deg, var(--aurum-gold), transparent);
+    border-radius: 20px;
+    opacity: 0.1;
+    z-index: -1;
+}
+
+/* Barre de progression */
+.progress-container { 
+    margin-bottom: 40px; 
+}
+
+.progress-text { 
+    font-size: 0.7rem; 
+    font-weight: 700; 
+    color: var(--aurum-gold); 
+    margin-bottom: 12px; 
+    text-align: right; 
+    text-transform: uppercase; 
+    letter-spacing: 1.5px; 
+}
+
+.progress-bg { 
+    width: 100%; 
+    height: 8px; 
+    background: linear-gradient(to right, #f0f0f0, #e0e0e0); 
+    border-radius: 10px; 
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.progress-fill { 
+    height: 100%; 
+    background: linear-gradient(90deg, var(--aurum-gold), var(--aurum-gold-soft)); 
+    width: 14%; 
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 10px rgba(197, 160, 89, 0.5);
+}
+
+/* Steps */
+.step { 
+    display: none; 
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.step.active { 
+    display: block; 
+}
+
+@keyframes fadeInUp { 
+    from { opacity: 0; transform: translateY(20px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+/* Typographie */
+h2 { 
+    font-family: 'Playfair Display', serif; 
+    font-size: 2rem; 
+    margin-bottom: 15px; 
+    color: var(--aurum-blue);
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+}
+
+h2::after {
+    content: "";
+    position: absolute;
+    bottom: -8px; left: 0;
+    width: 60px; height: 3px;
+    background: var(--aurum-gold);
+}
+
+h4 { 
+    font-size: 0.85rem; 
+    color: var(--aurum-gold); 
+    text-transform: uppercase; 
+    margin: 30px 0 15px 0; 
+    border-bottom: 2px solid #f0f0f0; 
+    padding-bottom: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+p.subtitle { 
+    font-size: 0.95rem; 
+    color: #666; 
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+/* Labels et inputs */
+label { 
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem; 
+    font-weight: 700; 
+    color: #555; 
+    text-transform: uppercase; 
+    margin-top: 20px;
+    letter-spacing: 0.5px;
+}
+
+select, input[type="text"], input[type="number"], input[type="email"], input[type="tel"] { 
+    width: 100%; 
+    padding: 14px 0; 
+    border: none; 
+    border-bottom: 2px solid #e0e0e0; 
+    font-family: 'Montserrat'; 
+    font-size: 1.05rem; 
+    outline: none; 
+    background: transparent; 
+    transition: all 0.3s ease;
+    color: var(--aurum-blue);
+}
+
+select:focus, input:focus { 
+    border-bottom-color: var(--aurum-gold);
+    box-shadow: 0 2px 0 var(--aurum-gold);
+}
+
+select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23C5A059' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 5px center;
+    padding-right: 25px;
+}
+
+/* Dynamic rows */
+.dynamic-row { 
+    display: grid; 
+    grid-template-columns: 100px 1.2fr 1fr 40px; 
+    gap: 15px; 
+    align-items: center; 
+    background: #fafafa;
+    padding: 18px; 
+    border-radius: 12px; 
+    margin-top: 15px; 
+    border-left: 4px solid var(--aurum-gold);
+    transition: all 0.3s ease;
+}
+
+.dynamic-row:hover {
+    background: #f5f5f5;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.dynamic-row select, .dynamic-row input { 
+    background: white;
+    padding: 10px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.dynamic-row select:focus, .dynamic-row input:focus {
+    border-color: var(--aurum-gold);
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.1);
+}
+
+.remove-btn { 
+    color: #ff5252;
+    cursor: pointer; 
+    text-align: center; 
+    font-weight: bold; 
+    font-size: 1.5rem;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.remove-btn:hover {
+    background: #ffebee;
+    transform: rotate(90deg);
+}
+
+.add-link { 
+    color: var(--aurum-gold); 
+    font-size: 0.85rem; 
+    cursor: pointer; 
+    font-weight: 600; 
+    text-decoration: none;
+    margin: 20px 0; 
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.add-link:hover {
+    color: var(--aurum-gold-soft);
+    transform: translateX(5px);
+}
+
+.add-link::before {
+    content: "+";
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Checkboxes */
+.placements-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 15px; 
+    margin-top: 20px; 
+}
+
+.checkbox-card { 
+    border: 2px solid #e0e0e0; 
+    padding: 16px; 
+    border-radius: 12px; 
+    cursor: pointer; 
+    transition: all 0.3s ease;
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    font-size: 0.9rem;
+    background: white;
+}
+
+.checkbox-card:hover { 
+    border-color: var(--aurum-gold);
+    background: #fffcf5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(197, 160, 89, 0.15);
+}
+
+.checkbox-card input[type="checkbox"] { 
+    width: 20px;
+    height: 20px;
+    accent-color: var(--aurum-gold);
+    cursor: pointer;
+}
+
+/* Summary box */
+.summary-box { 
+    background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+    padding: 30px; 
+    border-radius: 12px; 
+    border: 2px solid #e0e0e0;
+    margin: 25px 0; 
+    max-height: 500px; 
+    overflow-y: auto;
+}
+
+.summary-item { 
+    display: flex; 
+    justify-content: space-between; 
+    padding: 10px 0; 
+    border-bottom: 1px dotted #d0d0d0;
+    font-size: 0.9rem;
+    align-items: center;
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-item strong {
+    color: var(--aurum-blue);
+    font-weight: 700;
+}
+
+/* Tableau CGP */
+.results-scroll-container { 
+    width: 100%; 
+    overflow-x: auto; 
+    margin-top: 25px; 
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.cgp-table { 
+    width: 100%; 
+    border-collapse: separate; 
+    border-spacing: 0; 
+    margin-top: 20px; 
+    min-width: 700px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.cgp-table thead {
+    background: linear-gradient(135deg, var(--aurum-blue) 0%, #0d253f 100%);
+}
+
+.cgp-table th { 
+    text-align: left; 
+    padding: 18px 20px;
+    color: white; 
+    font-size: 0.75rem; 
+    text-transform: uppercase; 
+    letter-spacing: 1.2px;
+    font-weight: 700;
+}
+
+.cgp-table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.cgp-table tbody tr:hover {
+    background: #fffcf5;
+    transform: scale(1.01);
+}
+
+.cgp-table td { 
+    padding: 20px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: top;
+}
+
+.cgp-table tr:last-child td {
+    border-bottom: none;
+}
+
+.cgp-table tr td:first-child { 
+    border-left: 4px solid var(--aurum-gold);
+}
+
+.score-badge { 
+    padding: 6px 12px;
+    border-radius: 20px; 
+    font-size: 0.75rem; 
+    font-weight: 700;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+    display: inline-block;
+}
+
+.gain-highlight { 
+    color: var(--aurum-green); 
+    font-weight: 700; 
+    font-size: 1.1rem;
+}
+
+/* Boutons */
+.btn-group { 
+    display: flex; 
+    gap: 15px; 
+    margin-top: 40px; 
+}
+
+.btn { 
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-family: 'Montserrat'; 
+    font-weight: 700;
+    text-transform: uppercase; 
+    cursor: pointer; 
+    flex: 1; 
+    font-size: 0.8rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: none; 
+    text-align: center; 
+    text-decoration: none;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 0; height: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-next { 
+    background: linear-gradient(135deg, var(--aurum-blue) 0%, #0d253f 100%);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(11, 27, 43, 0.3);
+}
+
+.btn-next:hover { 
+    background: linear-gradient(135deg, var(--aurum-gold) 0%, var(--aurum-gold-soft) 100%);
+    box-shadow: 0 6px 20px rgba(197, 160, 89, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-back { 
+    background: transparent;
+    color: #666;
+    border: 2px solid #ddd;
+}
+
+.btn-back:hover {
+    border-color: var(--aurum-gold);
+    color: var(--aurum-gold);
+    background: rgba(197, 160, 89, 0.05);
+}
+
+/* Partner section */
+.partner-section { 
+    border-top: 2px dashed var(--aurum-gold);
+    margin-top: 30px; 
+    padding-top: 20px;
+    display: none; 
+}
+
+/* Modals */
+.modal-overlay {
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background: rgba(11, 27, 43, 0.95);
+    display: none;
+    justify-content: center; 
+    align-items: center; 
+    z-index: 2000;
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background: white;
+    padding: 50px;
+    border-radius: 20px;
+    max-width: 550px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    border-top: 4px solid var(--aurum-gold);
+}
+
+.modal-content h3 { 
+    font-family: 'Playfair Display', serif;
+    color: var(--aurum-blue);
+    margin-top: 0;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.close-modal { 
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #ccc;
+    transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+    color: var(--aurum-gold);
+    transform: rotate(90deg);
+}
+
+/* Warning overlay */
+#warning-overlay-expert {
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    background: rgba(5, 13, 22, 0.97);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    transition: opacity 0.6s ease;
+}
+
+.warning-box-luxury {
+    background: linear-gradient(135deg, var(--aurum-blue) 0%, #0d253f 100%);
+    border: 2px solid var(--aurum-gold);
+    border-top: 5px solid var(--aurum-gold);
+    padding: 60px;
+    max-width: 600px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    border-radius: 20px;
+}
+
+.warning-box-luxury h2 {
+    color: var(--aurum-gold);
+    font-family: 'Playfair Display';
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.warning-box-luxury h2::after {
+    display: none;
+}
+
+/* Exit popup */
+#exit-intent-popup {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    width: 380px;
+    background: white;
+    border-left: 5px solid var(--aurum-gold);
+    padding: 35px;
+    z-index: 5000;
+    display: none;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    border-radius: 12px;
+    animation: slideFadeIn 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes slideFadeIn { 
+    from { transform: translateX(50px); opacity: 0; } 
+    to { transform: translateX(0); opacity: 1; } 
+}
+
+.cta-gold-luxury {
+    background: linear-gradient(135deg, var(--aurum-gold) 0%, var(--aurum-gold-soft) 100%);
+    color: white;
+    padding: 16px;
+    text-decoration: none;
+    display: block;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.cta-gold-luxury:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(197, 160, 89, 0.4);
+}
+
+/* Info tip */
+.info-tip { 
+    color: var(--aurum-gold);
+    font-size: 0.9rem;
+    cursor: help;
+    margin-left: 5px;
+}
+
+/* Calculating overlay */
+#calculating-overlay {
+    display: none;
+    text-align: center;
+    padding: 60px 40px;
+}
+
+.aurum-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(197, 160, 89, 0.2);
+    border-top: 4px solid var(--aurum-gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 30px;
+}
+
+@keyframes spin { 
+    0% { transform: rotate(0deg); } 
+    100% { transform: rotate(360deg); } 
+}
+
+/* SEO Footer */
+.seo-footer-content {
+    margin-top: 80px;
+    padding: 50px;
+    background: rgba(255,255,255,0.05);
+    border-top: 2px solid rgba(197, 160, 89, 0.3);
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    border-radius: 12px;
+}
+
+.seo-footer-content h3 { 
+    color: var(--aurum-gold);
+    font-family: 'Playfair Display';
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+/* Feedback popup */
+.feedback-container {
+    position: fixed;
+    bottom: -250px;
+    right: 30px;
+    width: 320px;
+    background: white;
+    border: 2px solid var(--aurum-gold);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    z-index: 9999;
+    transition: bottom 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    color: var(--aurum-blue);
+}
+
+.feedback-container.active { 
+    bottom: 30px;
+}
+
+.close-feedback {
+    position: absolute;
+    top: 10px; right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #aaa;
+    transition: all 0.3s ease;
+}
+
+.close-feedback:hover {
+    color: var(--aurum-gold);
+    transform: rotate(90deg);
+}
+
+.feedback-content { 
+    text-align: center;
+}
+
+.gold-icon { 
+    color: var(--aurum-gold);
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.feedback-content h4 { 
+    margin: 10px 0;
+    font-family: 'Playfair Display';
+    color: var(--aurum-blue);
+    border: none;
+    text-transform: none;
+    font-size: 1.2rem;
+}
+
+.feedback-content p { 
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.feedback-btns { 
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.btn-vote {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px solid var(--aurum-gold);
+    background: transparent;
+    color: var(--aurum-gold);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.btn-vote:hover { 
+    background: var(--aurum-gold);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .container-sim {
+        max-width: 95%;
+        padding: 15px;
+    }
+    
+    .quiz-card {
+        padding: 40px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    #fixed-back-button {
+        padding: 12px 20px;
+        font-size: 0.65rem;
+        letter-spacing: 1px;
+    }
+    
+    .sim-header {
+        padding: 25px 15px;
+    }
+    
+    .sim-header img {
+        height: 42px;
+    }
+    
+    .container-sim {
+        margin: 25px auto;
+        padding: 10px;
+    }
+    
+    .quiz-card {
+        padding: 30px 20px;
+        border-radius: 15px;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+    
+    p.subtitle {
+        font-size: 0.88rem;
+        text-align: center;
+    }
+    
+    .dynamic-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .remove-btn {
+        justify-self: end;
+    }
+    
+    .placements-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .cgp-table {
+        min-width: 650px;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .btn {
+        width: 100%;
+        padding: 16px;
+    }
+    
+    #exit-intent-popup,
+    .feedback-container {
+        width: calc(100% - 30px);
+        right: 15px;
+    }
+    
+    .modal-content {
+        padding: 35px 25px;
+    }
+    
+    .warning-box-luxury {
+        padding: 40px 30px;
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    h2 {
+        font-size: 1.3rem;
+    }
+    
+    label {
+        font-size: 0.7rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+<!-- Particules décoratives -->
+<div class="particles">
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+</div>
+
+<nav class="sim-nav">
+    <a href="simulateurs.html" id="fixed-back-button">
+        <i class="fas fa-chevron-left"></i>
+        <span>Retour aux simulateurs</span>
+    </a>
+</nav>
+
+<div id="warning-overlay-expert">
+    <div class="warning-box-luxury">
+        <h2>Audit Fiscal</h2>
+        <p style="font-size: 1rem; line-height: 1.8; opacity: 0.95;">
+            Bienvenue sur l'outil d'analyse fiscale d'Aurum Conseil.<br><br>
+            Cette simulation fournit une première estimation de votre potentiel d'optimisation. 
+            <strong>Pour une stratégie certifiée et sécurisée</strong>, l'accompagnement d'un conseiller expert est requis.
+        </p>
+        <button class="btn btn-next" style="margin-top: 35px; width: 100%;" onclick="acceptWarning()">
+            Commencer l'analyse
+        </button>
+    </div>
+</div>
+
+<div id="exit-intent-popup">
+    <h3 style="font-family: 'Playfair Display'; color: var(--aurum-blue); margin-top: 0;">Une question sur votre fiscalité ?</h3>
+    <p style="font-size: 0.9rem; color: #666; line-height: 1.6;">Ne laissez pas vos impôts au hasard. Nos experts vous offrent un premier bilan de 15 minutes sans engagement.</p>
+    <a href="https://www.aurum-conseil.fr/contact" class="cta-gold-luxury">Réserver mon bilan gratuit</a>
+    <p onclick="closeExitPopup()" style="text-align:center; font-size:0.75rem; margin-top:18px; cursor:pointer; text-decoration:underline; color: #999;">Continuer la simulation</p>
+</div>
+
+<header class="sim-header">
+    <img src="img/logo-png.png" alt="Aurum Conseil">
+</header>
+
+<div class="container-sim">
+    <div class="quiz-card">
+        <div class="progress-container">
+            <div class="progress-text">Complété à <span id="progress-pct">14</span>%</div>
+            <div class="progress-bg">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- STEP 1: Situation personnelle -->
+        <div class="step active" id="step1">
+            <h2>Situation personnelle</h2>
+            <p class="subtitle">Déterminons votre profil fiscal de base.</p>
+            
+            <label>Âge</label>
+            <input type="text" id="user-age" placeholder="Ex: 35">
+            
+            <label>Statut Professionnel</label>
+            <select id="user-statut">
+                <option value="Salarié">Salarié</option>
+                <option value="Fonction publique">Fonction publique</option>
+                <option value="Travailleur indépendant">Travailleur indépendant</option>
+                <option value="Dirigeant d'entreprise">Dirigeant d'entreprise</option>
+                <option value="Demandeur d'emploi">Demandeur d'emploi</option>
+                <option value="Étudiant">Étudiant</option>
+                <option value="Retraité">Retraité</option>
+                <option value="Sans activité">Sans activité</option>
+            </select>
+            
+            <label>État Civil</label>
+            <select id="user-civil" onchange="calculateParts(); togglePartnerSection();">
+                <option value="Célibataire" data-parts="1">Célibataire</option>
+                <option value="Marié(e)" data-parts="2">Marié(e)</option>
+                <option value="Pacsé(e)" data-parts="2">Pacsé(e)</option>
+                <option value="Divorcé(e)" data-parts="1">Divorcé(e)</option>
+                <option value="Veuf(ve)" data-parts="1">Veuf(ve)</option>
+                <option value="Concubinage" data-parts="1">Concubinage</option>
+            </select>
+
+            <div id="partner-info" class="partner-section">
+                <h4>Informations Partenaire</h4>
+                <label>Âge du partenaire</label>
+                <input type="text" id="partner-age" placeholder="Ex: 34">
+                
+                <label>Statut Professionnel du partenaire</label>
+                <select id="partner-statut">
+                    <option value="Salarié">Salarié</option>
+                    <option value="Fonction publique">Fonction publique</option>
+                    <option value="Travailleur indépendant">Travailleur indépendant</option>
+                    <option value="Dirigeant d'entreprise">Dirigeant d'entreprise</option>
+                    <option value="Retraité">Retraité</option>
+                    <option value="Sans activité">Sans activité</option>
+                </select>
+            </div>
+
+            <label>Enfants à charge</label>
+            <input type="number" id="user-kids" value="0" min="0" onchange="calculateParts()">
+            
+            <div id="child-age-container" style="display:none;">
+                <label>Âge du plus jeune enfant</label>
+                <input type="number" id="child-age" placeholder="Ex: 3">
+            </div>
+            
+            <div style="margin-top:25px; font-size:0.9rem; color:var(--aurum-gold); font-weight: 600;">
+                <i class="fas fa-calculator"></i> Nombre de parts estimé : <span id="display-parts">1</span> part(s)
+            </div>
+            
+            <button class="btn btn-next" style="margin-top:30px" onclick="changeStep(1)">
+                Suivant <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+            </button>
+        </div>
+
+        <!-- STEP 2: Revenus -->
+        <div class="step" id="step2">
+            <h2>Revenus & Fiscalité</h2>
+            <p class="subtitle">Détaillez vos sources de revenus annuels pour <span class="current-year">2026</span>.</p>
+            
+            <div id="container-revenus">
+                <div class="dynamic-row">
+                    <select class="income-owner" style="font-size: 0.8rem;">
+                        <option value="Vous">Vous</option>
+                        <option value="Partenaire" class="partner-option" style="display:none;">Partenaire</option>
+                        <option value="Les 2" class="partner-option" style="display:none;">Les 2</option>
+                    </select>
+                    <select class="income-type">
+                        <option value="Traitements et salaires">Salaires</option>
+                        <option value="BIC">BIC</option>
+                        <option value="BNC">BNC</option>
+                        <option value="BA">Bénéfices agricoles</option>
+                        <option value="Revenus fonciers">Revenus fonciers</option>
+                        <option value="RCM">Capitaux mobiliers</option>
+                        <option value="Plus-values immo">PV Immo</option>
+                        <option value="Plus-values mob">PV Mob</option>
+                    </select>
+                    <input type="text" class="income-amount" placeholder="Montant annuel €">
+                    <div class="remove-btn" onclick="this.parentElement.remove()">&times;</div>
+                </div>
+            </div>
+            
+            <span class="add-link" onclick="addRow('container-revenus', 'income')">Ajouter un type de revenu</span>
+            
+            <div class="btn-group">
+                <button class="btn btn-back" onclick="changeStep(-1)">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+                <button class="btn btn-next" onclick="changeStep(1)">
+                    Suivant <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 3: Charges -->
+        <div class="step" id="step3">
+            <h2>Charges & Déductions</h2>
+            <p class="subtitle">Indiquez vos charges déductibles et réductions actuelles.</p>
+            
+            <label>
+                Charges déductibles 
+                <i class="fas fa-info-circle info-tip" title="Pensions alimentaires, CSG déductible, déficits fonciers, etc."></i>
+            </label>
+            <div id="container-charges"></div>
+            <span class="add-link" onclick="addRow('container-charges', 'charge')">Ajouter une charge</span>
+            
+            <label>
+                Réductions ou Crédits d'impôts 
+                <i class="fas fa-info-circle info-tip" title="Emploi à domicile, dons, garde d'enfants, investissements défiscalisants..."></i>
+            </label>
+            <div id="container-reductions"></div>
+            <span class="add-link" onclick="addRow('container-reductions', 'reduction')">Ajouter une réduction</span>
+            
+            <div class="btn-group">
+                <button class="btn btn-back" onclick="changeStep(-1)">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+                <button class="btn btn-next" onclick="changeStep(1)">
+                    Suivant <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 4: Objectifs -->
+        <div class="step" id="step4">
+            <h2>Objectifs & Profil Risque</h2>
+            <p class="subtitle">Définissez vos priorités d'investissement.</p>
+            
+            <div id="container-objectifs">
+                <div class="dynamic-row" style="grid-template-columns: 1fr 110px 40px;">
+                    <select class="user-goal">
+                        <option value="impot">Réduction d'impôt immédiate</option>
+                        <option value="retraite">Préparation de la retraite</option>
+                        <option value="revenus">Générer des revenus complémentaires</option>
+                        <option value="locatif">Investissement Locatif</option>
+                        <option value="transmission">Transmission & Protection</option>
+                        <option value="capitalisation">Valorisation d'un capital</option>
+                        <option value="diversification">Diversification</option>
+                    </select>
+                    <span style="font-size: 0.75rem; color: #999;">Prioritaire</span>
+                    <div class="remove-btn" onclick="this.parentElement.remove()">&times;</div>
+                </div>
+            </div>
+            <span class="add-link" onclick="addRow('container-objectifs', 'goal')">Ajouter un objectif</span>
+
+            <label>Montant cible global à investir / défiscaliser en <span class="current-year">2026</span></label>
+            <input type="text" id="user-target" placeholder="Ex: 5 000 €">
+            
+            <label>Horizon d'investissement</label>
+            <select id="user-horizon">
+                <option value="court">Court terme (< 5 ans)</option>
+                <option value="moyen">Moyen terme (5 - 10 ans)</option>
+                <option value="long">Long terme (> 10 ans)</option>
+            </select>
+            
+            <label>Tolérance au risque</label>
+            <select id="user-risk">
+                <option value="faible">Faible (Sécurité avant tout)</option>
+                <option value="modere">Modéré (Équilibre risque/rendement)</option>
+                <option value="eleve">Élevé (Recherche de rendement fort)</option>
+            </select>
+            
+            <div class="btn-group">
+                <button class="btn btn-back" onclick="changeStep(-1)">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+                <button class="btn btn-next" onclick="changeStep(1)">
+                    Suivant <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 5: Patrimoine -->
+        <div class="step" id="step5">
+            <h2>Patrimoine Existant</h2>
+            <p class="subtitle">Donnez-nous une vision de votre situation patrimoniale actuelle.</p>
+            
+            <label>Épargne disponible (Liquidités)</label>
+            <input type="text" id="user-savings" placeholder="Ex: 15 000">
+            
+            <label>Possédez-vous déjà de l'immobilier ?</label>
+            <select id="user-has-immo">
+                <option value="" disabled selected>Sélectionner...</option>
+                <option value="Aucun">Aucun (Locataire / Hébergé)</option>
+                <option value="Résidence Principale">Résidence Principale</option>
+                <option value="Locatif">Investissement Locatif</option>
+                <option value="RP + Locatif">Résidence principale + Locatif</option>
+            </select>
+            
+            <label>Placements financiers existants</label>
+            <div class="placements-grid">
+                <label class="checkbox-card">
+                    <input type="checkbox" class="placement" value="Assurance-vie"> 
+                    <span>Assurance-vie</span>
+                </label>
+                <label class="checkbox-card">
+                    <input type="checkbox" class="placement" value="PER"> 
+                    <span>PER (Retraite)</span>
+                </label>
+                <label class="checkbox-card">
+                    <input type="checkbox" class="placement" value="PEA"> 
+                    <span>PEA / Actions</span>
+                </label>
+                <label class="checkbox-card">
+                    <input type="checkbox" class="placement" value="SCPI"> 
+                    <span>SCPI</span>
+                </label>
+                <label class="checkbox-card">
+                    <input type="checkbox" class="placement" value="Livrets"> 
+                    <span>Livrets (A, LDD...)</span>
+                </label>
+                <label class="checkbox-card">
+                    <input type="checkbox" class="placement" value="Crypto"> 
+                    <span>Cryptomonnaies</span>
+                </label>
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn btn-back" onclick="changeStep(-1)">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+                <button class="btn btn-next" onclick="changeStep(1)">
+                    <i class="fas fa-chart-line"></i> Générer la synthèse
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 6: Synthèse -->
+        <div class="step" id="step6">
+            <h2>Synthèse de votre profil</h2>
+            <p class="subtitle">Vérifiez les informations avant de consulter vos résultats.</p>
+            
+            <div id="summary-content" class="summary-box"></div>
+            
+            <div class="btn-group">
+                <button class="btn btn-back" onclick="changeStep(-1)">
+                    <i class="fas fa-edit"></i> Modifier
+                </button>
+                <button class="btn btn-next" onclick="openLeadModal()">
+                    <i class="fas fa-check-circle"></i> Confirmer et voir les solutions
+                </button>
+            </div>
+        </div>
+
+        <!-- STEP 7: Résultats -->
+        <div class="step" id="step7">
+            <div id="calculating-overlay">
+                <div class="aurum-spinner"></div>
+                <h3 style="font-family:'Playfair Display'; color:var(--aurum-blue); font-size: 1.8rem;">Analyse algorithmique en cours...</h3>
+                <p style="font-size:0.95rem; color:#666; margin-top: 15px;">Optimisation des leviers fiscaux selon votre profil 2026</p>
+            </div>
+            
+            <div id="results-final-content" style="display:none;">
+                <h2 style="text-align:center;">Analyses & Préconisations CGP</h2>
+                <p style="text-align:center; font-size:1rem; margin-bottom: 10px;">
+                    Résultats basés sur une TMI estimée de <span id="res-tmi" style="font-weight:bold; color:var(--aurum-gold);">--</span>%
+                </p>
+                
+                <div class="results-scroll-container">
+                    <div id="simulation-results"></div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, var(--aurum-blue) 0%, #0d253f 100%); padding: 40px; border-radius: 16px; margin: 40px 0; border: 2px solid var(--aurum-gold); text-align: center;">
+                    <h4 style="color: white; border:none; margin-top:0; font-size: 1.3rem; font-family: 'Playfair Display';">Audit Aurum Premium</h4>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 0.95rem; line-height: 1.7; margin: 15px 0;">
+                        Ces résultats sont purement indicatifs. Pour bénéficier d'une stratégie fiscale certifiée et optimisée :
+                    </p>
+                    <a href="https://www.aurum-conseil.fr/contact" class="cta-gold-luxury" style="margin-top:15px;">
+                        <i class="fas fa-calendar-check"></i> Contacter un expert Aurum Conseil
+                    </a>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn btn-back" onclick="changeStep(-1)">
+                        <i class="fas fa-arrow-left"></i> Retour
+                    </button>
+                    <button class="btn btn-back" onclick="location.reload()">
+                        <i class="fas fa-redo"></i> Recommencer
+                    </button>
+                    <a href="#" class="btn btn-next">
+                        <i class="fas fa-user-tie"></i> Finaliser avec un expert
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="seo-footer-content">
+        <h3>Comment optimiser sa fiscalité en 2026 ?</h3>
+        <p>
+            L'optimisation fiscale ne se résume pas à la simple réduction d'impôt. Chez Aurum Conseil, nous analysons votre 
+            <strong>Tranche Marginale d'Imposition (TMI)</strong> pour identifier les leviers les plus puissants : 
+            <em>PER (Plan Épargne Retraite)</em> pour les revenus élevés, <em>LMNP</em> pour des revenus locatifs nets d'impôts, 
+            ou encore le <em>Girardin Industriel</em> pour un "one-shot" fiscal efficace.
+        </p>
+        <p>
+            <strong>Niches fiscales 2026 :</strong> Attention au plafond global de 10 000 €. Certaines solutions comme le 
+            Monument Historique ou le Malraux permettent de dépasser ce plafond légalement.
+        </p>
+    </div>
+</div>
+
+<!-- Modal Lead -->
+<div id="leadModal" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeLeadModal()">&times;</span>
+        <h3>Consulter vos résultats</h3>
+        <p style="font-size: 0.9rem; color: #666; margin-bottom: 25px; line-height: 1.6;">
+            Veuillez renseigner vos coordonnées pour accéder à l'analyse détaillée de votre profil fiscal.
+        </p>
+        
+        <label>Nom</label>
+        <input type="text" id="lead-nom" placeholder="Votre nom" required>
+        
+        <label>Prénom</label>
+        <input type="text" id="lead-prenom" placeholder="Votre prénom" required>
+        
+        <label>Téléphone</label>
+        <input type="tel" id="lead-tel" placeholder="06 00 00 00 00" required>
+        
+        <label>Email</label>
+        <input type="email" id="lead-email" placeholder="contact@exemple.fr" required>
+
+        <button id="submit-defisc" class="btn btn-next" style="width: 100%; margin-top: 30px;" onclick="collectLeadData()">
+            <i class="fas fa-chart-bar"></i> Voir mes solutions
+        </button>
+    </div>
+</div>
+
+<!-- Feedback Popup -->
+<div id="feedback-popup" class="feedback-container">
+    <button class="close-feedback" onclick="closeFeedback()">&times;</button>
+    <div class="feedback-content">
+        <i class="fa-solid fa-star gold-icon"></i>
+        <h4>Votre avis nous intéresse</h4>
+        <p>Avez-vous trouvé ce simulateur utile ?</p>
+        <div class="feedback-btns">
+            <button class="btn-vote" data-val="oui">👍 Oui</button>
+            <button class="btn-vote" data-val="non">👎 Pas vraiment</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ============================================================
+// MOTEUR D'OPTIMISATION FISCALE AVANCÉ
+// ============================================================
+
+const EXPERT_ENGINE = {
+    // Tranches marginales d'imposition 2026
+    BRACKETS: [
+        { limit: 11294, rate: 0 },
+        { limit: 28797, rate: 11 },
+        { limit: 82341, rate: 30 },
+        { limit: 177106, rate: 41 },
+        { limit: Infinity, rate: 45 }
+    ],
+    
+    // Abattements par type de revenu
+    ABATTEMENTS: {
+        "Traitements et salaires": 0.90,
+        "BIC": 0.50,
+        "BNC": 0.66,
+        "BA": 0.13,
+        "Revenus fonciers": 0.70,
+        "RCM": 1.0,
+        "Plus-values immo": 1.0,
+        "Plus-values mob": 1.0,
+        "Autres revenus": 1.0
+    },
+    
+    // Dispositifs fiscaux avec critères de pertinence améliorés
+    DISPOSITIFS: [
+        {
+            id: "EMPLOI",
+            name: "Emploi à domicile",
+            cat: "impot",
+            tmi: 0,
+            risk: ["faible", "modere", "eleve"],
+            horizon: ["court", "moyen", "long"],
+            niche: true,
+            ageMin: 0,
+            ageMax: 999,
+            statuts: ["all"],
+            minInvestment: 500,
+            maxInvestment: 12000,
+            returnRate: 0.50,
+            text: "Crédit d'impôt de 50% (plafond 12 000€). Solution de trésorerie immédiate. Idéal pour tous profils.",
+            requirement: null
+        },
+        {
+            id: "GARDE",
+            name: "Garde d'enfants",
+            cat: "impot",
+            tmi: 0,
+            risk: ["faible", "modere", "eleve"],
+            horizon: ["court", "moyen", "long"],
+            niche: true,
+            ageMin: 0,
+            ageMax: 65,
+            statuts: ["Salarié", "Dirigeant d'entreprise", "Travailleur indépendant"],
+            minInvestment: 500,
+            maxInvestment: 3500,
+            returnRate: 0.50,
+            text: "Crédit d'impôt de 50% (plafond 3 500€). Réservé aux enfants de moins de 6 ans.",
+            requirement: "kids"
+        },
+        {
+            id: "DONS",
+            name: "Dons Associations",
+            cat: "impot",
+            tmi: 0,
+            risk: ["faible", "modere", "eleve"],
+            horizon: ["court", "moyen", "long"],
+            niche: true,
+            ageMin: 0,
+            ageMax: 999,
+            statuts: ["all"],
+            minInvestment: 100,
+            maxInvestment: 50000,
+            returnRate: 0.66,
+            text: "Réduction de 66% à 75% du montant versé selon l'organisme bénéficiaire. Impact social positif.",
+            requirement: null
+        },
+        {
+            id: "PER",
+            name: "PER Individuel",
+            cat: "retraite",
+            tmi: 30,
+            risk: ["faible", "modere", "eleve"],
+            horizon: ["long", "moyen"],
+            niche: false,
+            ageMin: 25,
+            ageMax: 62,
+            statuts: ["Salarié", "Travailleur indépendant", "Dirigeant d'entreprise", "Fonction publique"],
+            minInvestment: 1000,
+            maxInvestment: 50000,
+            returnRate: null, // Calculé selon TMI
+            text: "Déduction du revenu global. Effet de levier maximum à TMI 30%+. Idéal préparation retraite avec sortie flexible.",
+            requirement: null
+        },
+        {
+            id: "FCP",
+            name: "FIP / FCPI",
+            cat: "impot",
+            tmi: 11,
+            risk: ["eleve"],
+            horizon: ["moyen", "long"],
+            niche: true,
+            ageMin: 25,
+            ageMax: 75,
+            statuts: ["all"],
+            minInvestment: 5000,
+            maxInvestment: 24000,
+            returnRate: 0.18,
+            text: "Réduction d'impôt de 18% pour soutien aux PME régionales ou innovantes. Blocage 5-10 ans.",
+            requirement: null
+        },
+        {
+            id: "SOFICA",
+            name: "SOFICA",
+            cat: "impot",
+            tmi: 30,
+            risk: ["eleve"],
+            horizon: ["moyen"],
+            niche: true,
+            ageMin: 30,
+            ageMax: 75,
+            statuts: ["Salarié", "Dirigeant d'entreprise", "Travailleur indépendant"],
+            minInvestment: 5000,
+            maxInvestment: 18000,
+            returnRate: 0.30,
+            text: "Optimisation sectorielle (Cinéma). Réduction d'impôt de 30-48%. Horizon 5-10 ans.",
+            requirement: null
+        },
+        {
+            id: "LMNP",
+            name: "LMNP (Meublé)",
+            cat: "revenus",
+            tmi: 11,
+            risk: ["modere", "eleve"],
+            horizon: ["long"],
+            niche: false,
+            ageMin: 25,
+            ageMax: 70,
+            statuts: ["all"],
+            minInvestment: 50000,
+            maxInvestment: 500000,
+            returnRate: 0.25,
+            text: "Revenus locatifs non imposés grâce aux amortissements. Rendement net optimisé. Idéal constitution revenus retraite.",
+            requirement: null
+        },
+        {
+            id: "DEFICIT",
+            name: "Déficit Foncier",
+            cat: "locatif",
+            tmi: 30,
+            risk: ["modere"],
+            horizon: ["long"],
+            niche: false,
+            ageMin: 30,
+            ageMax: 70,
+            statuts: ["all"],
+            minInvestment: 10000,
+            maxInvestment: 100000,
+            returnRate: null, // Calculé selon TMI
+            text: "Imputation des travaux sur le revenu global (jusqu'à 10 700€/an). Pas de plafond de niches. Valorisation patrimoine.",
+            requirement: "immo"
+        },
+        {
+            id: "DENORMANDIE",
+            name: "Loi Denormandie",
+            cat: "locatif",
+            tmi: 11,
+            risk: ["modere"],
+            horizon: ["long"],
+            niche: true,
+            ageMin: 25,
+            ageMax: 65,
+            statuts: ["all"],
+            minInvestment: 80000,
+            maxInvestment: 300000,
+            returnRate: 0.12,
+            text: "Réduction jusqu'à 21% pour achat + rénovation dans l'ancien (villes moyennes). Engagement location 6-12 ans.",
+            requirement: null
+        },
+        {
+            id: "PINEL",
+            name: "Loi Pinel",
+            cat: "locatif",
+            tmi: 30,
+            risk: ["modere"],
+            horizon: ["long"],
+            niche: true,
+            ageMin: 25,
+            ageMax: 65,
+            statuts: ["all"],
+            minInvestment: 100000,
+            maxInvestment: 300000,
+            returnRate: 0.10,
+            text: "Réduction d'impôt de 10-12-14% selon durée de location (6-9-12 ans). Immobilier neuf en zone tendue.",
+            requirement: null
+        },
+        {
+            id: "MALRAUX",
+            name: "Loi Malraux",
+            cat: "impot",
+            tmi: 41,
+            risk: ["modere"],
+            horizon: ["long"],
+            niche: false,
+            ageMin: 35,
+            ageMax: 70,
+            statuts: ["all"],
+            minInvestment: 100000,
+            maxInvestment: 400000,
+            returnRate: 0.30,
+            text: "Réduction de 22-30% des travaux (hors plafond niches). Secteur sauvegardé. Idéal hauts revenus TMI 41-45%.",
+            requirement: null
+        },
+        {
+            id: "MH",
+            name: "Monuments Historiques",
+            cat: "impot",
+            tmi: 45,
+            risk: ["modere"],
+            horizon: ["long"],
+            niche: false,
+            ageMin: 40,
+            ageMax: 75,
+            statuts: ["Dirigeant d'entreprise", "Travailleur indépendant", "Salarié"],
+            minInvestment: 200000,
+            maxInvestment: 2000000,
+            returnRate: 0.45,
+            text: "Déduction intégrale des travaux du revenu global (hors plafond). Solution premium pour très hauts revenus TMI 45%.",
+            requirement: null
+        },
+        {
+            id: "GIRARDIN",
+            name: "Girardin Industriel",
+            cat: "impot",
+            tmi: 30,
+            risk: ["eleve"],
+            horizon: ["court"],
+            niche: true,
+            ageMin: 30,
+            ageMax: 75,
+            statuts: ["all"],
+            minInvestment: 5000,
+            maxInvestment: 50000,
+            returnRate: 1.12,
+            text: "Défiscalisation 'One-Shot' à forte rentabilité (110-120%). Investissement DOM-TOM. Analyse risque essentielle.",
+            requirement: null
+        },
+        {
+            id: "SCPI",
+            name: "SCPI Fiscales",
+            cat: "impot",
+            tmi: 30,
+            risk: ["modere"],
+            horizon: ["moyen", "long"],
+            niche: true,
+            ageMin: 30,
+            ageMax: 75,
+            statuts: ["all"],
+            minInvestment: 5000,
+            maxInvestment: 100000,
+            returnRate: 0.11,
+            text: "Pierre-papier avec réduction d'impôt (Pinel, Malraux, Deficit). Mutualisation risques + revenus potentiels.",
+            requirement: null
+        },
+        {
+            id: "ASSURANCE_VIE",
+            name: "Assurance-Vie",
+            cat: "capitalisation",
+            tmi: 0,
+            risk: ["faible", "modere"],
+            horizon: ["moyen", "long"],
+            niche: false,
+            ageMin: 18,
+            ageMax: 80,
+            statuts: ["all"],
+            minInvestment: 1000,
+            maxInvestment: 500000,
+            returnRate: 0.03,
+            text: "Enveloppe fiscale optimale après 8 ans. Transmission avantageuse. Liquidité + diversification + succession.",
+            requirement: null
+        }
+    ]
+};
+
+// ============================================================
+// VARIABLES GLOBALES
+// ============================================================
+
+let currentStep = 1;
+const totalSteps = 7;
+let resultatsConsultes = false;
+
+// ============================================================
+// GESTION DES ÉTAPES
+// ============================================================
+
+function changeStep(n) {
+    if (currentStep === 5 && n === 1) {
+        generateSummary();
+    }
+    
+    document.getElementById('step' + currentStep).classList.remove('active');
+    currentStep += n;
+    document.getElementById('step' + currentStep).classList.add('active');
+    
+    const pct = Math.round((currentStep / totalSteps) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-pct').innerText = pct;
+    
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    
+    // Sauvegarde automatique
+    saveDraft();
+}
+
+// ============================================================
+// GESTION DU PARTENAIRE
+// ============================================================
+
+function togglePartnerSection() {
+    const civil = document.getElementById('user-civil').value;
+    const isCouple = (civil === 'Marié(e)' || civil === 'Pacsé(e)');
+    
+    document.getElementById('partner-info').style.display = isCouple ? 'block' : 'none';
+    
+    document.querySelectorAll('.partner-option').forEach(opt => {
+        opt.style.display = isCouple ? 'block' : 'none';
+    });
+}
+
+// ============================================================
+// CALCUL DES PARTS FISCALES
+// ============================================================
+
+function calculateParts() {
+    const civil = document.getElementById('user-civil');
+    let parts = parseFloat(civil.options[civil.selectedIndex].getAttribute('data-parts'));
+    const kids = parseInt(document.getElementById('user-kids').value) || 0;
+    
+    document.getElementById('child-age-container').style.display = (kids > 0) ? 'block' : 'none';
+    
+    if (kids === 1) parts += 0.5;
+    else if (kids === 2) parts += 1;
+    else if (kids > 2) parts += 1 + (kids - 2) * 1;
+    
+    document.getElementById('display-parts').innerText = parts.toFixed(1);
+    return parts;
+}
+
+// ============================================================
+// AJOUT DE LIGNES DYNAMIQUES
+// ============================================================
+
+function addRow(containerId, type) {
+    const container = document.getElementById(containerId);
+    const div = document.createElement('div');
+    div.className = 'dynamic-row';
+    
+    let options = '';
+    
+    if (type === 'income') {
+        const civil = document.getElementById('user-civil').value;
+        const isCouple = (civil === 'Marié(e)' || civil === 'Pacsé(e)');
+        
+        options = `
+            <select class="income-owner" style="font-size: 0.8rem;">
+                <option value="Vous">Vous</option>
+                ${isCouple ? '<option value="Partenaire">Partenaire</option><option value="Les 2">Les 2</option>' : ''}
+            </select>
+            <select class="income-type">
+                <option value="Traitements et salaires">Salaires</option>
+                <option value="BIC">BIC</option>
+                <option value="BNC">BNC</option>
+                <option value="BA">Bénéfices agricoles</option>
+                <option value="Revenus fonciers">Revenus fonciers</option>
+                <option value="RCM">Capitaux mobiliers</option>
+                <option value="Plus-values immo">PV Immo</option>
+                <option value="Plus-values mob">PV Mob</option>
+            </select>
+            <input type="text" class="income-amount" placeholder="Montant €">`;
+    } else if (type === 'goal') {
+        div.style.gridTemplateColumns = "1fr 110px 40px";
+        options = `
+            <select class="user-goal">
+                <option value="impot">Réduction d'impôt immédiate</option>
+                <option value="retraite">Préparation de la retraite</option>
+                <option value="revenus">Générer des revenus complémentaires</option>
+                <option value="locatif">Investissement Locatif</option>
+                <option value="transmission">Transmission & Protection</option>
+                <option value="capitalisation">Valorisation d'un capital</option>
+                <option value="diversification">Diversification</option>
+            </select>
+            <span style="font-size: 0.75rem; color: #999;">Complémentaire</span>`;
+    } else if (type === 'charge') {
+        options = `
+            <select class="charge-type" style="border:1px solid #ddd; padding:10px;">
+                <option value="Pension">Pension alimentaire versée</option>
+                <option value="Déficits">Déficits fonciers antérieurs</option>
+                <option value="PER">Versement PER existant</option>
+                <option value="CSG">CSG déductible</option>
+                <option value="Autres">Autres charges déductibles</option>
+            </select>
+            <input type="text" class="charge-amount" placeholder="Montant €">`;
+    } else if (type === 'reduction') {
+        options = `
+            <select class="reduction-type" style="border:1px solid #ddd; padding:10px;">
+                <option value="Emploi">Emploi à domicile</option>
+                <option value="Garde">Frais de garde</option>
+                <option value="Dons">Dons aux associations</option>
+                <option value="Immobilier">Investissement immobilier</option>
+                <option value="Sofica">Sofica</option>
+                <option value="FIP">FIP/FCPI</option>
+                <option value="Autres">Autres réductions</option>
+            </select>
+            <input type="text" class="reduction-amount" placeholder="Montant €">`;
+    }
+    
+    div.innerHTML = options + `<div class="remove-btn" onclick="this.parentElement.remove()">&times;</div>`;
+    container.appendChild(div);
+}
+
+// ============================================================
+// GÉNÉRATION DE LA SYNTHÈSE
+// ============================================================
+
+function generateSummary() {
+    const summary = document.getElementById('summary-content');
+    
+    let revHTML = "";
+    document.querySelectorAll('#container-revenus .dynamic-row').forEach(row => {
+        const amount = row.querySelector('.income-amount').value;
+        if (amount) {
+            revHTML += `<div class="summary-item">
+                <span><i class="fas fa-euro-sign" style="color: var(--aurum-gold); margin-right: 8px;"></i>${row.querySelector('.income-owner').value} - ${row.querySelector('.income-type').value}</span> 
+                <strong>${formatNumber(amount)} €</strong>
+            </div>`;
+        }
+    });
+    
+    let chargesHTML = "";
+    document.querySelectorAll('#container-charges .dynamic-row').forEach(row => {
+        const amount = row.querySelector('.charge-amount').value;
+        if (amount) {
+            chargesHTML += `<div class="summary-item">
+                <span><i class="fas fa-minus-circle" style="color: #999; margin-right: 8px;"></i>${row.querySelector('.charge-type').value}</span> 
+                <strong>${formatNumber(amount)} €</strong>
+            </div>`;
+        }
+    });
+
+    let reducHTML = "";
+    document.querySelectorAll('#container-reductions .dynamic-row').forEach(row => {
+        const amount = row.querySelector('.reduction-amount').value;
+        if (amount) {
+            reducHTML += `<div class="summary-item">
+                <span><i class="fas fa-tag" style="color: var(--aurum-green); margin-right: 8px;"></i>${row.querySelector('.reduction-type').value}</span> 
+                <strong>${formatNumber(amount)} €</strong>
+            </div>`;
+        }
+    });
+
+    let goals = [];
+    document.querySelectorAll('.user-goal').forEach(g => goals.push(g.options[g.selectedIndex].text));
+    
+    let placements = [];
+    document.querySelectorAll('.placement:checked').forEach(p => placements.push(p.value));
+
+    summary.innerHTML = `
+        <h4><i class="fas fa-user"></i> Profil & Situation</h4>
+        <div class="summary-item">
+            <span>Âge / Statut</span> 
+            <strong>${document.getElementById('user-age').value || 'Non renseigné'} ans / ${document.getElementById('user-statut').value}</strong>
+        </div>
+        <div class="summary-item">
+            <span>Situation Familiale</span> 
+            <strong>${document.getElementById('user-civil').value} (${document.getElementById('display-parts').innerText} parts)</strong>
+        </div>
+        
+        <h4><i class="fas fa-chart-line"></i> Revenus Annuels</h4>
+        ${revHTML || '<div class="summary-item"><span>Revenus</span> <strong style="color: #999;">Aucun saisi</strong></div>'}
+        
+        ${chargesHTML ? `<h4><i class="fas fa-file-invoice"></i> Charges Déductibles</h4>${chargesHTML}` : ''}
+        ${reducHTML ? `<h4><i class="fas fa-receipt"></i> Réductions Actuelles</h4>${reducHTML}` : ''}
+        
+        <h4><i class="fas fa-landmark"></i> Patrimoine & Objectifs</h4>
+        <div class="summary-item">
+            <span>Épargne disponible</span> 
+            <strong>${formatNumber(document.getElementById('user-savings').value) || '0'} €</strong>
+        </div>
+        <div class="summary-item">
+            <span>Immobilier</span> 
+            <strong>${document.getElementById('user-has-immo').value || 'Non renseigné'}</strong>
+        </div>
+        <div class="summary-item">
+            <span>Placements existants</span> 
+            <strong>${placements.length > 0 ? placements.join(', ') : 'Aucun'}</strong>
+        </div>
+        <div class="summary-item">
+            <span>Objectifs prioritaires</span> 
+            <strong>${goals.join(', ')}</strong>
+        </div>
+        <div class="summary-item">
+            <span>Capacité d'investissement 2026</span> 
+            <strong style="color: var(--aurum-gold);">${formatNumber(document.getElementById('user-target').value) || '0'} €</strong>
+        </div>
+    `;
+}
+
+// ============================================================
+// GESTION DES MODALS
+// ============================================================
+
+function openLeadModal() {
+    document.getElementById('leadModal').style.display = 'flex';
+}
+
+function closeLeadModal() {
+    document.getElementById('leadModal').style.display = 'none';
+}
+
+// ============================================================
+// COLLECTE DES LEADS ET CALCUL
+// ============================================================
+
+function collectLeadData() {
+    const nom = document.getElementById('lead-nom').value.trim();
+    const prenom = document.getElementById('lead-prenom').value.trim();
+    const tel = document.getElementById('lead-tel').value.trim();
+    const email = document.getElementById('lead-email').value.trim();
+
+    if (!nom || !prenom || !tel || !email) {
+        alert("⚠️ Veuillez remplir tous les champs pour continuer.");
+        return;
+    }
+
+    // Validation email basique
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        alert("⚠️ Veuillez saisir une adresse email valide.");
+        return;
+    }
+
+    // Calcul TMI pour l'envoi
+    let rniCalcul = 0;
+    document.querySelectorAll('#container-revenus .dynamic-row').forEach(row => {
+        const type = row.querySelector('.income-type').value;
+        const amount = parseFloat(unformatNumber(row.querySelector('.income-amount').value)) || 0;
+        rniCalcul += (amount * (EXPERT_ENGINE.ABATTEMENTS[type] || 1.0));
+    });
+
+    const parts = calculateParts();
+    const quotient = rniCalcul / parts;
+    let tmiCalculated = 0;
+    
+    for (let b of EXPERT_ENGINE.BRACKETS) {
+        if (quotient <= b.limit) {
+            tmiCalculated = b.rate;
+            break;
+        }
+    }
+
+    // Envoi vers HubSpot (optionnel - à adapter selon vos besoins)
+    const portalId = '147515735';
+    const formId = 'e86e7eb3-44fe-47f1-8ffc-4fe0e541d533';
+
+    const payload = {
+        "fields": [
+            { "name": "lastname", "value": nom },
+            { "name": "firstname", "value": prenom },
+            { "name": "email", "value": email },
+            { "name": "phone", "value": tel },
+            { "name": "tmi_estimee", "value": tmiCalculated.toString() }
+        ]
+    };
+
+    // Envoi asynchrone (ne bloque pas l'affichage des résultats)
+    fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    }).catch(() => console.log('Lead envoyé (ou erreur ignorée)'));
+
+    // Fermeture modal et lancement simulation
+    closeLeadModal();
+    resultatsConsultes = true;
+    buildSimulation();
+}
+
+// ============================================================
+// MOTEUR DE SIMULATION AVANCÉ
+// ============================================================
+
+function buildSimulation() {
+    changeStep(1);
+    document.getElementById('calculating-overlay').style.display = 'block';
+    document.getElementById('results-final-content').style.display = 'none';
+    
+    setTimeout(() => {
+        document.getElementById('calculating-overlay').style.display = 'none';
+        document.getElementById('results-final-content').style.display = 'block';
+        
+        // === CALCUL DU REVENU NET IMPOSABLE ===
+        let rni = 0;
+        document.querySelectorAll('#container-revenus .dynamic-row').forEach(row => {
+            const type = row.querySelector('.income-type').value;
+            const amount = parseFloat(unformatNumber(row.querySelector('.income-amount').value)) || 0;
+            rni += (amount * (EXPERT_ENGINE.ABATTEMENTS[type] || 1.0));
+        });
+
+        // Déduction des charges
+        let totalCharges = 0;
+        document.querySelectorAll('.charge-amount').forEach(inp => {
+            totalCharges += parseFloat(unformatNumber(inp.value)) || 0;
+        });
+        rni = Math.max(0, rni - totalCharges);
+
+        // === CALCUL TMI ===
+        const parts = calculateParts();
+        const quotient = rni / parts;
+        let tmi = 0;
+        
+        for (let b of EXPERT_ENGINE.BRACKETS) {
+            if (quotient <= b.limit) {
+                tmi = b.rate;
+                break;
+            }
+        }
+        
+        document.getElementById('res-tmi').innerText = tmi;
+
+        // === RÉCUPÉRATION DES NICHES DÉJÀ UTILISÉES ===
+        let nichesUsed = 0;
+        document.querySelectorAll('.reduction-amount').forEach(inp => {
+            nichesUsed += parseFloat(unformatNumber(inp.value)) || 0;
+        });
+
+        // === PROFIL UTILISATEUR ===
+        const userAge = parseInt(document.getElementById('user-age').value) || 40;
+        const statut = document.getElementById('user-statut').value;
+        const selectedGoals = Array.from(document.querySelectorAll('.user-goal')).map(select => select.value);
+        const risk = document.getElementById('user-risk').value;
+        const horizon = document.getElementById('user-horizon').value;
+        const placements = Array.from(document.querySelectorAll('.placement:checked')).map(p => p.value);
+        const hasImmo = document.getElementById('user-has-immo').value;
+        const targetInv = parseFloat(unformatNumber(document.getElementById('user-target').value)) || 5000;
+        const kids = parseInt(document.getElementById('user-kids').value) || 0;
+        const childAge = parseInt(document.getElementById('child-age').value) || 99;
+        const savings = parseFloat(unformatNumber(document.getElementById('user-savings').value)) || 0;
+
+        // === ALGORITHME DE SCORING AVANCÉ ===
+        const recommendations = EXPERT_ENGINE.DISPOSITIFS.map(d => {
+            let score = 0;
+            
+            // 1. Conformité TMI (40 points)
+            if (tmi >= d.tmi) {
+                score += 40;
+                // Bonus si TMI très supérieur
+                if (tmi - d.tmi >= 10) score += 5;
+            } else {
+                score -= 20; // Pénalité si TMI insuffisante
+            }
+            
+            // 2. Adéquation objectifs (35 points)
+            if (selectedGoals.includes(d.cat)) {
+                score += 35;
+            } else if (selectedGoals.includes('diversification')) {
+                score += 15;
+            }
+            
+            // 3. Profil risque (10 points)
+            if (d.risk.includes(risk)) {
+                score += 10;
+            } else {
+                score -= 5;
+            }
+            
+            // 4. Horizon investissement (10 points)
+            if (d.horizon.includes(horizon)) {
+                score += 10;
+            }
+            
+            // 5. Âge (5 points)
+            if (userAge >= d.ageMin && userAge <= d.ageMax) {
+                score += 5;
+            } else {
+                score -= 15; // Pénalité forte si hors tranche d'âge
+            }
+            
+            // 6. Statut professionnel
+            if (d.statuts.includes("all") || d.statuts.includes(statut)) {
+                score += 5;
+            }
+            
+            // 7. Capacité d'investissement
+            if (targetInv >= d.minInvestment && targetInv <= d.maxInvestment) {
+                score += 10;
+            } else if (targetInv < d.minInvestment) {
+                score -= 20;
+            }
+            
+            // === BONUS/MALUS SPÉCIFIQUES ===
+            
+            // PER
+            if (d.id === "PER") {
+                if (placements.includes("PER")) score -= 40; // Déjà possédé
+                if (statut.includes("Retraité")) score = -100; // Inutile pour retraités
+                if (selectedGoals.includes("retraite")) score += 20; // Bonus retraite
+            }
+            
+            // LMNP
+            if (d.id === "LMNP") {
+                if (hasImmo === "Locatif" || hasImmo === "RP + Locatif") score -= 25;
+                if (selectedGoals.includes("revenus")) score += 15;
+            }
+            
+            // Déficit Foncier
+            if (d.id === "DEFICIT") {
+                if (!hasImmo || hasImmo === "Aucun") score = -100; // Impossible sans immo
+                if (hasImmo.includes("Locatif")) score += 25;
+            }
+            
+            // Garde d'enfants
+            if (d.id === "GARDE") {
+                if (kids === 0 || childAge >= 6) score = -100;
+                else score += 30;
+            }
+            
+            // Girardin
+            if (d.id === "GIRARDIN") {
+                if (risk !== "eleve") score -= 20;
+                if (selectedGoals.includes("impot")) score += 20;
+            }
+            
+            // Malraux & MH
+            if (d.id === "MALRAUX" || d.id === "MH") {
+                if (tmi >= 41) score += 25; // Très pertinent hauts revenus
+                if (savings < 50000) score -= 30; // Nécessite épargne importante
+            }
+            
+            // Assurance-vie
+            if (d.id === "ASSURANCE_VIE") {
+                if (placements.includes("Assurance-vie")) score -= 20;
+                if (selectedGoals.includes("transmission")) score += 20;
+                if (horizon === "long") score += 15;
+            }
+            
+            // Pinel/Denormandie
+            if (d.id === "PINEL" || d.id === "DENORMANDIE") {
+                if (selectedGoals.includes("locatif")) score += 20;
+                if (hasImmo.includes("Locatif")) score -= 15; // Déjà locatif
+            }
+            
+            // === CALCUL DU GAIN FISCAL ESTIMÉ ===
+            let estGain = 0;
+            
+            if (d.returnRate !== null) {
+                estGain = targetInv * d.returnRate;
+            } else {
+                // Pour PER et Déficit : gain = montant × TMI
+                estGain = targetInv * (tmi / 100);
+            }
+            
+            // Plafonnement niches fiscales
+            if (d.niche) {
+                const remainingNiche = Math.max(0, 10000 - nichesUsed);
+                if (estGain > remainingNiche) {
+                    estGain = remainingNiche;
+                    if (remainingNiche < 1000) score -= 30; // Peu de marge
+                }
+            }
+
+            return { ...d, score, estGain: Math.round(estGain) };
+        })
+        .filter(d => d.score >= 40) // Seuil de pertinence
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 8); // Top 8 recommandations
+
+        // === AFFICHAGE DES RÉSULTATS ===
+        let resultsHTML = `<table class="cgp-table">
+            <thead>
+                <tr>
+                    <th>Solution Préconisée</th>
+                    <th>Pertinence</th>
+                    <th>Gain Fiscal Est.</th>
+                    <th>Analyse CGP</th>
+                </tr>
+            </thead>
+            <tbody>`;
+        
+        // Alerte plafond niches
+        if (nichesUsed > 8000) {
+            resultsHTML += `<tr>
+                <td colspan="4" style="background:#fff3cd; font-size:0.85rem; color:#856404; padding:15px; text-align:center; border-radius: 8px;">
+                    <i class="fas fa-exclamation-triangle"></i> <b>Attention :</b> Votre plafond des niches fiscales est presque saturé (${formatNumber(nichesUsed)} € / 10 000 €). 
+                    Priorité aux solutions <b>HORS-PLAFOND</b> (PER, Déficit Foncier, Malraux, MH).
+                </td>
+            </tr>`;
+        }
+
+        if (recommendations.length > 0) {
+            recommendations.forEach(r => {
+                const nicheLabel = r.niche ? 
+                    '<small style="color:#ff9800; font-weight: 600;">⚠ Soumis au Plafond 10k€</small>' : 
+                    '<small style="color:var(--aurum-green); font-weight: 600;">✓ HORS NICHE FISCALE</small>';
+                    
+                resultsHTML += `<tr>
+                    <td>
+                        <b style="color:var(--aurum-blue); font-size: 1rem;">${r.name}</b><br>
+                        ${nicheLabel}
+                    </td>
+                    <td>
+                        <span class="score-badge">${r.score}% Match</span>
+                    </td>
+                    <td>
+                        <span class="gain-highlight">+${formatNumber(r.estGain)} €</span>
+                    </td>
+                    <td style="font-size:0.85rem; line-height: 1.6;">
+                        ${r.text}
+                    </td>
+                </tr>`;
+            });
+        } else {
+            resultsHTML += `<tr>
+                <td colspan="4" style="text-align:center; padding:30px; font-size: 0.95rem; color: #666;">
+                    <i class="fas fa-search" style="font-size: 2rem; color: var(--aurum-gold); margin-bottom: 15px; display: block;"></i>
+                    <strong>Profil complexe détecté</strong><br>
+                    Un audit personnalisé par un expert Aurum Conseil est nécessaire pour identifier les meilleures opportunités.
+                </td>
+            </tr>`;
+        }
+        
+        resultsHTML += `</tbody></table>`;
+        
+        document.getElementById('simulation-results').innerHTML = resultsHTML;
+        
+        // Déclenchement potentiel du feedback
+        showFeedback();
+        
+    }, 2200); // Durée animation
+}
+
+// ============================================================
+// UTILITAIRES
+// ============================================================
+
+function formatNumber(num) {
+    if (!num) return '0';
+    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+
+function unformatNumber(str) {
+    if (!str) return '';
+    return str.replace(/\s/g, '');
+}
+
+// ============================================================
+// GESTION WARNING & EXIT POPUP
+// ============================================================
+
+function acceptWarning() {
+    localStorage.setItem('aurum_tax_warning_seen', 'true');
+    const overlay = document.getElementById('warning-overlay-expert');
+    overlay.style.opacity = '0';
+    setTimeout(() => {
+        overlay.style.display = 'none';
+    }, 600);
+}
+
+function showExitPopup() {
+    if (!localStorage.getItem('aurum_exit_popup_closed')) {
+        document.getElementById('exit-intent-popup').style.display = 'block';
+    }
+}
+
+function closeExitPopup() {
+    document.getElementById('exit-intent-popup').style.display = 'none';
+    localStorage.setItem('aurum_exit_popup_closed', 'true');
+}
+
+// ============================================================
+// SAUVEGARDE AUTOMATIQUE
+// ============================================================
+
+function saveDraft() {
+    const draft = {
+        age: document.getElementById('user-age').value,
+        kids: document.getElementById('user-kids').value,
+        civil: document.getElementById('user-civil').value,
+        step: currentStep
+    };
+    localStorage.setItem('aurum_sim_draft', JSON.stringify(draft));
+}
+
+function loadDraft() {
+    const savedData = localStorage.getItem('aurum_sim_draft');
+    if (savedData) {
+        const data = JSON.parse(savedData);
+        if (data.age) document.getElementById('user-age').value = data.age;
+        if (data.kids) document.getElementById('user-kids').value = data.kids;
+        if (data.civil) document.getElementById('user-civil').value = data.civil;
+        calculateParts();
+        togglePartnerSection();
+    }
+}
+
+// ============================================================
+// FEEDBACK POPUP
+// ============================================================
+
+function showFeedback() {
+    const popup = document.getElementById('feedback-popup');
+    const aDejaRepondu = localStorage.getItem('aurum_feedback_done');
+    
+    if (resultatsConsultes && !aDejaRepondu && popup) {
+        setTimeout(() => {
+            popup.classList.add('active');
+        }, 3000); // Apparaît 3s après les résultats
+    }
+}
+
+function closeFeedback() {
+    document.getElementById('feedback-popup').classList.remove('active');
+    localStorage.setItem('aurum_feedback_done', 'true');
+}
+
+// ============================================================
+// INITIALISATION
+// ============================================================
+
+window.onload = function() {
+    // Masquer l'overlay si déjà vu
+    if (localStorage.getItem('aurum_tax_warning_seen')) {
+        document.getElementById('warning-overlay-expert').style.display = 'none';
+    }
+    
+    // Charger la sauvegarde automatique
+    loadDraft();
+    
+    // Année dynamique
+    const year = new Date().getFullYear();
+    document.querySelectorAll(".current-year").forEach(el => el.textContent = year);
+    
+    // Gestion des votes feedback
+    document.querySelectorAll('.btn-vote').forEach(btn => {
+        btn.onclick = function() {
+            const vote = this.getAttribute('data-val');
+            localStorage.setItem('aurum_feedback_done', 'true');
+            localStorage.setItem('aurum_feedback_vote', vote);
+            
+            const content = document.querySelector('.feedback-content');
+            if (content) {
+                content.innerHTML = `
+                    <i class="fa-solid fa-check-circle" style="color: var(--aurum-green); font-size: 2.5rem; margin-bottom: 15px;"></i>
+                    <h4>Merci pour votre retour !</h4>
+                    <p style="font-size: 0.85rem;">Votre avis nous aide à améliorer nos services.</p>
+                `;
+            }
+            
+            setTimeout(() => {
+                closeFeedback();
+            }, 2000);
+        };
+    });
+};
+
+// Détection de sortie par le haut
+document.addEventListener('mouseleave', (e) => {
+    if (e.clientY < 0) {
+        showExitPopup();
+    }
+});
+
+// Détection clic sur bouton retour
+document.addEventListener('click', function(e) {
+    if (e.target.closest('.btn-back') && resultatsConsultes) {
+        const aDejaRepondu = localStorage.getItem('aurum_feedback_done');
+        if (!aDejaRepondu) {
+            e.preventDefault();
+            showFeedback();
+        }
+    }
+});
+
+// ============================================================
+// SIDEBAR GLOBALE (optionnelle)
+// ============================================================
+
+function initGlobalSidebar() {
+    const style = document.createElement('style');
+    style.textContent = `
+        #side-nav-bar {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10002;
+            height: 220px;
+            width: 10px;
+            background: var(--aurum-gold);
+            border-radius: 20px 0 0 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: -2px 0 10px rgba(197, 160, 89, 0.3);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        
+        #side-nav-bar:hover {
+            width: 200px;
+            background: rgba(255, 255, 255, 0.98);
+        }
+        
+        .side-nav-content {
+            width: 190px;
+            opacity: 0;
+            transition: 0.4s;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            pointer-events: none;
+        }
+        
+        #side-nav-bar:hover .side-nav-content {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .side-nav-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 15px;
+            color: var(--aurum-blue);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            gap: 12px;
+        }
+        
+        .side-nav-item:hover {
+            background: rgba(197, 160, 89, 0.1);
+            color: var(--aurum-gold);
+        }
+        
+        .side-nav-item span {
+            font-size: 1.2rem;
+        }
+    `;
+    document.head.appendChild(style);
+
+    const nav = document.createElement('div');
+    nav.id = 'side-nav-bar';
+    nav.innerHTML = `
+        <div class="side-nav-content">
+            <div class="side-nav-item" style="cursor: default; background: var(--aurum-gold); color: white; margin-bottom: 10px;">
+                <span>🏆</span> AURUM
+            </div>
+            <a href="#" class="side-nav-item">
+                <span>🏠</span> Simulateurs
+            </a>
+            <a href="#" class="side-nav-item">
+                <span>✉️</span> Contact
+            </a>
+        </div>
+    `;
+    document.body.appendChild(nav);
+}
+
+// Décommenter pour activer la sidebar
+// initGlobalSidebar();
+</script>
+</body>
+</html>

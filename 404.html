@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Page Introuvable | Aurum Conseil</title>
+    <style>
+        :root {
+            --aurum-blue: #001A33; /* Votre bleu nuit */
+            --aurum-gold: #C5A059; /* Votre doré */
+            --aurum-white: #FFFFFF;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Playfair Display', serif; /* Ou votre police actuelle */
+            background-color: var(--aurum-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--aurum-white);
+            overflow: hidden;
+        }
+
+        .container-404 {
+            text-align: center;
+            padding: 40px;
+        }
+
+        /* Effet de lueur dorée en arrière-plan */
+        .glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(197, 160, 89, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 120px;
+            margin: 0;
+            color: var(--aurum-gold);
+            letter-spacing: 10px;
+            font-weight: 300;
+            line-height: 1;
+        }
+
+        .separator {
+            height: 2px;
+            width: 150px;
+            background: linear-gradient(90deg, transparent, var(--aurum-gold), transparent);
+            margin: 20px auto;
+        }
+
+        h2 {
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        p {
+            max-width: 400px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .btn-aurum {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid var(--aurum-gold);
+            color: var(--aurum-gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+            transition: all 0.4s ease;
+        }
+
+        .btn-aurum:hover {
+            background-color: var(--aurum-gold);
+            color: var(--aurum-blue);
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.3);
+        }
+
+        /* Petit logo en haut (optionnel) */
+        .logo-top {
+            margin-bottom: 30px;
+            height: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow"></div>
+
+    <div class="container-404">
+        <div class="content">
+            <img src="img/logo-png.png" alt="Aurum Logo" class="logo-top">
+            
+            <h1>404</h1>
+            <div class="separator"></div>
+            <h2>L'excellence s'est égarée</h2>
+            
+            <p>La page que vous recherchez semble être hors de notre juridiction ou a été déplacée vers une nouvelle destination.</p>
+            
+            <a href="/" class="btn-aurum">Retour à l'accueil</a>
+        </div>
+    </div>
+
+</body>
+</html>

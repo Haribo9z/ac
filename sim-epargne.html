@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture de Patrimoine | Aurum Conseil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --aurum-blue: #0B1B2B; 
+            --aurum-gold: #C5A059; 
+            --aurum-light-gold: #E2C99C;
+            --bg: #F2F2F2; 
+            --white: #ffffff; 
+            --success: #27ae60;
+            --glass: rgba(255, 255, 255, 0.8);
+        }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background: var(--bg); 
+            color: var(--aurum-blue); 
+            padding: 0; 
+            margin: 0;
+            line-height: 1.6; 
+        }
+
+        /* --- BOUTON RETOUR FIXÉ --- */
+        .nav-back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        .btn-back {
+            text-decoration: none;
+            color: var(--aurum-blue);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(11, 27, 43, 0.1);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-back:hover { 
+            color: var(--aurum-gold); 
+            background: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .container { 
+            max-width: 1000px; 
+            margin: 80px auto 50px; 
+            background: var(--white); 
+            border-radius: 30px; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08); 
+            overflow: hidden; 
+        }
+        
+        .header { 
+            background: var(--aurum-blue); 
+            color: white; 
+            padding: 60px 20px; 
+            text-align: center; 
+            border-bottom: 5px solid var(--aurum-gold); 
+        }
+        .header h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin: 0; letter-spacing: 1px; }
+        .header p { font-weight: 300; opacity: 0.8; margin-top: 10px; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        .selector-section { padding: 40px; background: #fff; text-align: center; border-bottom: 1px solid #eee; }
+        .main-select { 
+            width: 100%; max-width: 500px; padding: 15px; 
+            font-size: 1rem; font-weight: 600; 
+            border: 1.5px solid #ddd; border-radius: 50px; 
+            text-align-last: center; cursor: pointer; color: var(--aurum-blue); outline: none; transition: 0.3s; 
+        }
+        .main-select:focus { border-color: var(--aurum-gold); }
+
+        .main-content { padding: 50px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        
+        label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 15px; color: #888; }
+        
+        input, select { 
+            width: 100%; padding: 15px; border: none; border-bottom: 2px solid #eee; 
+            background: transparent; font-family: 'Montserrat'; font-size: 1.1rem; transition: 0.3s; 
+        }
+        input:focus { border-bottom-color: var(--aurum-gold); outline: none; }
+        
+        .calc-btn { 
+            background: var(--aurum-blue); color: white; border: none; padding: 22px; 
+            width: 100%; font-weight: bold; font-size: 1rem; cursor: pointer; 
+            border-radius: 50px; margin-top: 40px; transition: 0.5s; letter-spacing: 3px; 
+        }
+        .calc-btn:hover { background: var(--aurum-gold); letter-spacing: 5px; }
+
+        .result-area { 
+            display: none; margin-top: 40px; padding: 50px; border-radius: 30px; 
+            background: var(--aurum-blue); backdrop-filter: blur(10px); color: white; 
+            text-align: center; border: 1px solid rgba(197, 160, 89, 0.3); 
+            animation: fadeIn 0.8s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .res-val { font-size: 3.8rem; font-weight: bold; color: var(--white); font-family: 'Playfair Display', serif; margin: 10px 0; }
+        
+        .comparison-etf {
+            margin: 40px auto 25px; padding: 30px;
+            background: rgba(197, 160, 89, 0.08);
+            border-radius: 20px; border: 1px solid var(--aurum-gold);
+            max-width: 800px;
+        }
+        .etf-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: var(--aurum-gold); margin-bottom: 5px; font-weight: 600; }
+        .etf-val { font-size: 3.2rem; font-family: 'Playfair Display'; color: var(--aurum-gold); font-weight: bold; margin-bottom: 15px; }
+        .disclaimer-etf { font-size: 0.7rem; opacity: 0.6; font-style: italic; margin-top: 15px; line-height: 1.4; color: white; }
+
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 25px; }
+        .summary-item { padding: 20px; background: rgba(255,255,255,0.03); border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); }
+        .summary-item span { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; opacity: 0.6; color: white; }
+        .summary-item b { font-size: 1.2rem; color: var(--white); font-family: 'Playfair Display'; }
+
+        /* Animation pour le bouton de contact */
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(197, 160, 89, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+        }
+
+        .btn-rdv { 
+            display: inline-block; 
+            background: var(--aurum-gold); 
+            color: white; 
+            border: none; 
+            padding: 15px 40px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            margin-top: 25px; 
+            transition: 0.3s; 
+            animation: pulse-gold 2s infinite;
+        }
+        .btn-rdv:hover { transform: scale(1.05); background: #b08d4a; }
+
+       .feedback-container {
+    position: fixed;
+    bottom: -200px; /* Caché au début */
+    right: 30px;
+    width: 300px;
+    background: white;
+    border: 2px solid #C5A059;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    z-index: 9999;
+    transition: bottom 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    color: #0A192F;
+}
+
+.feedback-container.active { bottom: 30px; } /* Apparition */
+
+.close-feedback {
+    position: absolute; top: 5px; right: 10px;
+    background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #aaa;
+}
+
+.feedback-content { text-align: center; }
+.gold-icon { color: #C5A059; font-size: 1.5rem; margin-bottom: 10px; }
+.feedback-content h4 { margin: 5px 0; font-family: 'Playfair Display'; }
+.feedback-content p { font-size: 0.85rem; margin-bottom: 15px; }
+
+.feedback-btns { display: flex; gap: 10px; justify-content: center; }
+.btn-vote {
+    padding: 8px 15px; border-radius: 4px; border: 1px solid #C5A059;
+    background: transparent; color: #C5A059; cursor: pointer; transition: 0.3s;
+}
+.btn-vote:hover { background: #C5A059; color: white; }
+
+
+    
+    </style>
+</head>
+<body>
+
+<div id="popupOverlay"></div>
+
+<div class="nav-back">
+    <a href="javascript:void(0)" onclick="verifierSortieRetour('simulateurs.html')" class="btn-back">
+        <i class="fa-solid fa-chevron-left"></i> Retour aux simulateurs
+    </a>
+</div>
+
+<div class="container">
+    <div class="header">
+        <h1>Architecture de Patrimoine</h1>
+        <p>Simulation Haute Précision</p>
+    </div>
+
+    <div class="selector-section">
+        <label>Quelle est votre intention ?</label>
+        <select id="main_goal" class="main-select" onchange="adaptUI()">
+            <option value="final">Projeter mon capital final</option>
+            <option value="versement">Calculer l'effort d'épargne requis</option>
+            <option value="temps">Déterminer l'horizon de temps</option>
+            <option value="taux">Identifier le rendement nécessaire</option>
+            <option value="interets_31dec">Estimer mes intérêts annuels</option>
+        </select>
+    </div>
+
+    <div class="main-content" style="padding-bottom: 80px;">
+        <div class="grid">
+            <div class="field" id="f-initial">
+                <label>Apport Initial (€)</label>
+                <input type="text" id="v_initial" placeholder="0" oninput="formatInput(this)">
+            </div>
+
+            <div class="field" id="f-versement">
+                <label>Versement Programmé</label>
+                <div class="input-group-dual">
+                    <input type="text" id="v_regulier" placeholder="0" oninput="formatInput(this)">
+                    <select id="v_freq">
+                        <option value="12">Par mois</option>
+                        <option value="1">Par an</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field" id="f-duree">
+                <label>Durée du projet (ans)</label>
+                <input type="text" id="v_duree" placeholder="10">
+            </div>
+
+            <div class="field" id="f-taux">
+                <label>Rendement espéré (%)</label>
+                <input type="text" id="v_taux" placeholder="3.0">
+            </div>
+
+            <div class="field" id="f-cible" style="display:none;">
+                <label>Capital Cible (€)</label>
+                <input type="text" id="v_cible" placeholder="100 000" oninput="formatInput(this)">
+            </div>
+
+            <div class="field" id="f-capitalisation">
+                <label>Méthode de calcul</label>
+                <select id="v_cap">
+                    <option value="1">Standard (Annuel)</option>
+                    <option value="24">Quinzaines (Livret A/LDDS)</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="calc-btn" onclick="lancerCalcul();">Voir mes résultats</button>
+
+        <div id="result-area" class="result-area">
+            <h3 id="res-title" style="font-family: 'Playfair Display'; font-weight: 400; opacity: 0.7;">Votre Projection Privée</h3>
+            <div class="res-val" id="res-main">0 €</div>
+            
+            <div class="summary-grid">
+                <div class="summary-item"><span>Capital Versé</span><b id="res-total-v">0 €</b></div>
+                <div class="summary-item"><span>Gain Généré</span><b id="res-gain">0 €</b></div>
+                <div class="summary-item"><span>Plus-value</span><b id="res-perf">0 %</b></div>
+            </div>
+
+            <div class="comparison-etf" id="etf-block">
+                <div class="etf-label">Potentiel Stratégie Aurum (Marchés Mondiaux)*</div>
+                <div class="etf-val" id="res-etf">0 €</div>
+                
+                <div class="summary-grid" style="margin-top: 15px;">
+                    <div class="summary-item" style="background: rgba(255,255,255,0.1);"><span>Capital Versé</span><b id="etf-total-v">0 €</b></div>
+                    <div class="summary-item" style="background: rgba(255,255,255,0.1);"><span>Gain Généré</span><b id="etf-gain">0 €</b></div>
+                    <div class="summary-item" style="background: rgba(255,255,255,0.1);"><span>Plus-value</span><b id="etf-perf">0 %</b></div>
+                </div>
+                
+                <p class="disclaimer-etf">*Simulation basée sur une performance cible de 8% par an. L'investissement présente un risque de perte en capital.</p>
+            </div>
+
+            <div style="margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px;">
+                <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 5px;">Ce résultat vous interpelle ?</p>
+                <p style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 25px;">Optimisez votre fiscalité et boostez votre rendement avec nos experts.</p>
+                <a href="javascript:void(0)" onclick="verifierSortieRetour('contact.html')" class="btn-rdv" style="margin-top: 0; padding: 18px 50px;">Parler à un expert</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="feedback-popup" class="feedback-container">
+    <button class="close-feedback">&times;</button>
+    <div class="feedback-content">
+        <i class="fa-solid fa-star gold-icon"></i>
+        <h4>Votre avis nous intéresse</h4>
+        <p>Avez-vous trouvé ce simulateur utile ?</p>
+        <div class="feedback-btns">
+            <button class="btn-vote" data-val="oui">Oui</button>
+            <button class="btn-vote" data-val="non">Pas vraiment</button>
+        </div>
+    </div>
+</div>
+
+<script>
+ // --- VARIABLES GLOBALES D'ÉTAT ---
+var simulationFaite = false; 
+var destinationApresFeedback = "";
+
+// --- LOGIQUE DU SIMULATEUR ---
+function formatNumber(n) {
+    return n.replace(/\D/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+function formatInput(input) {
+    let val = input.value.replace(/\s/g, '');
+    if(!isNaN(val)) input.value = formatNumber(val);
+}
+function parseFormatted(val) {
+    return parseFloat(val.replace(/\s/g, '')) || 0;
+}
+
+function adaptUI() {
+    const goal = document.getElementById('main_goal').value;
+    const fields = {
+        'f-initial': true,
+        'f-versement': goal !== 'versement',
+        'f-duree': (goal !== 'temps' && goal !== 'interets_31dec'),
+        'f-taux': goal !== 'taux',
+        'f-cible': (goal === 'versement' || goal === 'temps' || goal === 'taux'),
+        'f-capitalisation': true
+    };
+    for (let id in fields) {
+        document.getElementById(id).style.display = fields[id] ? 'block' : 'none';
+    }
+}
+
+function simuler(initial, pmt, tauxA, dureeA, modeCap, freqPmt) {
+    let cap = initial;
+    let totalInv = initial;
+    let intCumules = 0;
+    if (modeCap === "24") {
+        const qTotal = Math.round(dureeA * 24);
+        for (let q = 1; q <= qTotal; q++) {
+            if (q > 1) intCumules += cap * (tauxA / 24);
+            if (q % (24 / freqPmt) === 0) { cap += pmt; totalInv += pmt; }
+            if (q % 24 === 0) { cap += intCumules; intCumules = 0; }
+        }
+        return { final: cap + intCumules, investi: totalInv };
+    } else {
+        for (let a = 1; a <= Math.floor(dureeA); a++) {
+            let interetsAnnee = cap * tauxA;
+            let intVersements = (pmt * freqPmt) * (tauxA / 2); 
+            cap += (pmt * freqPmt) + interetsAnnee + intVersements;
+            totalInv += (pmt * freqPmt);
+        }
+        return { final: cap, investi: totalInv };
+    }
+}
+
+function lancerCalcul() {
+    simulationFaite = true; // Arme le popup
+    const goal = document.getElementById('main_goal').value;
+    const initial = parseFormatted(document.getElementById('v_initial').value);
+    const modeCap = document.getElementById('v_cap').value;
+    const freqPmt = parseInt(document.getElementById('v_freq').value);
+    
+    let resFinal = 0, resInvesti = 0, labelMain = "";
+
+    if (goal === 'final' || goal === 'interets_31dec') {
+        const pmt = parseFormatted(document.getElementById('v_regulier').value);
+        const taux = parseFloat(document.getElementById('v_taux').value.replace(',', '.')) / 100;
+        const duree = (goal === 'interets_31dec') ? 1 : parseFloat(document.getElementById('v_duree').value);
+        let s = simuler(initial, pmt, taux, duree, modeCap, freqPmt);
+        resFinal = s.final; resInvesti = s.investi;
+        labelMain = resFinal.toLocaleString('fr-FR', {maximumFractionDigits: 0}) + " €";
+    } 
+    else if (goal === 'versement') {
+        const cible = parseFormatted(document.getElementById('v_cible').value);
+        const taux = parseFloat(document.getElementById('v_taux').value.replace(',', '.')) / 100;
+        const duree = parseFloat(document.getElementById('v_duree').value);
+        let low = 0, high = cible;
+        for(let i=0; i<20; i++) {
+            let mid = (low + high) / 2;
+            if (simuler(initial, mid, taux, duree, modeCap, freqPmt).final < cible) low = mid; else high = mid;
+        }
+        resInvesti = initial + (high * duree * freqPmt);
+        resFinal = cible;
+        labelMain = Math.round(high).toLocaleString('fr-FR') + " € / mois";
+    }
+    else if (goal === 'temps') {
+        const cible = parseFormatted(document.getElementById('v_cible').value);
+        const pmt = parseFormatted(document.getElementById('v_regulier').value);
+        const taux = parseFloat(document.getElementById('v_taux').value.replace(',', '.')) / 100;
+        let duree = 0.1;
+        while(simuler(initial, pmt, taux, duree, modeCap, freqPmt).final < cible && duree < 50) { duree += 0.1; }
+        let s = simuler(initial, pmt, taux, duree, modeCap, freqPmt);
+        resFinal = s.final; resInvesti = s.investi;
+        labelMain = duree.toFixed(1) + " ans";
+    }
+    else if (goal === 'taux') {
+        const cible = parseFormatted(document.getElementById('v_cible').value);
+        const pmt = parseFormatted(document.getElementById('v_regulier').value);
+        const duree = parseFloat(document.getElementById('v_duree').value);
+        let tLow = 0, tHigh = 1;
+        for(let i=0; i<20; i++) {
+            let tMid = (tLow + tHigh) / 2;
+            if (simuler(initial, pmt, tMid, duree, modeCap, freqPmt).final < cible) tLow = tMid; else tHigh = tMid;
+        }
+        let s = simuler(initial, pmt, tHigh, duree, modeCap, freqPmt);
+        resFinal = s.final; resInvesti = s.investi;
+        labelMain = (tHigh * 100).toFixed(2) + " %";
+    }
+    render(resFinal, resInvesti, labelMain);
+}
+
+function render(res, invest, mainText) {
+    document.getElementById('result-area').style.display = 'block';
+    document.getElementById('res-main').innerText = mainText;
+    document.getElementById('res-total-v').innerText = Math.round(invest).toLocaleString('fr-FR') + " €";
+    document.getElementById('res-gain').innerText = "+" + Math.round(res - invest).toLocaleString('fr-FR') + " €";
+    document.getElementById('res-perf').innerText = invest > 0 ? ((res / invest - 1) * 100).toFixed(1) + " %" : "0 %";
+
+    const initial = parseFormatted(document.getElementById('v_initial').value);
+    const pmt = parseFormatted(document.getElementById('v_regulier').value);
+    const goal = document.getElementById('main_goal').value;
+    const dureeValue = document.getElementById('v_duree').value;
+    const duree = (goal === 'interets_31dec') ? 1 : (parseFloat(dureeValue) || 1);
+    const freqPmt = parseInt(document.getElementById('v_freq').value);
+    
+    let pmtUtilise = (goal === 'versement') ? parseFormatted(mainText) : pmt;
+    let simETF = simuler(initial, pmtUtilise, 0.08, duree, "1", freqPmt);
+    
+    document.getElementById('res-etf').innerText = Math.round(simETF.final).toLocaleString('fr-FR') + " €";
+    document.getElementById('etf-total-v').innerText = Math.round(simETF.investi).toLocaleString('fr-FR') + " €";
+    document.getElementById('etf-gain').innerText = "+" + Math.round(simETF.final - simETF.investi).toLocaleString('fr-FR') + " €";
+    document.getElementById('etf-perf').innerText = simETF.investi > 0 ? ((simETF.final / simETF.investi - 1) * 100).toFixed(1) + " %" : "0 %";
+
+    const resultPos = document.getElementById('result-area').offsetTop;
+    window.scrollTo({ top: resultPos - 50, behavior: 'smooth' });
+}
+
+// --- SYSTÈME DE GESTION DU FEEDBACK & SORTIE ---
+
+function verifierSortieRetour(destination) {
+    const dejaRepondu = localStorage.getItem('aurum_feedback_complete');
+    
+    // Si simulation faite ET pas encore de réponse au sondage
+    if (simulationFaite && !dejaRepondu) {
+        destinationApresFeedback = destination;
+        document.getElementById('feedback-popup').classList.add('active');
+        
+        // Redirection automatique après 5s si l'utilisateur ignore le popup
+        setTimeout(() => {
+            if (destinationApresFeedback !== "") window.location.href = destinationApresFeedback;
+        }, 5000);
+    } else { 
+        window.location.href = destination; 
+    }
+}
+
+// Détection sortie souris (haut de page)
+document.addEventListener('mouseleave', function(e) {
+    const dejaRepondu = localStorage.getItem('aurum_feedback_complete');
+    if (e.clientY < 0 && simulationFaite && !dejaRepondu) {
+        document.getElementById('feedback-popup').classList.add('active');
+    }
+});
+
+// Initialisation des boutons du popup au chargement
+document.addEventListener('DOMContentLoaded', function() {
+    adaptUI();
+
+    // Clic sur Oui / Non
+    document.querySelectorAll('.btn-vote').forEach(btn => {
+        btn.onclick = function() {
+            localStorage.setItem('aurum_feedback_complete', 'true');
+            document.querySelector('.feedback-content').innerHTML = "<h4>Merci !</h4><p>Votre avis aide Aurum Conseil à s'améliorer.</p>";
+            
+            // On attend 1.5s pour montrer le merci puis on redirige
+            setTimeout(() => {
+                document.getElementById('feedback-popup').classList.remove('active');
+                if (destinationApresFeedback !== "") {
+                    window.location.href = destinationApresFeedback;
+                }
+            }, 1500);
+        };
+    });
+
+    // Clic sur Fermer (Croix)
+    const close = document.querySelector('.close-feedback');
+    if (close) {
+        close.onclick = function() {
+            localStorage.setItem('aurum_feedback_complete', 'true');
+            document.getElementById('feedback-popup').classList.remove('active');
+            if (destinationApresFeedback !== "") {
+                window.location.href = destinationApresFeedback;
+            }
+        };
+    }
+});
+
+
+ (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ut57n7yi1r");
+
+    
+</script>
+</body>
+</html>

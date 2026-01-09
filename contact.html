@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact | Aurum Conseil</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://www.google.com/recaptcha/api.js?render=6LfCfjwsAAAAAAnsQ2tnlFJI0rrw305aX56sRJE2"></script>
+</head>
+
+<body>
+   
+        <header class="main-header">
+    <nav class="nav-container">
+        <ul class="nav-group left-nav">
+            <li class="has-dropdown">
+                <a href="#" class="dropdown-toggle">Le Cabinet <i class="fa-solid fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="histoire.html">Notre histoire</a></li>
+                    <li><a href="adn.html">Notre ADN</a></li>
+                    <li><a href="engagements.html">Nos engagements</a></li>
+                </ul>
+            </li>
+            <li class="has-dropdown">
+                <a href="#">Nos Services <i class="fa-solid fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="assistance.html">Assistance Administrative</a></li>
+                    <li><a href="coaching.html">Coaching Budgétaire</a></li>
+                    <li><a href="prévoyance.html">Bilan de Prévoyance</a></li>
+                    <li><a href="accompagnement.html">Accompagnement Frontaliers</a></li>
+                    <li><a href="audit.html">Audit Patrimonial</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="header-center">
+            <div class="logo">
+                <a href="index.html"><img src="img/logo-svg.svg" alt="Aurum Conseil"></a>
+            </div>
+            <p class="header-slogan">Maîtrisez votre présent, bâtissez votre avenir.</p>
+        </div>
+        <br>
+
+        <ul class="nav-group right-nav">
+            <li><a href="ressources.html">Ressources</a></li>
+            <li><a href="blog.php">Blog</a></li>
+            <a href="contact.html" class="cta-contact">Contact</a>
+          
+        </ul>
+
+        <div id="mobile-menu-btn" class="burger">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+</header>
+
+    <main>
+        <section class="contact-form-section">
+            <div class="container-narrow">
+                <div class="contact-intro">
+                    <h1>Contactez-nous</h1>
+                    <p>Nous sommes là pour répondre à vos questions et accompagner vos projets.</p>
+                </div>
+
+                <form id="contactForm" class="contact-page-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nom</label>
+                            <input type="text" name="nom" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Prénom</label>
+                            <input type="text" name="prenom" placeholder="Votre prénom" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input type="email" name="email" placeholder="votre@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Téléphone</label>
+                            <input type="tel" name="telephone" placeholder="06 00 00 00 00" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Code Postal</label>
+                        <input type="text" name="code-postal" placeholder="Ex: 90000">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea name="message" rows="5" placeholder="Comment pouvons-nous vous aider ?" required></textarea>
+                    </div>
+
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="consent" name="consentement" required>
+                        <label for="consent">J'autorise Aurum Conseil à utiliser ces informations pour me contacter.</label>
+                    </div>
+
+                    <input type="hidden" name="g-recaptcha-response" id="recaptchaResponseContact">
+
+                    <button type="submit" id="submitBtn" class="submit-btn-gold">Envoyer le message</button>
+                    
+                    <p id="formStatus" style="margin-top: 20px; display: none; font-weight: 600; color: #C5A059;"></p>
+                </form>
+            </div>
+        </section>
+
+       <section id="rendez-vous" class="calendly-section">
+    <div class="container">
+        <h2 class="section-title">Réserver un rendez-vous téléphonique</h2>
+        
+        <div class="calendly-inline-widget" data-url="https://calendly.com/emmanuel-schwalm-aurum-conseil/30min" style="min-width:320px;height:700px;"></div>
+        <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    </div>
+    
+</section>
+    </main>
+
+    <div class="footer-separator"></div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-main-content">
+                <div class="footer-column footer-brand-contact">
+                    <img src="img/logo-svg.svg" alt="Aurum Conseil" class="footer-logo relief-logo">
+                    <div class="contact-info">
+                        <p><i class="fa-solid fa-envelope gold"></i> <a href="mailto:contact@aurum-conseil.fr">contact@aurum-conseil.fr</a></p>
+                        <p><i class="fa-solid fa-phone gold"></i> <a href="tel:0607022420">06.07.02.24.20</a></p>
+                        <p><i class="fa-solid fa-map-marker-alt gold"></i> <span>3 Rue de Vescemont<br>90200 Rougegoutte</span></p>
+                    </div>
+
+                   <div class="working-hours">
+                        <h4 class="gold-title">Horaires d'ouverture</h4>
+                    <p><strong>Lundi - Vendredi :</strong> 9h00-12h00 et 14h00-18h00</p>
+                    <p><strong>Samedi :</strong> 9h00 - 13h00 (Uniquement sur rendez-vous)</p>
+                    <p><strong>Dimanche :</strong> Fermé</p>
+                </div>
+            </div> <div class="footer-column footer-nav-links">
+                <h4 class="gold-title">Liens utiles</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="histoire.html">Notre histoire</a></li>
+                        <li><a href="adn.html">Notre ADN</a></li>
+                        <li><a href="engagements.html">Nos engagements</a></li>
+                        <li><a href="assistance.html">Assistance Administrative</a></li>
+                        <li><a href="coaching.html">Coaching Budgétaire</a></li>
+                        <li><a href="prévoyance.html">Bilan de Prévoyance</a></li>
+                        <li><a href="accompagnement.html">Accompagnement Frontaliers</a></li>
+                        <li><a href="audit.html">Audit Patrimonial</a></li>
+                        <li><a href="blog.php">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column footer-nav-links">
+                    <h4 class="gold-title">Ressources</h4>
+                    <ul>
+                        <li><a href="bibliotheque.php">Bibliothèque</a></li>
+                        <li><a href="laboratoire.php">Comparateur</a></li>
+                        <li><a href="simulateurs.html">simulateurs </a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column footer-form">
+                    <h4 class="gold-title">Nous contacter</h4>
+                    <form id="footerContactForm" action="https://formsubmit.co/ajax/contact@aurum-conseil.fr" method="POST">
+                        <div class="footer-form-grid">
+                            <input type="text" name="nom_prenom" placeholder="Prénom et Nom" required>
+                            <input type="tel" name="tel" placeholder="Téléphone" required>
+                            <input type="email" name="email" placeholder="E-mail" required>
+                            <input type="hidden" name="g-recaptcha-response" id="recaptchaResponseFooter">
+                            <button type="submit" id="footerSubmitBtn" class="footer-btn-gold">Être recontacté</button>
+                        </div>
+                        <p id="footerStatus" style="display:none; color: #C5A059; font-size: 12px; margin-top: 10px;"></p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-legal-row-left">
+                <a href="confidentialite.html">Politique de confidentialité</a>
+                <span class="sep">|</span>
+                <a href="legales.html">Mentions Légales</a>
+                <span class="sep">|</span>
+                <a href="cookies.html">Gestion des cookies</a>
+            </div>
+            <br>
+            <div class="footer-accreditations-center">
+                <p>Aurum Conseil est enregistré et régulé par les autorités compétentes : <br><br> <img src="img/Logo CNCGP.png" alt="CNGP" class="logo-partner"> <img src="img/Logo Orias (1).png" alt="ORIAS" class="logo-partner"> <img src="img/Certification AMF.jpg" alt="AMF" class="logo-partner"></p>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <div class="copyright">@2026 Aurum Conseil. Tous droits réservés.</div>
+                <div class="social-side">
+                    <span class="gold-text-bold">Suivez-nous</span>
+                    <div class="social-links">
+                        <a href="https://x.com/AurumConseil" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+
+    <script>
+        // SCRIPT AJAX PAGE CONTACT AVEC RECAPTCHA DYNAMIQUE
+        const contactForm = document.getElementById('contactForm');
+        const status = document.getElementById('formStatus');
+        const btn = document.getElementById('submitBtn');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            btn.disabled = true;
+            btn.innerText = "Vérification...";
+            status.style.display = "block";
+            status.innerText = "Sécurisation de l'envoi...";
+
+            // On génère un jeton frais juste avant l'envoi
+            grecaptcha.ready(function() {
+                grecaptcha.execute('6LfCfjwsAAAAAAnsQ2tnlFJI0rrw305aX56sRJE2', {action: 'contact'}).then(function(token) {
+                    document.getElementById('recaptchaResponseContact').value = token;
+
+                    const formData = new FormData(contactForm);
+
+                    fetch("https://formsubmit.co/ajax/contact@aurum-conseil.fr", {
+                        method: "POST",
+                        body: formData,
+                        headers: { 'Accept': 'application/json' }
+                    })
+                    .then(response => {
+                        if (response.ok) {
+                            window.location.href = "merci.html";
+                        } else {
+                            status.innerText = "Erreur lors de l'envoi. Veuillez réessayer.";
+                            btn.disabled = false;
+                            btn.innerText = "Envoyer le message";
+                        }
+                    })
+                    .catch(error => {
+                        status.innerText = "Erreur réseau. Vérifiez votre connexion.";
+                        btn.disabled = false;
+                        btn.innerText = "Envoyer le message";
+                    });
+                });
+            });
+        });
+    </script>
+
+    <script>
+    // GESTION AJAX DU FORMULAIRE FOOTER AVEC RECAPTCHA DYNAMIQUE
+    const footerForm = document.getElementById('footerContactForm');
+    const footerBtn = document.getElementById('footerSubmitBtn');
+    const footerStatus = document.getElementById('footerStatus');
+
+    if (footerForm) {
+        footerForm.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            footerBtn.disabled = true;
+            footerBtn.innerText = "Vérification...";
+            footerStatus.style.display = "block";
+            footerStatus.innerText = "Sécurisation de l'envoi...";
+
+            // 1. On demande un jeton tout neuf à Google au moment du clic
+            grecaptcha.ready(function() {
+                grecaptcha.execute('6LfCfjwsAAAAAAnsQ2tnlFJI0rrw305aX56sRJE2', {action: 'footer_coaching'}).then(function(token) {
+                    
+                    // 2. On insère le jeton dans le champ caché
+                    document.getElementById('recaptchaResponseFooter').value = token;
+
+                    const formData = new FormData(footerForm);
+
+                    // 3. On procède à l'envoi AJAX
+                    fetch(footerForm.action, {
+                        method: "POST",
+                        body: formData,
+                        headers: { 'Accept': 'application/json' }
+                    })
+                    .then(response => {
+                        if (response.ok) {
+                            // REDIRECTION VERS LA PAGE MERCI
+                            window.location.href = "merci.html";
+                        } else {
+                            footerStatus.innerText = "Erreur. Réessayez.";
+                            footerBtn.disabled = false;
+                            footerBtn.innerText = "Être recontacté";
+                        }
+                    })
+                    .catch(error => {
+                        footerStatus.innerText = "Erreur réseau.";
+                        footerBtn.disabled = false;
+                        footerBtn.innerText = "Être recontacté";
+                    });
+                });
+            });
+        });
+    }
+
+     (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ut57n7yi1r");
+
+    
+</script>
+
+</body>
+</html>

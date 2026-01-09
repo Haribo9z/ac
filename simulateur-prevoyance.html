@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurum Conseil | Simulateur de Prévoyance Prestige</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --aurum-blue: #0B1B2B; 
+            --aurum-gold: #C5A059; 
+            --aurum-gold-light: #E2C28D;
+            --white: #FFFFFF;
+            --off-white: #F9F7F2;
+            --danger: #e74c3c;
+            --success: #27ae60;
+        }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background: radial-gradient(circle at top right, #1a2a3a, var(--aurum-blue));
+            color: var(--aurum-blue); 
+            line-height: 1.6; 
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        /* 3️⃣ Bouton « Retour aux simulateurs » - FIXE */
+        .btn-fixed-back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: var(--aurum-gold);
+            color: var(--aurum-blue);
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+        .btn-fixed-back:hover { transform: scale(1.05); background: white; }
+
+        /* 6️⃣ Modal de Responsabilisation */
+        #disclaimer-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(11, 27, 43, 0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: white;
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid var(--aurum-gold);
+        }
+        .modal-content h2 { justify-content: center; margin-bottom: 20px; }
+        .modal-buttons { display: flex; gap: 20px; margin-top: 30px; }
+        .btn-accept { background: var(--aurum-blue); color: var(--aurum-gold); border: 1px solid var(--aurum-gold); padding: 15px 30px; cursor: pointer; flex: 2; font-weight: bold; }
+        .btn-refuse { background: #eee; color: #666; border: none; padding: 15px 30px; cursor: pointer; flex: 1; }
+
+        .container { 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            background: var(--off-white); 
+            border-radius: 30px; 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4); 
+            overflow: hidden;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            filter: blur(10px); /* Flou tant qu'on n'a pas accepté */
+            pointer-events: none;
+        }
+        body.unlocked .container { filter: none; pointer-events: auto; }
+        body.unlocked #disclaimer-modal { display: none; }
+
+        .header { 
+            background: var(--aurum-blue); 
+            color: var(--white); 
+            padding: 80px 40px; 
+            text-align: center;
+            position: relative;
+            border-bottom: 3px solid var(--aurum-gold);
+        }
+        .header h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 2.8rem; 
+            margin: 0; 
+            letter-spacing: 1px;
+            color: var(--aurum-gold);
+        }
+        .header p { 
+            font-weight: 300; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            font-size: 0.9rem;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        .section { padding: 50px 60px; border-bottom: 1px solid #eee; }
+        h2 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.8rem;
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        
+        .field { margin-bottom: 20px; }
+        label { 
+            display: block; 
+            font-size: 0.75rem; 
+            font-weight: 600; 
+            margin-bottom: 8px; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+        }
+        input, select { 
+            width: 100%; 
+            padding: 15px; 
+            border: 1px solid #dcdcdc; 
+            border-radius: 8px; 
+            font-family: 'Montserrat'; 
+            font-size: 1rem;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        input:focus, select:focus { outline: none; border-color: var(--aurum-gold); }
+
+        .btn-calc { 
+            background: var(--aurum-blue); 
+            color: var(--aurum-gold); 
+            border: 1px solid var(--aurum-gold); 
+            padding: 22px 40px; 
+            width: 100%; 
+            font-weight: 600; 
+            font-size: 1.1rem; 
+            cursor: pointer; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            margin-top: 20px;
+        }
+        .btn-calc:hover { background: var(--aurum-gold); color: var(--aurum-blue); }
+
+        #results-area { display: none; background: white; animation: fadeIn 0.8s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .results-wrapper { display: flex; gap: 0; flex-wrap: wrap; border-top: 1px solid #eee; }
+        .results-column { flex: 1; min-width: 320px; padding: 50px; border-right: 1px solid #eee; }
+        .results-column.vous { background: #fdfcf9; }
+        .results-column:last-child { border-right: none; }
+        
+        .res-card { margin-bottom: 30px; text-align: center; padding-bottom: 20px; border-bottom: 1px solid #f0f0f0; }
+        .res-card h4 { font-weight: 400; color: #888; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 2px; margin-bottom: 10px; }
+        .res-card .value { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--aurum-blue); font-weight: bold; }
+        .res-card .net-label { color: var(--success); font-weight: 600; font-size: 0.85rem; margin-top: 5px; }
+
+        .scenario-box { 
+            background: var(--aurum-blue); 
+            color: white; 
+            padding: 60px; 
+            text-align: center;
+        }
+        .scenario-box h3 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--aurum-gold); margin-top: 0; }
+        
+        .perte-seche-container {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            display: inline-block;
+            border-radius: 10px;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, var(--aurum-gold), var(--aurum-gold-light));
+            padding: 70px 40px;
+            text-align: center;
+            color: var(--aurum-blue);
+        }
+        .cta-box h3 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 20px; }
+        .cta-box p { font-size: 1.1rem; max-width: 800px; margin: 0 auto 40px; font-weight: 500; }
+        
+        .btn-rdv {
+            display: inline-block;
+            background: var(--aurum-blue);
+            color: var(--aurum-gold);
+            padding: 22px 50px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .btn-rdv:hover { transform: scale(1.05); }
+
+        .technical-details { font-size: 0.8rem; color: #999; margin-top: 20px; line-height: 1.5; text-align: left; }
+        .kids-container { background: #fdfaf4; padding: 20px; border-radius: 10px; margin-top: 20px; border: 1px dashed var(--aurum-gold); color: #8a6d3b; }
+
+        /* ============================================================
+   RESPONSIVE DÉDIÉ AUX SIMULATEURS (MOBILE & TABLETTE)
+   ============================================================ */
+
+@media (max-width: 768px) {
+    /* 1. Ajustement de l'arrière-plan et du conteneur */
+    body { 
+        overflow-y: auto; /* Permet de scroller si le formulaire est long */
+    }
+    
+    #viewport {
+        padding: 20px;
+        align-items: flex-start; /* Aligne la fenêtre en haut */
+        padding-top: 100px; /* Espace pour le header fixe */
+        height: auto;
+        min-height: 100vh;
+    }
+
+    /* 2. Fenêtre du simulateur (Window) */
+    .window {
+        width: 95%;
+        padding: 25px 20px;
+        position: relative; /* Pour permettre le scroll naturel */
+        margin-bottom: 100px; /* Espace pour la barre de pub en bas */
+    }
+
+    h2 { font-size: 1.5rem; }
+
+    /* 3. Grilles de saisie (Passage sur 1 seule colonne) */
+    .input-grid {
+        grid-template-columns: 1fr !important; /* Force une seule colonne */
+        gap: 15px;
+    }
+
+    .field label { font-size: 0.65rem; }
+
+    /* 4. Boutons */
+    .btn-group {
+        flex-direction: column; /* Boutons l'un au-dessus de l'autre */
+        gap: 10px;
+    }
+    .btn {
+        width: 100%;
+        padding: 14px;
+        font-size: 0.75rem;
+    }
+
+    /* 5. Résultats et Chiffres */
+    .big-result {
+        font-size: 2rem !important;
+    }
+
+    .final-balance {
+        padding: 15px;
+    }
+
+    .final-balance > div {
+        grid-template-columns: 1fr !important; /* Synthèse sur une colonne */
+        text-align: center !important;
+    }
+
+    /* 6. Header du simulateur */
+    header {
+        padding: 15px 20px;
+    }
+    header div {
+        font-size: 1.1rem !important; /* Réduit le texte "AURUM" */
+        letter-spacing: 2px !important;
+    }
+    .back-link span {
+        display: none; /* Cache le texte "Retour" pour garder juste l'icône si besoin */
+    }
+
+    /* 7. Barre de publicité / Action en bas */
+    .aurum-ad-bar {
+        padding: 10px 20px;
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    .ad-text { font-size: 0.7rem; }
+}
+
+/* Ajustement spécifique pour les petits écrans (iPhone SE, etc.) */
+@media (max-height: 700px) {
+    .window { margin-top: 10px; }
+    h2 { margin-bottom: 15px; }
+    .finance-scroll { max-height: 250px; }
+}
+
+.feedback-container {
+    position: fixed;
+    bottom: -200px; /* Caché au début */
+    right: 30px;
+    width: 300px;
+    background: white;
+    border: 2px solid #C5A059;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    z-index: 9999;
+    transition: bottom 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    color: #0A192F;
+}
+
+.feedback-container.active { bottom: 30px; } /* Apparition */
+
+.close-feedback {
+    position: absolute; top: 5px; right: 10px;
+    background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #aaa;
+}
+
+.feedback-content { text-align: center; }
+.gold-icon { color: #C5A059; font-size: 1.5rem; margin-bottom: 10px; }
+.feedback-content h4 { margin: 5px 0; font-family: 'Playfair Display'; }
+.feedback-content p { font-size: 0.85rem; margin-bottom: 15px; }
+
+.feedback-btns { display: flex; gap: 10px; justify-content: center; }
+.btn-vote {
+    padding: 8px 15px; border-radius: 4px; border: 1px solid #C5A059;
+    background: transparent; color: #C5A059; cursor: pointer; transition: 0.3s;
+}
+.btn-vote:hover { background: #C5A059; color: white; }
+
+    </style>
+</head>
+<body>
+
+<a href="simulateurs.html" class="btn-fixed-back"><i class="fas fa-arrow-left"></i> Retour aux simulateurs</a>
+<div id="disclaimer-modal">
+    <div class="modal-content">
+        <h2><i class="fas fa-exclamation-triangle" style="color:var(--aurum-gold)"></i> Message de Responsabilisation</h2>
+        <p style="text-align: left; font-size: 0.9rem; color: #444;">
+            Ce simulateur a été conçu par Aurum Conseil pour mettre en évidence les conséquences financières d'une absence de solution de prévoyance adaptée.
+            <br><br>
+            • Il permet de projeter des situations réalistes de perte de revenus.<br>
+            • Les résultats sont des <strong>estimations non contractuelles</strong>.<br>
+            • En France, les calculs de prévoyance sont d'une grande complexité et varient selon de multiples paramètres individuels.<br><br>
+            En poursuivant, vous reconnaissez que ces données sont purement informatives.
+        </p>
+        <div class="modal-buttons">
+            <button class="btn-refuse" onclick="window.location.href='simulateurs.html'">Refuser</button>
+            <button class="btn-accept" onclick="document.body.classList.add('unlocked')">J'ai compris et j'accepte</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="header">
+        <p>Expertise & Protection Familiale</p>
+        <h1>Aurum Conseil</h1>
+    </div>
+
+    <details style="background: #efefef; padding: 10px 40px; cursor: pointer; font-size: 0.8rem;">
+        <summary><i class="fas fa-cog"></i> Configuration Technique (PASS 2026)</summary>
+        <div class="grid" style="margin-top:15px;">
+            <div class="field">
+                <label>Valeur du PASS 2026 (€)</label>
+                <input type="number" id="pass_variable" value="47100">
+            </div>
+            <div class="field">
+                <label>Durée max IJ (jours) - Déterminée par caisse</label>
+                <input type="text" value="Automatique (Jusqu'à 1095j)" disabled style="background:#f9f9f9">
+                <input type="hidden" id="duree_ij" value="1095">
+            </div>
+        </div>
+    </details>
+
+    <div class="section">
+        <h2><i class="fas fa-user-shield" style="color:var(--aurum-gold)"></i> 1. Votre Situation</h2>
+        <div class="grid">
+            <div class="field">
+                <label>Situation familiale</label>
+                <select id="sit_fam" onchange="togglePartner()">
+                    <option value="célibataire">Célibataire</option>
+                    <option value="marié(e)">Marié(e) / Pacsé(e)</option>
+                    <option value="concubinage">Concubinage</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Enfants à charge</label>
+                <input type="number" id="kids" value="0" min="0" max="9" onchange="updateKidsUI()">
+            </div>
+            <div class="field">
+                <label>Type d'analyse</label>
+                <select id="scope" onchange="toggleScope()">
+                    <option value="individuel">Simulation Individuelle</option>
+                    <option value="couple">Simulation de Couple</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Région d'exercice</label>
+                <select id="region_alsace">
+                    <option value="france">France entière</option>
+                    <option value="alsace">Alsace-Moselle</option>
+                </select>
+            </div>
+        </div>
+        <div id="kids_area" class="kids-container" style="display:none;">
+            <i class="fas fa-info-circle"></i> Les allocations pour enfants sont intégrées selon les barèmes de votre caisse.
+        </div>
+    </div>
+
+    <div class="section">
+        <h2><i class="fas fa-briefcase" style="color:var(--aurum-gold)"></i> 2. Profils Professionnels</h2>
+        
+        <div id="block_vous">
+            <h3 style="font-family: 'Playfair Display'; color: var(--aurum-blue);">Votre Profil</h3>
+            <div class="grid">
+                <div class="field">
+                    <label>Votre Métier</label>
+                    <select id="profil_vous">
+                        <optgroup label="1. Professions Libérales – Santé">
+                            <option value="CARMF">Médecins (CARMF)</option>
+                            <option value="CARCDSF">Chirurgiens-dentistes & Sages-femmes (CARCDSF)</option>
+                            <option value="CAVP">Pharmaciens (CAVP)</option>
+                            <option value="CARPIMKO">Infirmiers, Kinés, Orthophonistes, Podologues (CARPIMKO)</option>
+                            <option value="CARPV">Vétérinaires (CARPV)</option>
+                        </optgroup>
+                        <optgroup label="2. Professions Libérales – Autres">
+                            <option value="CNBF">Avocats (CNBF)</option>
+                            <option value="CAVEC">Experts-comptables (CAVEC)</option>
+                            <option value="CPRN">Notaires (CPRN)</option>
+                            <option value="CAVAMAC">Agents d'assurances (CAVAMAC)</option>
+                            <option value="CIPAV">Architectes, Ingénieurs, Conseils, Artistes (CIPAV)</option>
+                            <option value="CAVOM">Officiers ministériels (CAVOM)</option>
+                        </optgroup>
+                        <optgroup label="3. Artisans, Commerçants & Industriels">
+                            <option value="SSI">Artisans, Commerçants, Gérants majoritaires (SSI)</option>
+                            <option value="SSI_CIPAV">Micro-entrepreneurs (SSI ou CIPAV)</option>
+                            <option value="ENIM">Marins pêcheurs artisans (ENIM)</option>
+                        </optgroup>
+                        <optgroup label="4. Professions Salariées (Privé)">
+                            <option value="CPAM">Cadres, Employés, Ouvriers, Apprentis (CPAM)</option>
+                            <option value="MSA">Salariés Agricoles (MSA)</option>
+                            <option value="CNIEG">Salariés EDF-GDF (CNIEG)</option>
+                            <option value="CRPCEN">Clercs et employés de Notaires (CRPCEN)</option>
+                            <option value="ENIM_SAL">Marins pêcheurs salariés (ENIM)</option>
+                        </optgroup>
+                        <optgroup label="5. Fonctionnaires et Secteur Public">
+                            <option value="SRE">Fonctionnaires d'État (SRE)</option>
+                            <option value="CNRACL">Territoriaux et Hospitaliers (CNRACL)</option>
+                            <option value="CPAM_IRC">Agents contractuels du public (CPAM + IRCANTEC)</option>
+                        </optgroup>
+                        <optgroup label="6. Cas Particuliers">
+                            <option value="ARTISTE">Artistes-Auteurs (Régime Général)</option>
+                            <option value="PUMA">Chômeurs / Inactifs (PUMa)</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Revenu Annuel Net (BNC/Salaire net)</label>
+                    <input type="number" id="income_vous" placeholder="Ex: 60000">
+                </div>
+            </div>
+        </div>
+
+        <div id="block_partner" style="display:none; margin-top:30px; padding-top:20px; border-top:1px solid #ddd;">
+            <h3 style="font-family: 'Playfair Display'; color: var(--aurum-blue);">Profil du Partenaire</h3>
+            <div class="grid">
+                <div class="field">
+                    <label>Métier Partenaire</label>
+                    <select id="profil_partner">
+                        </select>
+                </div>
+                <div class="field">
+                    <label>Revenu Annuel Net Partenaire</label>
+                    <input type="number" id="income_partner" placeholder="Ex: 40000">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="padding: 40px 60px;">
+        <button class="btn-calc" onclick="runSimulation()">Voir mes résultats</button>
+    </div>
+
+    <div id="results-area">
+        <div class="results-wrapper">
+            <div class="results-column vous" id="col_vous">
+                <div style="text-align:center; font-weight:600; letter-spacing:2px; margin-bottom:30px; color:var(--aurum-gold)">VOTRE PROTECTION</div>
+                <div class="res-card">
+                    <h4>Indemnités Journalières (Moyenne Net)</h4>
+                    <div class="value" id="res_ij_vous">0 €</div>
+                    <div class="net-label" id="net_ij_vous">Net : 0 € / jour</div>
+                </div>
+                <div class="res-card">
+                    <h4>Invalidité Net</h4>
+                    <div class="value" id="res_inv_vous">0 €</div>
+                </div>
+                <div class="res-card">
+                    <h4>Capital Décès</h4>
+                    <div class="value" id="res_dec_vous">0 €</div>
+                </div>
+                <div class="technical-details" id="tech_vous"></div>
+            </div>
+
+            <div class="results-column partner" id="col_partner" style="display:none; background: #fafbfc;">
+                <div style="text-align:center; font-weight:600; letter-spacing:2px; margin-bottom:30px; color:var(--aurum-gold)">PROTECTION PARTENAIRE</div>
+                <div class="res-card">
+                    <h4>Indemnités Journalières (Moyenne Net)</h4>
+                    <div class="value" id="res_ij_partner">0 €</div>
+                    <div class="net-label" id="net_ij_partner">Net : 0 € / jour</div>
+                </div>
+                <div class="res-card">
+                    <h4>Invalidité Net</h4>
+                    <div class="value" id="res_inv_partner">0 €</div>
+                </div>
+                <div class="res-card">
+                    <h4>Capital Décès</h4>
+                    <div class="value" id="res_dec_partner">0 €</div>
+                </div>
+                <div class="technical-details" id="tech_partner"></div>
+            </div>
+        </div>
+
+        <div class="scenario-box" id="scenario_output"></div>
+
+        <div class="cta-box">
+            <h3>Protégez votre niveau de vie</h3>
+            <p>Une perte sèche de revenus peut compromettre vos projets et la sécurité de vos proches. Nos conseillers Aurum Conseil vous accompagnent pour définir une stratégie sur-mesure et combler ces déficits.</p>
+            <a href="https://www.aurum-conseil.fr/contact" class="btn-rdv">Prendre rendez-vous avec un expert</a>
+        </div>
+    </div>
+</div>
+
+<div id="feedback-popup" class="feedback-container">
+    <button class="close-feedback">&times;</button>
+    <div class="feedback-content">
+        <i class="fa-solid fa-star gold-icon"></i>
+        <h4>Votre avis nous intéresse</h4>
+        <p>Avez-vous trouvé ce simulateur utile ?</p>
+        <div class="feedback-btns">
+            <button class="btn-vote" data-val="oui">Oui</button>
+            <button class="btn-vote" data-val="non">Pas vraiment</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initialisation parité profils au chargement
+    window.onload = function() {
+        document.getElementById('profil_partner').innerHTML = document.getElementById('profil_vous').innerHTML;
+    };
+
+    // 5️⃣ Formatage des montants (Espace tous les 3 chiffres)
+    function formatEspace(val) {
+        return new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(val).replace(/\u00a0/g, ' ');
+    }
+
+    function formatEuro(val) {
+        return formatEspace(val) + " €";
+    }
+
+    const CONFIG = {
+        TAUX_CSG_IJ: 0.067,
+        TAUX_CSG_INV: 0.083,
+        RULES: {
+            "CARMF": { name: "Médecins (CARMF)", ij_fixe: 107, inv_an: 24000, deces: 76000, carence: 90, periods: [{days: 1095, val: 107}] },
+            "CARCDSF": { name: "Dentistes & Sages-femmes (CARCDSF)", ij_fixe: 104, inv_an: 28500, deces: 55000, carence: 90, periods: [{days: 1095, val: 104}] },
+            "CAVP": { name: "Pharmaciens (CAVP)", ij_fixe: 0, inv_an: 15000, deces: 40000, carence: 0, periods: [] },
+            "CARPIMKO": { name: "Paramédicaux (CARPIMKO)", ij_fixe: 55.44, maj_enfant_ij: 10.55, inv_an: 20160, deces: 36288, carence: 90, periods: [{days: 1095, val: 55.44}] },
+            "CARPV": { name: "Vétérinaires (CARPV)", ij_fixe: 0, inv_an: 18000, deces: 30000, carence: 0, periods: [] },
+            "CNBF": { name: "Avocats (CNBF)", ij_fixe: 90, inv_an: 18300, deces: 43000, carence: 90, periods: [{days: 1095, val: 90}] },
+            "CAVEC": { name: "Experts-comptables (CAVEC)", ij_fixe: 118, inv_an: 34500, deces: 85000, carence: 90, periods: [{days: 1095, val: 118}] },
+            "CPRN": { name: "Notaires (CPRN)", ij_fixe: 0, inv_an: 30000, deces: 80000, carence: 0, periods: [] },
+            "CAVAMAC": { name: "Agents d'assurances (CAVAMAC)", ij_fixe: 85, inv_an: 25000, deces: 48000, carence: 90, periods: [{days: 1095, val: 85}] },
+            "CIPAV": { name: "CIPAV", ij_fixe: 0, inv_an: 15500, deces: 46000, carence: 0, periods: [] },
+            "CAVOM": { name: "Officiers ministériels (CAVOM)", ij_fixe: 100, inv_an: 20000, deces: 40000, carence: 90, periods: [{days: 1095, val: 100}] },
+            "SSI": { name: "Artisans/Commerçants (SSI)", ij_percent: 0.5, inv_percent: 0.5, deces_pass: 0.2, carence: 3, periods: [{days: 1095, pct: 0.5}] },
+            "SSI_CIPAV": { name: "Micro-entrepreneurs", ij_percent: 0.5, inv_percent: 0.5, deces_pass: 0.2, carence: 3, periods: [{days: 1095, pct: 0.5}] },
+            "ENIM": { name: "Marins (ENIM)", ij_percent: 0.5, inv_percent: 0.5, deces_pass: 0.2, carence: 3, periods: [{days: 1095, pct: 0.5}] },
+            "CPAM": { name: "Régime Général (CPAM)", ij_percent: 0.5, inv_percent: 0.5, deces_fixe: 3910, carence: 3, periods: [{days: 1095, pct: 0.5}] },
+            "MSA": { name: "Salariés Agricoles (MSA)", ij_percent: 0.5, inv_percent: 0.5, deces_fixe: 3910, carence: 3, periods: [{days: 1095, pct: 0.5}] },
+            "CNIEG": { name: "EDF-GDF (CNIEG)", ij_percent: 0.8, inv_percent: 0.7, deces_fixe: 5000, carence: 0, periods: [{days: 1095, pct: 0.8}] },
+            "CRPCEN": { name: "Clercs Notaires (CRPCEN)", ij_percent: 0.7, inv_percent: 0.6, deces_fixe: 4500, carence: 0, periods: [{days: 1095, pct: 0.7}] },
+            "ENIM_SAL": { name: "Marins Salariés (ENIM)", ij_percent: 0.5, inv_percent: 0.5, deces_fixe: 3910, carence: 3, periods: [{days: 1095, pct: 0.5}] },
+            "SRE": { name: "Fonctionnaires (SRE)", ij_percent: 1.0, inv_percent: 0.5, deces_fixe: 13000, carence: 1, periods: [{days: 90, pct: 1.0}, {days: 270, pct: 0.5}] },
+            "CNRACL": { name: "Territoriaux (CNRACL)", ij_percent: 1.0, inv_percent: 0.5, deces_fixe: 13000, carence: 1, periods: [{days: 90, pct: 1.0}, {days: 270, pct: 0.5}] },
+            "CPAM_IRC": { name: "Contractuels Publics", ij_percent: 0.5, inv_percent: 0.5, deces_fixe: 3910, carence: 3, periods: [{days: 1095, pct: 0.5}] },
+            "ARTISTE": { name: "Artistes-Auteurs", ij_percent: 0.5, inv_percent: 0.5, deces_fixe: 3910, carence: 3, periods: [{days: 1095, pct: 0.5}] },
+            "PUMA": { name: "PUMa", ij_percent: 0, inv_percent: 0, deces_fixe: 3910, carence: 0, periods: [] }
+        }
+    };
+
+    function togglePartner() {
+        const sit = document.getElementById('sit_fam').value;
+        const isCouple = (sit !== 'célibataire');
+        if(!isCouple) {
+            document.getElementById('scope').value = 'individuel';
+            toggleScope();
+        }
+    }
+
+    function toggleScope() {
+        const scope = document.getElementById('scope').value;
+        document.getElementById('block_partner').style.display = (scope === 'couple') ? 'block' : 'none';
+    }
+
+    function updateKidsUI() {
+        const kids = parseInt(document.getElementById('kids').value);
+        document.getElementById('kids_area').style.display = kids > 0 ? 'block' : 'none';
+    }
+
+    function runSimulation() {
+        const pass = parseFloat(document.getElementById('pass_variable').value);
+        const kids = parseInt(document.getElementById('kids').value || 0);
+        const scope = document.getElementById('scope').value;
+        const region = document.getElementById('region_alsace').value;
+
+        const results = { vous: process('vous'), partner: scope === 'couple' ? process('partner') : null };
+
+        display('vous', results.vous);
+        if(results.partner) {
+            display('partner', results.partner);
+            document.getElementById('col_partner').style.display = 'block';
+        } else {
+            document.getElementById('col_partner').style.display = 'none';
+        }
+
+        document.getElementById('results-area').style.display = 'block';
+        generateScenario(results.vous);
+        window.scrollTo({ top: document.getElementById('results-area').offsetTop - 20, behavior: 'smooth' });
+
+        function process(target) {
+            const ruleKey = document.getElementById('profil_' + target).value;
+            const income = parseFloat(document.getElementById('income_' + target).value || 0);
+            const p = CONFIG.RULES[ruleKey];
+            
+            let ij_brut = 0, inv_brut_an = 0, deces = 0;
+
+            if(p.ij_fixe !== undefined && p.ij_fixe > 0) {
+                ij_brut = p.ij_fixe + (p.maj_enfant_ij ? p.maj_enfant_ij * kids : 0);
+                inv_brut_an = p.inv_an;
+                deces = p.deces;
+            } else if(p.ij_percent) {
+                const rev_ref = Math.min(income, pass);
+                ij_brut = (rev_ref / 365) * p.ij_percent;
+                inv_brut_an = income * p.inv_percent;
+                deces = p.deces_pass ? pass * p.deces_pass : p.deces_fixe;
+            } else {
+                inv_brut_an = p.inv_an || 0;
+                deces = p.deces || p.deces_fixe || 0;
+            }
+
+            // 2️⃣ Protection & IJ Nettes + Calcul de moyenne
+            const ij_net_base = ij_brut * (1 - CONFIG.TAUX_CSG_IJ);
+            const inv_net_mois = (inv_brut_an / 12) * (1 - CONFIG.TAUX_CSG_INV);
+
+            // Calcul périodes
+            let total_prestation_euros = 0;
+            let total_jours = 0;
+            let detail_periodes = "";
+
+            if (p.periods && p.periods.length > 0) {
+                p.periods.forEach((per, index) => {
+                    let val_p = per.val ? per.val : (Math.min(income, pass) / 365) * per.pct;
+                    if(p.maj_enfant_ij) val_p += (p.maj_enfant_ij * kids);
+                    
+                    const val_net = val_p * (1 - CONFIG.TAUX_CSG_IJ);
+                    total_prestation_euros += (val_net * per.days);
+                    total_jours += per.days;
+                    detail_periodes += `• Période ${index+1} : ${per.days} jours à ${formatEuro(val_net)} net/j<br>`;
+                });
+            } else {
+                total_prestation_euros = ij_net_base * 1095;
+                total_jours = 1095;
+                detail_periodes = `• Prestation : 1095 jours à ${formatEuro(ij_net_base)} net/j<br>`;
+            }
+
+            const ij_moyenne_net = total_prestation_euros / total_jours;
+
+            return {
+                ij_brut, ij_net: ij_moyenne_net, inv_net_mois, deces,
+                carence: (region === 'alsace' && (ruleKey === 'CPAM' || ruleKey === 'MSA')) ? 0 : p.carence,
+                caisse: p.name,
+                detail_tech: detail_periodes,
+                total_jours: total_jours
+            };
+        }
+    }
+
+    function display(target, res) {
+        // 5️⃣ Formatage avec espace et net
+        const val_moyenne = Math.round(res.ij_net);
+        const min = Math.round(val_moyenne * 0.95);
+        const max = Math.round(val_moyenne * 1.05);
+
+        document.getElementById(`res_ij_${target}`).innerText = res.ij_net > 0 ? `~ ${formatEspace(val_moyenne)} € Net` : "Non couvert";
+        document.getElementById(`net_ij_${target}`).innerText = res.ij_net > 0 ? `Fourchette : ${formatEspace(min)} à ${formatEspace(max)} € / jour` : "";
+        
+        document.getElementById(`res_inv_${target}`).innerText = res.inv_net_mois > 0 ? `${formatEuro(Math.round(res.inv_net_mois))} / mois Net` : "Non couvert";
+        document.getElementById(`res_dec_${target}`).innerText = res.deces > 0 ? formatEuro(res.deces) : "Non couvert";
+        
+        document.getElementById(`tech_${target}`).innerHTML = `
+            <strong>Détail technique (${res.caisse}) :</strong><br>
+            • Carence : ${res.carence} jours<br>
+            ${res.detail_tech}
+            • Fin de prestation : ${res.total_jours} jours (terme complet)
+        `;
+    }
+
+    function generateScenario(res) {
+        const incomeMois = Math.round(parseFloat(document.getElementById('income_vous').value || 0) / 12);
+        const couverture = Math.round(res.ij_net * 30.5);
+        const perte = Math.max(0, incomeMois - couverture);
+
+        document.getElementById('scenario_output').innerHTML = `
+            <h3>Diagnostic de Vulnérabilité</h3>
+            <p>En cas d'arrêt prolongé, après votre carence de <strong>${res.carence} jours</strong> :</p>
+            <div class="perte-seche-container">
+                <div style="font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; opacity:0.7">Perte sèche mensuelle</div>
+                <div style="font-size:2.5rem; font-family:'Playfair Display'; color:#ff6b6b; font-weight:bold;">${formatEuro(perte)} / mois</div>
+            </div>
+            <div style="display:flex; justify-content:center; gap:30px; margin-top:10px;">
+                <div>Revenu habituel : <strong>${formatEuro(incomeMois)}</strong></div>
+                <div>Indemnités Nettes : <strong>${formatEuro(couverture)}</strong></div>
+            </div>
+            <p style="margin-top:25px; font-style:italic; font-size:0.8rem; opacity:0.6;">
+                *Simulation basée sur le PASS 2026 à ${formatEspace(document.getElementById('pass_variable').value)} €. 
+            </p>
+        `;
+    }
+
+     /* À METTRE DANS TES PAGES SIMULATEURS (Aurum est présent mais silencieux) */
+function initGlobalSidebar() {
+    const style = document.createElement('style');
+    style.textContent = `
+        :root { --aurum-gold: #C5A059; --aurum-navy: #0B243E; }
+        #side-nav-bar {
+            position: fixed; right: 0; top: 50%; transform: translateY(-50%);
+            z-index: 10002; height: 220px; width: 10px; background: var(--aurum-gold);
+            border-radius: 20px 0 0 20px; border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: -2px 0 10px rgba(197, 160, 89, 0.3);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer;
+        }
+        #side-nav-bar:hover { width: 190px; background: rgba(255, 255, 255, 0.98); }
+        
+        #aurum-greeting {
+            position: absolute; right: 110%; top: 20px; background: var(--aurum-navy);
+            color: white; padding: 15px; border-radius: 15px 15px 0 15px; width: 220px;
+            font-size: 13px; opacity: 0; visibility: hidden; transition: all 0.4s ease;
+        }
+        #aurum-greeting.show { opacity: 1; visibility: visible; }
+
+        .side-nav-content { width: 180px; opacity: 0; transition: 0.4s; padding: 10px 0; display:flex; flex-direction:column; pointer-events: none; }
+        #side-nav-bar:hover .side-nav-content { opacity: 1; pointer-events: auto; }
+        .side-nav-item { display: flex; align-items: center; padding: 18px 20px; color: var(--aurum-navy); text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    `;
+    document.head.appendChild(style);
+
+    const nav = document.createElement('div');
+    nav.id = 'side-nav-bar';
+    nav.innerHTML = `
+        <div id="aurum-greeting">Bonjour, je suis <strong>Aurum</strong>...</div>
+        <div class="side-nav-content">
+            <div class="side-nav-item"><span>🤖</span> AURUM</div>
+            <a href="simulateurs.html" class="side-nav-item"><span>🏠</span> Simulateurs</a>
+            <a href="contact.html" class="side-nav-item"><span>✉️</span> Contact</a>
+        </div>`;
+    document.body.appendChild(nav);
+    
+    // On ne définit PAS de déclencheur automatique ici.
+}
+initGlobalSidebar();
+
+// 1. On détecte si l'utilisateur a cliqué sur "Calculer / Voir les résultats"
+let resultatsConsultes = false;
+const btnCalculer = document.querySelector('.btn-gold'); // Vérifiez que c'est bien votre bouton de calcul
+
+if(btnCalculer) {
+    btnCalculer.addEventListener('click', () => {
+        resultatsConsultes = true;
+    });
+}
+
+// 2. Fonction pour afficher la popup
+function showFeedback() {
+    const aDejaRepondu = localStorage.getItem('aurum_feedback_done');
+    
+    // On affiche si : Résultats vus ET n'a pas encore répondu
+    if (resultatsConsultes && !aDejaRepondu) {
+        document.getElementById('feedback-popup').classList.add('active');
+    }
+}
+
+// 3. Détection de la sortie (clic sur retour, fermeture ou clic droit)
+window.addEventListener('beforeunload', (event) => {
+    // Note: beforeunload est limité pour les popups, on utilise donc aussi le mouseleave
+});
+
+// PLUS EFFICACE : Détecter quand la souris quitte la page vers le haut (pour fermer/changer d'onglet)
+document.addEventListener('mouseleave', (e) => {
+    if (e.clientY < 0) showFeedback();
+});
+
+// Détecter le clic sur votre bouton "Retour aux simulateurs"
+document.getElementById('fixed-back-button').addEventListener('click', (e) => {
+    if (resultatsConsultes && !localStorage.getItem('aurum_feedback_done')) {
+        e.preventDefault(); // On stoppe le départ
+        showFeedback();
+        
+        // On redirige après 3 secondes ou si l'utilisateur clique sur un bouton de la popup
+        setTimeout(() => { window.location.href = "simulateurs.html"; }, 4000);
+    }
+});
+
+// 4. Enregistrer la réponse pour ne plus l'afficher
+document.querySelectorAll('.btn-vote').forEach(btn => {
+    btn.addEventListener('click', () => {
+        localStorage.setItem('aurum_feedback_done', 'true'); // Bloque les prochaines apparitions
+        document.getElementById('feedback-popup').innerHTML = "<h4>Merci pour votre retour !</h4>";
+        setTimeout(() => {
+            document.getElementById('feedback-popup').classList.remove('active');
+        }, 2000);
+    });
+});
+
+document.querySelector('.close-feedback').addEventListener('click', () => {
+    localStorage.setItem('aurum_feedback_done', 'true'); // On ne l'embête plus même s'il ferme
+    document.getElementById('feedback-popup').classList.remove('active');
+});
+
+ (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ut57n7yi1r");
+
+    
+</script>
+</body>
+</html>
